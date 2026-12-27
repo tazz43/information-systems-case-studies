@@ -1,0 +1,6 @@
+category,full_price_eur,member_price_eur,concession_price_eur,assumed_seat_mix_share,mix_status
+1,80,77.50,40,0.10,ASSUMED
+2,70,67.50,35,0.20,ASSUMED
+3,50,47.50,25,0.30,ASSUMED
+4,40,37.50,20,0.25,ASSUMED
+5,15,15,7.50,0.15,ASSUMED

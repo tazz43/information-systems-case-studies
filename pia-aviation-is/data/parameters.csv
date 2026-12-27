@@ -1,0 +1,12 @@
+param_id,name,description,unit,low,base,high,favourable_end,status,source_id,note
+P01,fx_pkr_per_usd,PKR per US dollar,PKR/USD,280,280,280,none,SOURCED,S9,Rs135bn = US$482m in the sale reports
+P02,baseline_net_2024,2024 net result excluding the one-off deferred-tax gain,PKR bn,-4.6,-4.6,-4.6,none,SOURCED,S3,Finance Ministry CMU report; the +26.2bn headline includes ~Rs30bn non-cash deferred tax
+P03,ban_revenue_loss,Annual revenue the airline attributed to the EU/UK bans,PKR bn/yr,40,40,40,none,SOURCED,S5,Company estimate reported by Reuters; gross revenue not profit
+P04,contribution_margin,Share of incremental flying revenue that reaches profit (fuel crew fees maint already netted),ratio,0.20,0.30,0.40,high,ASSUMED,,No source; airline marginal margins are thin. Varied 0.20-0.40
+P05,a320_size_factor,Revenue of one A320 per day relative to the fleet average aircraft (fleet includes B777s),ratio,0.45,0.60,0.75,high,ASSUMED,,Narrow-body vs mixed fleet; not derivable from the data
+P06,a320_in_service_share,Share of 2026 a leased A320 actually flies (induction ramp-up),ratio,0.50,0.70,0.90,high,ASSUMED,,Business Case plans leases from Q4 2025
+P07,lease_cost_per_aircraft,Annual lease plus ownership overhead per aircraft,PKR bn/yr,0.5,0.8,1.2,low,ASSUMED,A2,No source. Business Case gives Rs5bn for 5 aircraft (Rs1bn each) without saying if it is one-off or annual; base sits below that and the range covers it
+P08,mro_epsilon,Share of the cut that also lowers unscheduled technical/parts groundings,ratio,0.25,0.50,0.75,high,ASSUMED,,Planned C-check shortening is direct; unscheduled effect is a judgement
+P09,mro_run_cost,Annual running cost of the predictive-maintenance system,PKR bn/yr,0.2,0.3,0.5,low,ASSUMED,A2,Business Case gives Rs1bn initial cost only
+P10,route_net_recovery,Share of the lost EU/UK revenue recovered by 2026 net of redeployment of the same aircraft,ratio,0.20,0.40,0.60,high,ASSUMED,,Aircraft idled by the ban were redeployed elsewhere; only the yield gap is truly recovered
+P11,route_contribution,Contribution margin on recovered long-haul revenue,ratio,0.25,0.35,0.50,high,ASSUMED,,Higher than P04 because the aircraft already exist

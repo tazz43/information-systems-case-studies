@@ -1,0 +1,999 @@
+{
+  "meta": {
+    "title": "Allianz Arena matchday flow model, Bundesliga 2026/27 home season",
+    "data_status": "Fixtures, prices, capacity, fee rules and half-time length are sourced; flows and behaviours are assumed ranges (data/parameters.csv).",
+    "matches": 17,
+    "parameters_sourced": 6,
+    "parameters_assumed": 33
+  },
+  "asis": {
+    "matches": 17,
+    "avg_empty_per_match": 2161.0619068235296,
+    "avg_attendance": 72862.93809317646,
+    "resold_total": 13588.046784,
+    "fee_revenue": 100381.6956168,
+    "club_net_resale": 100381.69561679995,
+    "gate_mean_wait": 4.059882202644993,
+    "gate_p90_wait": 9.259787094611022,
+    "late_fans": 118112.34252945616,
+    "late_share": 0.09535416820262076,
+    "gate_fan_hours": 83814.23458579148,
+    "ht_lost_share": 0.23465312105471173,
+    "ht_wait_walk": 2.8407300073195803,
+    "ht_fan_hours": 11221.027677338468,
+    "gross_concessions": 2607033.49067353,
+    "club_net_concessions": 651758.3726683825
+  },
+  "scenarios": {
+    "conservative": {
+      "recovered_seats": 4529.348928000001,
+      "empty_per_match": [
+        2161.0619068235296,
+        1894.6296169411764
+      ],
+      "fee_revenue_uplift": 33460.56520560001,
+      "gross_concession_uplift": 409008.81321370695,
+      "club_net_concession_uplift": 102252.20330342674,
+      "gate_mean_wait": [
+        4.059882202644993,
+        2.022203050782571
+      ],
+      "gate_p90_wait": [
+        9.259787094611022,
+        4.521403388476576
+      ],
+      "late_share": [
+        0.09535416820262076,
+        0.0
+      ],
+      "late_fans_avoided": 118112.34252945616,
+      "ht_lost_share": [
+        0.23465312105471173,
+        0.12229577794077628
+      ],
+      "ht_wait_walk": [
+        2.8407300073195803,
+        2.3870444414227423
+      ],
+      "fan_hours_saved": 44132.588896263595,
+      "club_value": 135712.76850902673
+    },
+    "base": {
+      "recovered_seats": 11323.372320000004,
+      "empty_per_match": [
+        2161.0619068235296,
+        1494.9811821176468
+      ],
+      "fee_revenue_uplift": 83651.41301400003,
+      "gross_concession_uplift": 747432.8910584962,
+      "club_net_concession_uplift": 186858.22276462405,
+      "gate_mean_wait": [
+        4.059882202644993,
+        0.557524453006234
+      ],
+      "gate_p90_wait": [
+        9.259787094611022,
+        1.102039990741699
+      ],
+      "late_share": [
+        0.09535416820262076,
+        0.0
+      ],
+      "late_fans_avoided": 118112.34252945616,
+      "ht_lost_share": [
+        0.23465312105471173,
+        0.04808550056547556
+      ],
+      "ht_wait_walk": [
+        2.8407300073195803,
+        1.8512566450590895
+      ],
+      "fan_hours_saved": 76164.34489877733,
+      "club_value": 270509.6357786241
+    },
+    "ambitious": {
+      "recovered_seats": 18117.395711999998,
+      "empty_per_match": [
+        2161.0619068235296,
+        1095.3327472941178
+      ],
+      "fee_revenue_uplift": 133842.26082239999,
+      "gross_concession_uplift": 871096.1418918702,
+      "club_net_concession_uplift": 217774.03547296755,
+      "gate_mean_wait": [
+        4.059882202644993,
+        0.3769721872026476
+      ],
+      "gate_p90_wait": [
+        9.259787094611022,
+        0.5546655942809726
+      ],
+      "late_share": [
+        0.09535416820262076,
+        0.0
+      ],
+      "late_fans_avoided": 118112.34252945616,
+      "ht_lost_share": [
+        0.23465312105471173,
+        0.04838911814035051
+      ],
+      "ht_wait_walk": [
+        2.8407300073195803,
+        0.8754876100177559
+      ],
+      "fan_hours_saved": 80000.02493689804,
+      "club_value": 351616.29629536753
+    }
+  },
+  "levers": {
+    "Seat listing (Zweitmarkt reminders)": {
+      "club_value": 89609.49953317012,
+      "gross_concession_uplift": 23832.346076680347,
+      "recovered_seats": 11323.372320000004,
+      "fan_hours_saved": -4181.570694582208,
+      "late_fans_avoided": -4747.066831156626
+    },
+    "Gate guidance (balance)": {
+      "club_value": 0.0,
+      "gross_concession_uplift": 0.0,
+      "recovered_seats": 0.0,
+      "fan_hours_saved": 53232.18346000343,
+      "late_fans_avoided": 118112.34252945616
+    },
+    "Early-arrival nudges": {
+      "club_value": 0.0,
+      "gross_concession_uplift": 0.0,
+      "recovered_seats": 0.0,
+      "fan_hours_saved": 32956.050319841794,
+      "late_fans_avoided": 118112.34252945616
+    },
+    "Mobile pre-order and pick-up": {
+      "club_value": 179261.40781160654,
+      "gross_concession_uplift": 717045.6312464261,
+      "recovered_seats": 0.0,
+      "fan_hours_saved": 4030.8702482420085,
+      "late_fans_avoided": 0.0
+    },
+    "_all": {
+      "club_value": 270509.6357786241,
+      "sum_of_levers": 268870.9073447767,
+      "interaction": 1638.7284338474274,
+      "fan_hours_saved": 76164.34489877733,
+      "recovered_seats": 11323.372320000004,
+      "gross_concession_uplift": 747432.8910584962,
+      "late_fans_avoided": 118112.34252945616
+    }
+  },
+  "tornado": {
+    "base_club_value": 270509.6357786241,
+    "rows": [
+      {
+        "key": "p_buy",
+        "label": "Share of attending fans who try to buy at half-time",
+        "low_value": 146816.20744843036,
+        "high_value": 465064.1860698913,
+        "swing": 318247.97862146096,
+        "low": 0.18,
+        "high": 0.35
+      },
+      {
+        "key": "service_walk_s",
+        "label": "Walk-up service time per customer",
+        "low_value": 200795.76852634305,
+        "high_value": 364208.1383301736,
+        "swing": 163412.36980383057,
+        "low": 40.0,
+        "high": 70.0
+      },
+      {
+        "key": "pos_per_1000",
+        "label": "Walk-up service positions per 1000 fans",
+        "low_value": 364252.582269781,
+        "high_value": 212397.74728759937,
+        "swing": 151854.8349821816,
+        "low": 10.0,
+        "high": 18.0
+      },
+      {
+        "key": "club_net_share_conc",
+        "label": "Share of gross concession sales that reaches the club as net contribution",
+        "low_value": 195766.34667277453,
+        "high_value": 345252.9248844737,
+        "swing": 149486.57821169915,
+        "low": 0.15,
+        "high": 0.35
+      },
+      {
+        "key": "list_rate_tobe",
+        "label": "Share listed in time with reminders and one-tap listing (LEVER)",
+        "low_value": 215760.6989984135,
+        "high_value": 325258.57255883457,
+        "swing": 109497.87356042105,
+        "low": 0.4,
+        "high": 0.7
+      },
+      {
+        "key": "list_rate_asis",
+        "label": "Share of no-show seats listed in time today (LEVER baseline)",
+        "low_value": 324275.33549852617,
+        "high_value": 216743.936058722,
+        "swing": 107531.39943980417,
+        "low": 0.15,
+        "high": 0.45
+      },
+      {
+        "key": "noshow_base",
+        "label": "Base no-show rate (ticket sold but seat unused)",
+        "low_value": 227543.90347668994,
+        "high_value": 334958.2342315251,
+        "swing": 107414.33075483516,
+        "low": 0.02,
+        "high": 0.07
+      },
+      {
+        "key": "basket_eur",
+        "label": "Average basket per buying fan",
+        "low_value": 219548.30229736306,
+        "high_value": 321470.96925988526,
+        "swing": 101922.6669625222,
+        "low": 8.0,
+        "high": 14.0
+      },
+      {
+        "key": "mobile_adoption_tobe",
+        "label": "Share of buyers using mobile pre-order and pick-up (LEVER)",
+        "low_value": 196454.53392557905,
+        "high_value": 281043.006005764,
+        "swing": 84588.47208018496,
+        "low": 0.15,
+        "high": 0.5
+      },
+      {
+        "key": "walk_back_min",
+        "label": "Minutes needed to be back at the seat before restart",
+        "low_value": 253476.11365008948,
+        "high_value": 327409.25486091967,
+        "swing": 73933.14121083019,
+        "low": 2.0,
+        "high": 4.0
+      },
+      {
+        "key": "avg_ticket_eur",
+        "label": "Average face value of a resold ticket",
+        "low_value": 251401.44498862408,
+        "high_value": 292165.5853406241,
+        "swing": 40764.14035200002,
+        "low": 38.0,
+        "high": 62.0
+      },
+      {
+        "key": "resale_prob",
+        "label": "Probability a listed seat is resold before the 3 h cut-off",
+        "low_value": 249795.25753692753,
+        "high_value": 278795.3870753029,
+        "swing": 29000.12953837536,
+        "low": 0.7,
+        "high": 0.98
+      },
+      {
+        "key": "mobile_basket_uplift",
+        "label": "Basket uplift of mobile orders vs walk-up (LEVER)",
+        "low_value": 257653.73314635712,
+        "high_value": 280794.35788443766,
+        "swing": 23140.624738080543,
+        "low": 0.03,
+        "high": 0.12
+      },
+      {
+        "key": "arrival_tau_min",
+        "label": "Decay of kiosk arrivals (mean minutes)",
+        "low_value": 273809.42863905174,
+        "high_value": 293485.20615683193,
+        "swing": 19675.777517780196,
+        "low": 2.0,
+        "high": 5.0
+      },
+      {
+        "key": "mult_weekend",
+        "label": "No-show multiplier other weekend",
+        "low_value": 265180.5527024152,
+        "high_value": 281167.8019310417,
+        "swing": 15987.24922862649,
+        "low": 0.9,
+        "high": 1.2
+      },
+      {
+        "key": "service_pickup_s",
+        "label": "Pick-up service time per customer",
+        "low_value": 270833.626224515,
+        "high_value": 256397.03171502822,
+        "swing": 14436.594509486808,
+        "low": 15.0,
+        "high": 30.0
+      },
+      {
+        "key": "patience_median_min",
+        "label": "Median patience before a fan gives up",
+        "low_value": 290635.4578096336,
+        "high_value": 300180.59744453523,
+        "swing": 9545.139634901658,
+        "low": 3.0,
+        "high": 8.0
+      },
+      {
+        "key": "mult_highest",
+        "label": "No-show multiplier for highest-demand fixtures",
+        "low_value": 266307.85873776715,
+        "high_value": 274711.4128194812,
+        "swing": 8403.554081714072,
+        "low": 0.5,
+        "high": 0.9
+      },
+      {
+        "key": "mult_midweek",
+        "label": "No-show multiplier midweek fixture",
+        "low_value": 267435.1647731189,
+        "high_value": 274608.9304526309,
+        "swing": 7173.765679511998,
+        "low": 1.1,
+        "high": 1.8
+      },
+      {
+        "key": "pickup_per_1000",
+        "label": "Pick-up lane positions per 1000 fans",
+        "low_value": 264795.19269299216,
+        "high_value": 270610.5228025686,
+        "swing": 5815.330109576462,
+        "low": 3.0,
+        "high": 6.0
+      },
+      {
+        "key": "mult_fri_night",
+        "label": "No-show multiplier Friday night",
+        "low_value": 269638.5356603977,
+        "high_value": 272251.836015077,
+        "swing": 2613.3003546792897,
+        "low": 1.0,
+        "high": 1.3
+      },
+      {
+        "key": "season_credit_ratio",
+        "label": "Seller credit as share of day-ticket price",
+        "low_value": 270509.6357786241,
+        "high_value": 270509.6357786241,
+        "swing": 0.0,
+        "low": 0.8,
+        "high": 1.0
+      },
+      {
+        "key": "gates_n",
+        "label": "Number of entry points in use",
+        "low_value": 270509.6357786241,
+        "high_value": 270509.6357786241,
+        "swing": 0.0,
+        "low": 140.0,
+        "high": 240.0
+      },
+      {
+        "key": "gate_rate_per_h",
+        "label": "Realised entry rate per entry point",
+        "low_value": 270509.6357786241,
+        "high_value": 270509.6357786241,
+        "swing": 0.0,
+        "low": 400.0,
+        "high": 600.0
+      },
+      {
+        "key": "arrival_beta_a",
+        "label": "Arrival profile shape a (Beta over the 90 min before kick-off)",
+        "low_value": 270509.6357786241,
+        "high_value": 270509.6357786241,
+        "swing": 0.0,
+        "low": 3.0,
+        "high": 5.0
+      },
+      {
+        "key": "arrival_beta_b",
+        "label": "Arrival profile shape b",
+        "low_value": 270509.6357786241,
+        "high_value": 270509.6357786241,
+        "swing": 0.0,
+        "low": 1.5,
+        "high": 2.5
+      },
+      {
+        "key": "balance_eff_asis",
+        "label": "Gate balance efficiency today (usable share of entry capacity)",
+        "low_value": 270509.6357786241,
+        "high_value": 270509.6357786241,
+        "swing": 0.0,
+        "low": 0.65,
+        "high": 0.85
+      },
+      {
+        "key": "balance_eff_tobe",
+        "label": "Gate balance efficiency with live gate guidance (LEVER)",
+        "low_value": 270509.6357786241,
+        "high_value": 270509.6357786241,
+        "swing": 0.0,
+        "low": 0.82,
+        "high": 0.94
+      },
+      {
+        "key": "nudge_share_tobe",
+        "label": "Share of fans shifted earlier by early-arrival incentives (LEVER)",
+        "low_value": 270509.6357786241,
+        "high_value": 270509.6357786241,
+        "swing": 0.0,
+        "low": 0.1,
+        "high": 0.4
+      },
+      {
+        "key": "nudge_shift_min",
+        "label": "Minutes earlier that nudged fans arrive",
+        "low_value": 270509.6357786241,
+        "high_value": 270509.6357786241,
+        "swing": 0.0,
+        "low": 10.0,
+        "high": 30.0
+      }
+    ]
+  },
+  "monte_carlo": {
+    "runs": 3000,
+    "seed": 2027,
+    "stats": {
+      "club_value": {
+        "mean": 327069.8926778747,
+        "p10": 187072.41619902378,
+        "p50": 320266.74040181807,
+        "p90": 480951.7462369168
+      },
+      "gross_concession_uplift": {
+        "mean": 948505.3649273599,
+        "p10": 460209.58671026747,
+        "p50": 937172.9499542862,
+        "p90": 1463604.1150405775
+      },
+      "fee_revenue_uplift": {
+        "mean": 90096.45283396891,
+        "p10": 42000.732064289834,
+        "p50": 84693.42804292886,
+        "p90": 144764.92780537187
+      },
+      "recovered_seats": {
+        "mean": 12100.555196778101,
+        "p10": 5734.910063456708,
+        "p50": 11471.708520392378,
+        "p90": 19357.72519025595
+      },
+      "fan_hours_saved": {
+        "mean": 70913.74406168079,
+        "p10": 23443.10394677522,
+        "p50": 67157.84194106908,
+        "p90": 122679.9967100622
+      },
+      "late_fans_avoided": {
+        "mean": 119611.2330033734,
+        "p10": 0.0,
+        "p50": 118137.36366144878,
+        "p90": 246123.94949931037
+      },
+      "gate_wait_tobe": {
+        "mean": 1.3083025128911334,
+        "p10": 0.33550435534581585,
+        "p50": 0.7085151275677815,
+        "p90": 3.279208204006383
+      },
+      "ht_lost_tobe": {
+        "mean": 0.09973429568284885,
+        "p10": 0.014062361336591778,
+        "p50": 0.07678131150748833,
+        "p90": 0.22502500593215588
+      }
+    },
+    "prob_value_positive": 1.0,
+    "drivers": [
+      {
+        "key": "p_buy",
+        "label": "Share of attending fans who try to buy at half-time",
+        "rho": 0.5799227795469755
+      },
+      {
+        "key": "club_net_share_conc",
+        "label": "Share of gross concession sales that reaches the club as net contribution",
+        "rho": 0.33220913380101486
+      },
+      {
+        "key": "service_walk_s",
+        "label": "Walk-up service time per customer",
+        "rho": 0.30316019190668797
+      },
+      {
+        "key": "mobile_adoption_tobe",
+        "label": "Share of buyers using mobile pre-order and pick-up (LEVER)",
+        "rho": 0.29791728643525406
+      },
+      {
+        "key": "pos_per_1000",
+        "label": "Walk-up service positions per 1000 fans",
+        "rho": -0.2390745185638354
+      },
+      {
+        "key": "basket_eur",
+        "label": "Average basket per buying fan",
+        "rho": 0.22354483417164825
+      },
+      {
+        "key": "list_rate_tobe",
+        "label": "Share listed in time with reminders and one-tap listing (LEVER)",
+        "rho": 0.22101220411246714
+      },
+      {
+        "key": "list_rate_asis",
+        "label": "Share of no-show seats listed in time today (LEVER baseline)",
+        "rho": -0.21623354447039383
+      },
+      {
+        "key": "noshow_base",
+        "label": "Base no-show rate (ticket sold but seat unused)",
+        "rho": 0.18110985745665084
+      },
+      {
+        "key": "walk_back_min",
+        "label": "Minutes needed to be back at the seat before restart",
+        "rho": 0.10976045708449524
+      }
+    ],
+    "hist": {
+      "lo": 43276.873627052526,
+      "width": 30795.813719373396,
+      "counts": [
+        8,
+        24,
+        71,
+        95,
+        167,
+        219,
+        290,
+        306,
+        324,
+        335,
+        284,
+        233,
+        167,
+        145,
+        113,
+        90,
+        62,
+        30,
+        12,
+        8,
+        9,
+        3,
+        3,
+        2
+      ]
+    }
+  },
+  "curves": {
+    "typical_fixture": "BL-04",
+    "adoption": [
+      {
+        "adoption": 0.0,
+        "lost_share": 0.2346531210547117,
+        "wait_walk": 2.8407300073195803,
+        "gross_per_1000": 2104.7039170995427
+      },
+      {
+        "adoption": 0.05,
+        "lost_share": 0.18502782084764857,
+        "wait_walk": 2.674417452652539,
+        "gross_per_1000": 2252.1479072236243
+      },
+      {
+        "adoption": 0.1,
+        "lost_share": 0.15226369376383886,
+        "wait_walk": 2.535015941503567,
+        "gross_per_1000": 2353.2236712587583
+      },
+      {
+        "adoption": 0.15,
+        "lost_share": 0.12229577794077628,
+        "wait_walk": 2.3870444414227423,
+        "gross_per_1000": 2446.609854326838
+      },
+      {
+        "adoption": 0.2,
+        "lost_share": 0.09457874232941443,
+        "wait_walk": 2.2253257596290155,
+        "gross_per_1000": 2533.806116812192
+      },
+      {
+        "adoption": 0.25,
+        "lost_share": 0.06960334856162886,
+        "wait_walk": 2.047558542524957,
+        "gross_per_1000": 2613.462734497572
+      },
+      {
+        "adoption": 0.3,
+        "lost_share": 0.04808550056547556,
+        "wait_walk": 1.8512566450590895,
+        "gross_per_1000": 2683.5874466830355
+      },
+      {
+        "adoption": 0.35,
+        "lost_share": 0.03210828204967131,
+        "wait_walk": 1.6342245906132167,
+        "gross_per_1000": 2738.1473911304774
+      },
+      {
+        "adoption": 0.4,
+        "lost_share": 0.025871316763761754,
+        "wait_walk": 1.395866162806497,
+        "gross_per_1000": 2764.8112540222983
+      },
+      {
+        "adoption": 0.45,
+        "lost_share": 0.03175593244353614,
+        "wait_walk": 1.1395461786912031,
+        "gross_per_1000": 2756.5540189740373
+      },
+      {
+        "adoption": 0.5,
+        "lost_share": 0.04838911814035052,
+        "wait_walk": 0.8754876100177559,
+        "gross_per_1000": 2717.2944115424925
+      },
+      {
+        "adoption": 0.55,
+        "lost_share": 0.07258041089641254,
+        "wait_walk": 0.6203630626018706,
+        "gross_per_1000": 2656.1411654014914
+      },
+      {
+        "adoption": 0.6,
+        "lost_share": 0.10140559863320686,
+        "wait_walk": 0.39195715396771835,
+        "gross_per_1000": 2581.421836761743
+      },
+      {
+        "adoption": 0.65,
+        "lost_share": 0.1331912248372159,
+        "wait_walk": 0.2050677052039987,
+        "gross_per_1000": 2497.9424960229176
+      },
+      {
+        "adoption": 0.7,
+        "lost_share": 0.16833399051308995,
+        "wait_walk": 0.07353010156177636,
+        "gross_per_1000": 2404.4941245963173
+      },
+      {
+        "adoption": 0.75,
+        "lost_share": 0.21784203037087313,
+        "wait_walk": 0.008810777489750931,
+        "gross_per_1000": 2268.3809001479835
+      },
+      {
+        "adoption": 0.8,
+        "lost_share": 0.2674601835018836,
+        "wait_walk": 0.0,
+        "gross_per_1000": 2131.9406392789865
+      },
+      {
+        "adoption": 0.85,
+        "lost_share": 0.3163725239680367,
+        "wait_walk": 0.0,
+        "gross_per_1000": 1997.5966420246168
+      },
+      {
+        "adoption": 0.9,
+        "lost_share": 0.36574839017378447,
+        "wait_walk": 0.0,
+        "gross_per_1000": 1861.8759733236507
+      },
+      {
+        "adoption": 0.95,
+        "lost_share": 0.4147871963543731,
+        "wait_walk": 0.0,
+        "gross_per_1000": 1727.156372897407
+      },
+      {
+        "adoption": 1.0,
+        "lost_share": 0.465033559633233,
+        "wait_walk": 0.0,
+        "gross_per_1000": 1588.850327889298
+      }
+    ],
+    "listing": [
+      {
+        "list_rate": 0.0,
+        "empty": 3000.96,
+        "resold": 0.0,
+        "fee_revenue": 0.0
+      },
+      {
+        "list_rate": 0.05,
+        "empty": 2865.9168,
+        "resold": 135.0432,
+        "fee_revenue": 997.6316400000001
+      },
+      {
+        "list_rate": 0.1,
+        "empty": 2730.8736,
+        "resold": 270.0864,
+        "fee_revenue": 1995.2632800000001
+      },
+      {
+        "list_rate": 0.15,
+        "empty": 2595.8304,
+        "resold": 405.12960000000004,
+        "fee_revenue": 2992.89492
+      },
+      {
+        "list_rate": 0.2,
+        "empty": 2460.7871999999998,
+        "resold": 540.1728,
+        "fee_revenue": 3990.5265600000002
+      },
+      {
+        "list_rate": 0.25,
+        "empty": 2325.744,
+        "resold": 675.216,
+        "fee_revenue": 4988.1582
+      },
+      {
+        "list_rate": 0.3,
+        "empty": 2190.7008,
+        "resold": 810.2592000000001,
+        "fee_revenue": 5985.78984
+      },
+      {
+        "list_rate": 0.35,
+        "empty": 2055.6576,
+        "resold": 945.3024,
+        "fee_revenue": 6983.42148
+      },
+      {
+        "list_rate": 0.4,
+        "empty": 1920.6144,
+        "resold": 1080.3456,
+        "fee_revenue": 7981.0531200000005
+      },
+      {
+        "list_rate": 0.45,
+        "empty": 1785.5712,
+        "resold": 1215.3888,
+        "fee_revenue": 8978.68476
+      },
+      {
+        "list_rate": 0.5,
+        "empty": 1650.528,
+        "resold": 1350.432,
+        "fee_revenue": 9976.3164
+      },
+      {
+        "list_rate": 0.55,
+        "empty": 1515.4847999999997,
+        "resold": 1485.4752000000003,
+        "fee_revenue": 10973.948040000003
+      },
+      {
+        "list_rate": 0.6,
+        "empty": 1380.4415999999999,
+        "resold": 1620.5184000000002,
+        "fee_revenue": 11971.57968
+      },
+      {
+        "list_rate": 0.65,
+        "empty": 1245.3984,
+        "resold": 1755.5616,
+        "fee_revenue": 12969.21132
+      },
+      {
+        "list_rate": 0.7,
+        "empty": 1110.3552,
+        "resold": 1890.6048,
+        "fee_revenue": 13966.84296
+      },
+      {
+        "list_rate": 0.75,
+        "empty": 975.3119999999997,
+        "resold": 2025.6480000000004,
+        "fee_revenue": 14964.474600000001
+      },
+      {
+        "list_rate": 0.8,
+        "empty": 840.2687999999998,
+        "resold": 2160.6912,
+        "fee_revenue": 15962.106240000001
+      },
+      {
+        "list_rate": 0.85,
+        "empty": 705.2256000000002,
+        "resold": 2295.7344,
+        "fee_revenue": 16959.737879999997
+      },
+      {
+        "list_rate": 0.9,
+        "empty": 570.1824000000001,
+        "resold": 2430.7776,
+        "fee_revenue": 17957.36952
+      },
+      {
+        "list_rate": 0.95,
+        "empty": 435.1392000000001,
+        "resold": 2565.8208,
+        "fee_revenue": 18955.00116
+      },
+      {
+        "list_rate": 1.0,
+        "empty": 300.096,
+        "resold": 2700.864,
+        "fee_revenue": 19952.6328
+      }
+    ],
+    "gate_grid": {
+      "eta": [
+        0.6,
+        0.65,
+        0.7,
+        0.75,
+        0.8,
+        0.85,
+        0.9,
+        0.95,
+        1.0
+      ],
+      "nudge": [
+        0.0,
+        0.05,
+        0.1,
+        0.15,
+        0.2,
+        0.25,
+        0.3,
+        0.35,
+        0.4,
+        0.45,
+        0.5
+      ],
+      "mean_wait": [
+        [
+          8.638994810590997,
+          8.140213230270403,
+          7.693920635258431,
+          7.301865641606255,
+          6.965230023890206,
+          6.6846886738430715,
+          6.4604655392942,
+          6.292385047748609,
+          6.179918707837076,
+          6.122226748714524,
+          6.118194803283576
+        ],
+        [
+          6.690480707677263,
+          6.231432398701066,
+          5.817898160433614,
+          5.452156579523889,
+          5.135904862479125,
+          4.870316437226552,
+          4.656095823458855,
+          4.493530035129737,
+          4.382535983944093,
+          4.322703536408121,
+          4.313334039900088
+        ],
+        [
+          5.1223743441873255,
+          4.698971736439643,
+          4.316433066830051,
+          3.975672970758522,
+          3.6788620234959706,
+          3.4276327964558475,
+          3.223132612839898,
+          3.0660740687089554,
+          2.957640564142731,
+          2.8998701550082733,
+          2.8928778356587634
+        ],
+        [
+          3.858369553315318,
+          3.4658316847408988,
+          3.1128256517955513,
+          2.79595160331941,
+          2.5178141576335573,
+          2.2815445214561705,
+          2.0914524284839833,
+          1.9497712472409776,
+          1.860855530952593,
+          1.82468860245666,
+          1.8369987314202052
+        ],
+        [
+          2.8360088879858303,
+          2.475154902630994,
+          2.1503865484292617,
+          1.8574790194819963,
+          1.606961261477125,
+          1.4027912456334632,
+          1.249010686014596,
+          1.149274095415325,
+          1.0996596295538963,
+          1.092610774615218,
+          1.1196170640390692
+        ],
+        [
+          2.0123419904152673,
+          1.6849775944351406,
+          1.393754062704309,
+          1.143290208503533,
+          0.9412223931728542,
+          0.7934568249189249,
+          0.7031105031239077,
+          0.6575648187222544,
+          0.642378580412309,
+          0.6477675054958038,
+          0.6720814278439171
+        ],
+        [
+          1.3588876413449678,
+          1.078315423665689,
+          0.8407074415373182,
+          0.6557559390126839,
+          0.5339528674411476,
+          0.4684824302127389,
+          0.43552877652323424,
+          0.4180252436127146,
+          0.4107353815837689,
+          0.41197740326806553,
+          0.42157296241542985
+        ],
+        [
+          0.8699619716862859,
+          0.6546463467113058,
+          0.49812190524212374,
+          0.4124609359284001,
+          0.3800621624321072,
+          0.369372217772392,
+          0.3630381415341138,
+          0.358111637793231,
+          0.3545927065497433,
+          0.35248134780365065,
+          0.3517775615549531
+        ],
+        [
+          0.5480758928980949,
+          0.42184461778092147,
+          0.3769788873980169,
+          0.3669499333540767,
+          0.35825817318266184,
+          0.3509036068837722,
+          0.3448862344574081,
+          0.34020605590356945,
+          0.33686307122225606,
+          0.33485728041346796,
+          0.33418868347720526
+        ]
+      ]
+    },
+    "equivalence": {
+      "target_lost_share": 0.04808550056547556,
+      "walkup_positions_needed": 22.856666279953565,
+      "walkup_positions_today": 15.0,
+      "extra_positions_per_1000": 7.856666279953565,
+      "extra_positions_whole_stadium": 589.4385309872363
+    },
+    "adoption_for_lost_share_10pct": 0.2
+  },
+  "des_validation": {
+    "reps": 400,
+    "servers": 15,
+    "des_lost_share": 0.21181999999999987,
+    "fluid_lost_share": 0.2346531210547117,
+    "des_wait_min": 2.476838932469289,
+    "fluid_wait_min": 2.8407300073195803
+  }
+}

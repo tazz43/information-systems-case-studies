@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PIA Turnaround: evidence, audit and 2026 bridge</title>
+<style>
+:root{--bg:#f6f7f6;--surface:#fff;--line:#e3e7e4;--ink:#191919;--ink2:#5f6661;--s1:#257de0;--s2:#f47230;--green:#0b5d3b;--gold:#b98a2b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+header{background:var(--green);color:#fff;padding:20px 28px}
+header h1{margin:0;font-size:20px;font-weight:700}
+header p{margin:4px 0 0;color:#cfe8dc;max-width:920px;font-size:13px}
+.flag{background:#fff7e0;border-bottom:1px solid #ecd9a0;padding:8px 28px;font-size:12.5px;color:#5a4710}
+main{max-width:1120px;margin:0 auto;padding:18px 20px 60px}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:16px}
+.tabs button{border:1px solid var(--line);background:#fff;padding:8px 14px;border-radius:8px;font-weight:600;font-size:13px;cursor:pointer;color:var(--ink2)}
+.tabs button.on{background:var(--green);color:#fff;border-color:var(--green)}
+.panel{display:none}.panel.on{display:block}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}
+.kpi,.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.kpi b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--ink2)}
+.kpi span{font-size:22px;font-weight:700}.kpi small{display:block;color:var(--ink2);font-size:12px}
+.card{margin-bottom:14px}.card h2{margin:0 0 4px;font-size:15px}.card p.sub{margin:0 0 10px;color:var(--ink2);font-size:12.5px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.callout{border-left:4px solid var(--s2);background:#fff;padding:10px 14px;border-radius:0 10px 10px 0;margin:0 0 14px;border:1px solid var(--line);border-left-width:4px}
+table{width:100%;border-collapse:collapse;font-size:12.5px}th,td{padding:7px 8px;border-bottom:1px solid #eef1ef;text-align:left;vertical-align:top}
+th{font-size:11px;text-transform:uppercase;color:var(--ink2);background:#fafbfa;position:sticky;top:0}
+.scroll{max-height:430px;overflow:auto}
+.pill{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:700}
+.High{background:#fde4e4;color:#a11a1a}.Medium{background:#fdf0d5;color:#8a5a00}.Low{background:#e6f0fb;color:#1c5aa6}.Info{background:#eee;color:#555}
+.ok{background:#dff3e7;color:#14633a}.bad{background:#fde4e4;color:#a11a1a}.mid{background:#fdf0d5;color:#8a5a00}
+.ctl{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:10px}
+.ctl label{font-size:12.5px;display:block}.ctl strong{float:right}
+.ctl input{width:100%;accent-color:var(--green)}
+.btns button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:5px 11px;font-size:12px;cursor:pointer;margin-right:6px}
+.big{font-size:30px;font-weight:800}
+svg text{font:11px -apple-system,Segoe UI,Roboto,sans-serif;fill:#5f6661}
+.tip{position:fixed;pointer-events:none;background:#191919;color:#fff;padding:5px 9px;border-radius:6px;font-size:12px;display:none;z-index:9}
+select{padding:5px 8px;border:1px solid var(--line);border-radius:6px;font-size:12.5px;margin-bottom:8px}
+@media(max-width:860px){.kpis,.g2,.ctl{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.kpis,.g2,.ctl{grid-template-columns:1fr}main{padding:12px}}
+</style>
+</head>
+<body>
+<header>
+<h1>PIA turnaround: what the data show, what they cannot, and what 2026 could look like</h1>
+<p>An information-systems review of the author's six PIA data modules: rule-based data audit, a test of the groundings-cause-cancellations story, and a 2026 profit bridge built from mechanisms and sourced anchors.</p>
+</header>
+<div class="flag"><b>Data status:</b> the six modules are author-compiled, illustrative data, not PIA internal records. Public sources are used only where tagged S1 to S11 (see the sources file). Nothing here is investment or privatisation advice.</div>
+<main>
+<div class="tabs" id="tabs">
+<button data-t="t1" class="on">1 What happened</button><button data-t="t2">2 Data audit</button><button data-t="t3">3 2026 bridge</button><button data-t="t4">4 Sale outcome &amp; governance</button>
+</div>
+
+<section class="panel on" id="t1">
+<div class="kpis" id="kpis"></div>
+<div class="callout" id="causal"></div>
+<div class="g2">
+<div class="card"><h2>Cancellation rate by quarter</h2><p class="sub">% of flights operated. Orange = 2023. Steps up in 2023 Q1, down in 2024 Q1.</p><div id="c1"></div></div>
+<div class="card"><h2>Aircraft grounded at once (average)</h2><p class="sub">Physical groundings from the log; EASA route-ban rows excluded. Orange = 2023. No matching step.</p><div id="c2"></div></div>
+</div>
+<div class="card"><h2>Maintenance log versus the README</h2><p class="sub">The maintenance PDF was not loaded in v1. 294 events across 25 of 34 tails.</p><div id="maint"></div></div>
+</section>
+
+<section class="panel" id="t2">
+<div class="card"><h2>Findings from rules that run on the data <span id="fcount" style="color:#5f6661;font-weight:400"></span></h2>
+<select id="sev"><option value="">All severities</option><option>High</option><option>Medium</option><option>Low</option><option>Info</option></select>
+<div class="scroll"><table><thead><tr><th>ID</th><th>Sev.</th><th>Where</th><th>Issue</th><th>Evidence</th><th>Treatment</th></tr></thead><tbody id="frows"></tbody></table></div></div>
+<div class="card"><h2>README and Business Case claims against the data</h2><div class="scroll"><table><thead><tr><th>Claim</th><th>Data say</th><th>Verdict</th></tr></thead><tbody id="crows"></tbody></table></div></div>
+</section>
+
+<section class="panel" id="t3">
+<div class="card">
+<h2>2026 net result bridge (PKR bn)</h2>
+<p class="sub">Start at the 2024 underlying loss (sourced). Each lever is aircraft-days or sourced revenue at risk times a margin. Pick an assumption set, then move the levers.</p>
+<div class="btns" style="margin-bottom:10px"><button data-p="cons">Conservative assumptions</button><button data-p="base">Base assumptions</button><button data-p="opt">Optimistic assumptions</button></div>
+<div class="ctl">
+<div><label>Leased A320s <strong id="vL"></strong></label><input id="sL" type="range" min="0" max="5" step="1" value="5"></div>
+<div><label>Predictive-MRO cut in C-check days <strong id="vM"></strong></label><input id="sM" type="range" min="0" max="40" step="5" value="30"></div>
+<div><label>Share of EU/UK lost revenue recovered, net <strong id="vR"></strong></label><input id="sR" type="range" min="0" max="100" step="5" value="40"></div>
+</div>
+<div id="bridge"></div>
+<div class="kpis" style="margin-top:10px">
+<div class="kpi"><b>Your 2026 result</b><span id="o1"></span></div>
+<div class="kpi"><b>Business Case target</b><span>+50.0</span><small>not reachable, see below</small></div>
+<div class="kpi"><b>Ceiling, all favourable</b><span id="o3"></span><small id="o3s"></small></div>
+<div class="kpi"><b>Monte Carlo (5,000 runs)</b><span id="o4"></span><small id="o4s"></small></div>
+</div></div>
+<div class="g2">
+<div class="card"><h2>What moves the answer</h2><p class="sub">Result with one assumption at its low and high end, others at base.</p><div id="tor"></div></div>
+<div class="card"><h2>Why v1 reached +50</h2><div id="v1"></div></div>
+</div>
+</section>
+
+<section class="panel" id="t4">
+<div class="card"><h2>Business Case forecast against the public outcome</h2><div id="sale"></div></div>
+<div class="card"><h2>Who owns which data (RACI)</h2>
+<table><thead><tr><th>Stakeholder</th><th>System touchpoint</th><th>RACI</th><th>Gap this review found</th></tr></thead><tbody>
+<tr><td>Privatisation Board / Holding company</td><td>Reported vs underlying result, debt position</td><td>A</td><td>Three debt figures; profit cause misstated in v1</td></tr>
+<tr><td>MRO and spare parts</td><td>Maintenance log, groundings</td><td>R</td><td>9 tails with no records; one type mismatch</td></tr>
+<tr><td>Flight operations</td><td>Delay and cancellation log</td><td>R</td><td>Log holds 1.6% of delay hours; no cancellation reason codes</td></tr>
+<tr><td>Finance and data governance</td><td>P&amp;L, aircraft master data</td><td>R / C</td><td>P&amp;L does not foot; registry and log disagree on status</td></tr>
+<tr><td>PCAA / EASA / UK CAA</td><td>Route authorisations</td><td>I / C</td><td>Ban rows still open after the 29 Nov 2024 lift</td></tr>
+</tbody></table></div>
+</section>
+</main>
+<div class="tip" id="tip"></div>
+<script>
+/*__DATA__*/
+const S = PIA.S, $ = id => document.getElementById(id);
+const f1 = x => (Math.round(x*10)/10).toFixed(1), sgn = x => (x>=0?'+':'') + f1(x);
+const tip = $('tip');
+function hover(el, text){el.addEventListener('mousemove',e=>{tip.style.display='block';tip.textContent=text;tip.style.left=e.clientX+12+'px';tip.style.top=e.clientY+12+'px'});el.addEventListener('mouseleave',()=>tip.style.display='none')}
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.querySelectorAll('.panel').forEach(p=>p.classList.remove('on'));$(b.dataset.t).classList.add('on')});
+
+/* ---------- tab 1 ---------- */
+(function(){
+  const ops=PIA.ops, av=S.availability.by_year, g=S.operations.grounding_vs_cancellation;
+  const k=[['Availability 2022 → 2024',av['2022'].availability_pct+'% → '+av['2024'].availability_pct+'%','physical groundings, 34 tails'],
+    ['On-time 2022 Q1 → 2024 Q4',ops[0].on_time_pct+'% → '+ops[11].on_time_pct+'%','operations table'],
+    ['Load factor',ops[0].load_factor_pct+'% → '+ops[11].load_factor_pct+'%','RPK/ASK recomputed, matches'],
+    ['Cancellation peak',f1(Math.max(...S.operations.cancel_rate_pct))+'%','2023 Q3; 1.3% by 2024 Q4']];
+  $('kpis').innerHTML=k.map(x=>`<div class="kpi"><b>${x[0]}</b><span>${x[1]}</span><small>${x[2]}</small></div>`).join('');
+  $('causal').innerHTML=`<b>Do groundings explain the 2023 cancellation plateau? The log says not clearly.</b> Rank correlation across 12 quarters: ρ = ${g.spearman_rho} (permutation p = ${g.perm_p}); Pearson r² = ${g.r2_pearson}. 2023 Q3 had ${g.q3_2023_grounded} aircraft grounded and ${g.q3_2023_cancel_pct}% cancellations; 2024 Q4 had the same ${g.q4_2024_grounded} grounded and ${g.q4_2024_cancel_pct}%. The data cannot say what drove the plateau: cancellations carry no reason code.`;
+  function bars(id,vals,fmt,color,hi){
+    const W=520,H=210,m={l:44,r:8,t:10,b:30},n=vals.length,bw=(W-m.l-m.r)/n,mx=[1,2,2.5,5,10].find(q=>q*4>=Math.max(...vals)*1.03)*4;
+    let s=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img">`;
+    for(let i=0;i<=4;i++){const y=m.t+(H-m.t-m.b)*(1-i/4);s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y}" y2="${y}" stroke="#eceeed"/><text x="${m.l-5}" y="${y+4}" text-anchor="end">${fmt(mx*i/4)}</text>`}
+    vals.forEach((v,i)=>{const h=(H-m.t-m.b)*v/mx,x=m.l+i*bw+bw*.15,y=H-m.b-h;
+      s+=`<rect x="${x}" y="${y}" width="${bw*.7}" height="${h}" rx="3" fill="${hi&&hi(i)?'#f47230':color}" data-i="${i}"/>`;
+      s+=`<text x="${x+bw*.35}" y="${H-m.b+13}" text-anchor="middle">${ops[i].quarter.slice(2,4)}${ops[i].quarter.slice(5)}</text>`});
+    $(id).innerHTML=s+'</svg>';
+    $(id).querySelectorAll('rect').forEach(r=>hover(r,ops[r.dataset.i].quarter+': '+fmt(vals[r.dataset.i])));
+  }
+  bars('c1',S.operations.cancel_rate_pct,x=>f1(x)+'%','#257de0',i=>i>=4&&i<=7);
+  bars('c2',S.availability.quarterly_avg_grounded_physical,x=>f1(x),'#257de0',i=>i>=4&&i<=7);
+  const m=S.maintenance;
+  $('maint').innerHTML=`<table><thead><tr><th></th><th>README says</th><th>Log has</th></tr></thead><tbody>
+  <tr><td>Events (A / B / C)</td><td>295 (~200 / ~70 / ~25)</td><td>${m.events} (${m.by_type.A} / ${m.by_type.B} / ${m.by_type.C})</td></tr>
+  <tr><td>Mean duration, days (A / B / C)</td><td>2-4 / 7-14 / 14-30</td><td>${m.mean_duration_days.A} / ${m.mean_duration_days.B} / ${m.mean_duration_days.C}</td></tr>
+  <tr><td>Cost per year</td><td>PKR 8-10bn, 25bn in 2023</td><td>PKR ${f1(m.cost_total_pkr_m/3000)}bn; 2023 is lowest (${f1(m.cost_by_year_pkr_m['2023']/1000)}bn)</td></tr>
+  <tr><td>C-checks per year 2022 / 2023 / 2024</td><td>~25 in total</td><td>${m.c_checks_by_year['2022']} / ${m.c_checks_by_year['2023']} / ${m.c_checks_by_year['2024']}</td></tr>
+  <tr><td>Tails with no record</td><td>not mentioned</td><td>${m.tails_without.length}: ${m.tails_without.join(', ')}</td></tr></tbody></table>`;
+})();
+
+/* ---------- tab 2 ---------- */
+(function(){
+  const F=PIA.findings;
+  function draw(){const v=$('sev').value, r=F.filter(x=>!v||x.severity===v);
+    $('fcount').textContent=`(${r.length} of ${F.length})`;
+    $('frows').innerHTML=r.map(x=>`<tr><td>${x.finding_id}<br><small>${x.rule_id}</small></td><td><span class="pill ${x.severity}">${x.severity}</span></td><td>${x.record}</td><td>${x.issue}</td><td>${x.evidence}</td><td>${x.treatment}</td></tr>`).join('')}
+  $('sev').onchange=draw;draw();
+  const cls=v=>/^Consistent|in range/.test(v)?'ok':/Partly|Total|Only|Different|Value/.test(v)?'mid':'bad';
+  $('crows').innerHTML=S.claims.map(c=>`<tr><td>${c.claim}<br><small>${c.from}</small></td><td>${c.data}</td><td><span class="pill ${cls(c.verdict)}">${c.verdict}</span></td></tr>`).join('');
+})();
+
+/* ---------- tab 3: JS port of the Python model ---------- */
+const M=S.model, P=M.params, DV=S.derived;
+let A={}; // active assumptions
+function setSet(mode){for(const n in P){const p=P[n];A[n]=(mode==='base'||p.fav==='none')?p.base:(mode==='opt'?(p.fav==='high'?p.high:p.low):(p.fav==='high'?p.low:p.high))}}
+function model(L,cut,rho){
+  const lease=L*(A.a320_in_service_share*A.a320_size_factor*DV.rev_per_aircraft_day_pkr_m*365/1000*A.contribution_margin-A.lease_cost_per_aircraft);
+  const days=cut*(DV.c_check_days_per_year+A.mro_epsilon*DV.addressable_grounding_days_per_year);
+  const mro=days*DV.rev_per_aircraft_day_pkr_m/1000*A.contribution_margin-(cut>0?A.mro_run_cost:0);
+  const route=A.ban_revenue_loss*rho*A.route_contribution;
+  return {baseline:A.baseline_net_2024,lease,mro,route,total:A.baseline_net_2024+lease+mro+route};
+}
+window.__model=(L,c,r)=>{setSet('base');return model(L,c,r)};
+function render(){
+  const L=+$('sL').value,cut=+$('sM').value/100,rho=+$('sR').value/100;
+  $('vL').textContent='+'+L;$('vM').textContent=Math.round(cut*100)+'%';$('vR').textContent=Math.round(rho*100)+'%';
+  const r=model(L,cut,rho);
+  const items=[['2024 underlying',r.baseline,'#5f6661'],['Leased A320s',r.lease,null],['Predictive MRO',r.mro,null],['EU/UK routes',r.route,null],['2026 result',r.total,'#257de0']];
+  const W=760,H=230,m={l:120,r:30,t:10,b:28},lo=-12,hi=56,X=v=>m.l+(W-m.l-m.r)*(v-lo)/(hi-lo);
+  let s=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img">`;
+  for(let v=-10;v<=50;v+=10)s+=`<line x1="${X(v)}" x2="${X(v)}" y1="${m.t}" y2="${H-m.b}" stroke="#eceeed"/><text x="${X(v)}" y="${H-10}" text-anchor="middle">${v}</text>`;
+  s+=`<line x1="${X(0)}" x2="${X(0)}" y1="${m.t}" y2="${H-m.b}" stroke="#9aa19d"/>`;
+  s+=`<line x1="${X(50)}" x2="${X(50)}" y1="${m.t}" y2="${H-m.b}" stroke="#f47230" stroke-dasharray="4 3"/><text x="${X(50)-4}" y="${m.t+10}" text-anchor="end" style="fill:#c24d12">Business Case +50</text>`;
+  let run=0;const bh=(H-m.t-m.b)/items.length;
+  items.forEach((it,i)=>{const y=m.t+i*bh+bh*.2,h=bh*.6;let a,b;
+    if(i===0||i===4){a=0;b=it[1];run=i===0?it[1]:run}else{a=run;b=run+it[1];run=b}
+    const x=Math.min(X(a),X(b)),w=Math.max(2,Math.abs(X(a)-X(b))),col=it[2]||(it[1]>=0?'#257de0':'#f47230');
+    s+=`<text x="${m.l-8}" y="${y+h/2+4}" text-anchor="end">${it[0]}</text><rect data-k="${i}" x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="${col}"/>`;
+    s+=`<text x="${Math.max(X(a),X(b))+6}" y="${y+h/2+4}" style="fill:#191919;font-weight:600">${sgn(it[1])}</text>`});
+  $('bridge').innerHTML=s+'</svg>';
+  $('bridge').querySelectorAll('rect').forEach(e=>hover(e,items[e.dataset.k][0]+': '+sgn(items[e.dataset.k][1])+' PKR bn'));
+  $('o1').textContent=sgn(r.total);
+  $('o3').textContent=sgn(M.ceiling_pkr_b);$('o3s').textContent='full route recovery: '+sgn(M.ceiling_full_route_recovery_pkr_b);
+  $('o4').textContent=sgn(M.mc.median);$('o4s').textContent=`80% range ${sgn(M.mc.p10)} to ${sgn(M.mc.p90)}; none reach +50`;
+}
+document.querySelectorAll('.btns button').forEach(b=>b.onclick=()=>{setSet(b.dataset.p);$('sL').value=5;$('sM').value=30;$('sR').value=Math.round(A.route_net_recovery*100);render()});
+['sL','sM','sR'].forEach(id=>$(id).oninput=render);
+setSet('base');$('sR').value=Math.round(P.route_net_recovery.base*100);render();
+(function(){
+  const t=M.tornado,W=520,rowH=26,H=t.length*rowH+30,x0=290,lo=-2,hi=8,X=v=>40+(W-60)*(v-lo)/(hi-lo),base=M.scenarios.base.total;
+  let s=`<svg viewBox="0 0 ${W} ${H}" width="100%">`;
+  s+=`<line x1="${X(base)}" x2="${X(base)}" y1="0" y2="${H-18}" stroke="#9aa19d"/><text x="${X(base)}" y="${H-4}" text-anchor="middle">base ${sgn(base)}</text>`;
+  t.forEach((d,i)=>{const y=i*rowH+4,a=Math.min(d.at_low,d.at_high),b=Math.max(d.at_low,d.at_high);
+    s+=`<rect x="${X(a)}" y="${y}" width="${X(b)-X(a)}" height="16" rx="3" fill="#257de0" data-i="${i}"/>`;
+    s+=`<text x="${X(a)-4}" y="${y+12}" text-anchor="end">${d.param.replace(/_/g,' ')}</text>`});
+  $('tor').innerHTML=s+'</svg>';
+  $('tor').querySelectorAll('rect').forEach(e=>{const d=t[e.dataset.i];hover(e,`${d.param}: ${sgn(d.at_low)} (low) to ${sgn(d.at_high)} (high)`)});
+  const v=M.v1;
+  $('v1').innerHTML=`<p style="margin-top:0">v1 used coefficients that sum to +${v.reproduces_50}: they were tuned to land on the target. Tested against the data:</p><table><tbody>
+  <tr><td>Profit per leased A320</td><td>PKR ${v.lease_profit_per_aircraft_pkr_b}bn (US$${v.lease_profit_per_aircraft_usd_m}m a year), a ${v.lease_margin_pct}% margin</td></tr>
+  <tr><td>Revenue of that A320</td><td>${v.lease_rev_vs_fleet_avg_aircraft_x}x the fleet-average aircraft, which includes B777s</td></tr>
+  <tr><td>+5 pts load factor</td><td>PKR ${v.lf_5pp_rev_v1_pkr_b}bn revenue in v1; the data imply ${v.lf_5pp_rev_from_data_pkr_b}bn</td></tr>
+  <tr><td>Maintenance saving</td><td>PKR ${v.mro_claim_pkr_b}bn claimed; the whole C-check cost pool is ${v.mro_c_check_cost_pool_pkr_b}bn a year</td></tr>
+  <tr><td>Needed for +50 from routes alone</td><td>${Math.round(M.route_recovery_needed_for_target*100)}% of the lost revenue (impossible above 100%)</td></tr></tbody></table>`;
+})();
+
+/* ---------- tab 4 ---------- */
+(function(){const s=S.sale;
+  $('sale').innerHTML=`<table><thead><tr><th>Item</th><th>Business Case (Aug 2025)</th><th>Public outcome</th></tr></thead><tbody>
+  <tr><td>Sale value</td><td>PKR ${s.forecast_value_pkr_b[0]}-${s.forecast_value_pkr_b[1]}bn</td><td>PKR ${s.outcome_value_pkr_b}bn for ${s.stake_sold_pct}% (reserve ${s.reserve_pkr_b}bn; US$${s.usd_m}m; implies ${s.implied_100pct_value_pkr_b}bn for 100%) <span class="pill ok">in range</span></td></tr>
+  <tr><td>Timing</td><td>Complete by Dec 2025</td><td>Auction ${s.auction_date}; management handover ${s.management_handover} <span class="pill mid">auction on time, handover later</span></td></tr>
+  <tr><td>State stake kept</td><td>${s.govt_retained_forecast_pct}%</td><td>${s.govt_retained_outcome_pct}% <span class="pill mid">differs</span></td></tr>
+  <tr><td>Cash to the state</td><td>"ROI" read as sale value</td><td>about PKR ${s.cash_to_govt_pkr_b}bn (${s.cash_share_pct}%); about ${s.reinvested_pkr_b}bn is reinvested in the airline <span class="pill bad">differs</span></td></tr>
+  <tr><td>Net profit 2026</td><td>PKR 50bn</td><td>Not yet reported. H1 2025 net was PKR ${M.h1_2025_net_pkr_b}bn; model base ${sgn(M.scenarios.base.total)}bn, ceiling ${sgn(M.ceiling_pkr_b)}bn</td></tr></tbody></table>
+  <p class="sub" style="margin-top:8px">Sources S5 to S10 in data/sources.csv. FY2026 results were not available when this was built.</p>`})();
+</script>
+</body>
+</html>

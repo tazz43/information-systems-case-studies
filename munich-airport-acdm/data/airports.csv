@@ -1,0 +1,20 @@
+iata,name,lat,lon,in_eu
+MUC,Munich,48.3538,11.7861,yes
+BER,Berlin Brandenburg,52.3667,13.5033,yes
+FRA,Frankfurt,50.0379,8.5622,yes
+MAD,Madrid,40.4936,-3.5668,yes
+ATH,Athens,37.9364,23.9445,yes
+LHR,London Heathrow,51.47,-0.4543,no
+LIS,Lisbon,38.7813,-9.1359,yes
+PEK,Beijing Capital,40.0801,116.5846,no
+JFK,New York JFK,40.6413,-73.7781,no
+LAX,Los Angeles,33.9416,-118.4085,no
+PMI,Palma de Mallorca,39.5517,2.7388,yes
+CDG,Paris CDG,49.0097,2.5479,yes
+IST,Istanbul,41.2753,28.7519,no
+AMS,Amsterdam,52.3105,4.7683,yes
+OTP,Bucharest Otopeni,44.5711,26.085,yes
+BCN,Barcelona,41.2974,2.0833,yes
+HND,Tokyo Haneda,35.5494,139.7798,no
+STR,Stuttgart,48.6899,9.222,yes
+FCO,Rome Fiumicino,41.8003,12.2389,yes

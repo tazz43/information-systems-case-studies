@@ -1,0 +1,240 @@
+{
+  "total_cases": 24,
+  "steps": {
+    "as_is": {
+      "zna_cases": 24,
+      "deflected": 0,
+      "moved": 0,
+      "breaches": 20,
+      "within_target_pct": 16.7,
+      "critical_wait": 17.1,
+      "yellow_time": 41.2,
+      "passau_cases": 20,
+      "load": {
+        "Klinikum Passau": 20,
+        "Krankenhaus Vilshofen": 1,
+        "Krankenhaus Rotthalmünster": 1,
+        "Krankenhaus Freyung": 1,
+        "DONAUISAR Deggendorf": 1,
+        "KVB 116 117": 0
+      }
+    },
+    "deflect": {
+      "zna_cases": 18,
+      "deflected": 6,
+      "moved": 0,
+      "breaches": 12,
+      "within_target_pct": 33.3,
+      "critical_wait": 12.6,
+      "yellow_time": 30.1,
+      "passau_cases": 14,
+      "load": {
+        "Klinikum Passau": 14,
+        "Krankenhaus Vilshofen": 1,
+        "Krankenhaus Rotthalmünster": 1,
+        "Krankenhaus Freyung": 1,
+        "DONAUISAR Deggendorf": 1,
+        "KVB 116 117": 6
+      }
+    },
+    "prealert": {
+      "zna_cases": 18,
+      "deflected": 6,
+      "moved": 0,
+      "breaches": 9,
+      "within_target_pct": 50.0,
+      "critical_wait": 8.8,
+      "yellow_time": 30.1,
+      "passau_cases": 14,
+      "load": {
+        "Klinikum Passau": 14,
+        "Krankenhaus Vilshofen": 1,
+        "Krankenhaus Rotthalmünster": 1,
+        "Krankenhaus Freyung": 1,
+        "DONAUISAR Deggendorf": 1,
+        "KVB 116 117": 6
+      }
+    },
+    "rebalance": {
+      "zna_cases": 18,
+      "deflected": 6,
+      "moved": 0,
+      "breaches": 9,
+      "within_target_pct": 50.0,
+      "critical_wait": 8.8,
+      "yellow_time": 30.1,
+      "passau_cases": 14,
+      "load": {
+        "Klinikum Passau": 14,
+        "Krankenhaus Vilshofen": 1,
+        "Krankenhaus Rotthalmünster": 1,
+        "Krankenhaus Freyung": 1,
+        "DONAUISAR Deggendorf": 1,
+        "KVB 116 117": 6
+      }
+    },
+    "rebalance_only": {
+      "zna_cases": 24,
+      "deflected": 0,
+      "moved": 5,
+      "breaches": 13,
+      "within_target_pct": 45.8,
+      "critical_wait": 13.7,
+      "yellow_time": 33.0,
+      "passau_cases": 15,
+      "load": {
+        "Klinikum Passau": 15,
+        "Krankenhaus Vilshofen": 3,
+        "Krankenhaus Rotthalmünster": 2,
+        "Krankenhaus Freyung": 3,
+        "DONAUISAR Deggendorf": 1,
+        "KVB 116 117": 0
+      }
+    }
+  },
+  "sensitivity": {
+    "small effect of each case (x0.5)": {
+      "zna_cases": 18,
+      "deflected": 6,
+      "moved": 1,
+      "breaches": 10,
+      "within_target_pct": 44.4,
+      "critical_wait": 10.9,
+      "yellow_time": 34.2,
+      "passau_cases": 13,
+      "load": {
+        "Klinikum Passau": 13,
+        "Krankenhaus Vilshofen": 1,
+        "Krankenhaus Rotthalmünster": 1,
+        "Krankenhaus Freyung": 2,
+        "DONAUISAR Deggendorf": 1,
+        "KVB 116 117": 6
+      }
+    },
+    "large effect of each case (x1.5)": {
+      "zna_cases": 18,
+      "deflected": 6,
+      "moved": 0,
+      "breaches": 3,
+      "within_target_pct": 83.3,
+      "critical_wait": 6.5,
+      "yellow_time": 25.4,
+      "passau_cases": 14,
+      "load": {
+        "Klinikum Passau": 14,
+        "Krankenhaus Vilshofen": 1,
+        "Krankenhaus Rotthalmünster": 1,
+        "Krankenhaus Freyung": 1,
+        "DONAUISAR Deggendorf": 1,
+        "KVB 116 117": 6
+      }
+    },
+    "short transfers (x0.5)": {
+      "zna_cases": 18,
+      "deflected": 6,
+      "moved": 1,
+      "breaches": 8,
+      "within_target_pct": 55.6,
+      "critical_wait": 8.0,
+      "yellow_time": 28.9,
+      "passau_cases": 13,
+      "load": {
+        "Klinikum Passau": 13,
+        "Krankenhaus Vilshofen": 1,
+        "Krankenhaus Rotthalmünster": 1,
+        "Krankenhaus Freyung": 2,
+        "DONAUISAR Deggendorf": 1,
+        "KVB 116 117": 6
+      }
+    },
+    "long transfers (x1.5)": {
+      "zna_cases": 18,
+      "deflected": 6,
+      "moved": 0,
+      "breaches": 9,
+      "within_target_pct": 50.0,
+      "critical_wait": 8.8,
+      "yellow_time": 30.1,
+      "passau_cases": 14,
+      "load": {
+        "Klinikum Passau": 14,
+        "Krankenhaus Vilshofen": 1,
+        "Krankenhaus Rotthalmünster": 1,
+        "Krankenhaus Freyung": 1,
+        "DONAUISAR Deggendorf": 1,
+        "KVB 116 117": 6
+      }
+    }
+  },
+  "transfer_sweep": [
+    {
+      "transport_pct": 0,
+      "with_116117": 3,
+      "without_116117": 8
+    },
+    {
+      "transport_pct": 25,
+      "with_116117": 1,
+      "without_116117": 6
+    },
+    {
+      "transport_pct": 50,
+      "with_116117": 1,
+      "without_116117": 6
+    },
+    {
+      "transport_pct": 75,
+      "with_116117": 0,
+      "without_116117": 5
+    },
+    {
+      "transport_pct": 100,
+      "with_116117": 0,
+      "without_116117": 5
+    },
+    {
+      "transport_pct": 125,
+      "with_116117": 0,
+      "without_116117": 5
+    },
+    {
+      "transport_pct": 150,
+      "with_116117": 0,
+      "without_116117": 4
+    }
+  ],
+  "first_version_urgent_transfers": [
+    {
+      "id": "NB-04",
+      "case": "Stroke Unit, Orange",
+      "to": "Krankenhaus Rotthalmünster",
+      "wait_passau": 28,
+      "transport_plus_wait": 38,
+      "capable": true
+    },
+    {
+      "id": "NB-05",
+      "case": "Cardiac/CPU, Orange",
+      "to": "DONAUISAR Deggendorf",
+      "wait_passau": 26,
+      "transport_plus_wait": 49,
+      "capable": true
+    },
+    {
+      "id": "NB-13",
+      "case": "Stroke Unit, Red",
+      "to": "Krankenhaus Rotthalmünster",
+      "wait_passau": 14,
+      "transport_plus_wait": 30,
+      "capable": true
+    },
+    {
+      "id": "NB-19",
+      "case": "Trauma/Ortho, Orange",
+      "to": "Krankenhaus Vilshofen",
+      "wait_passau": 25,
+      "transport_plus_wait": 30,
+      "capable": false
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+source_id,kind,publisher,date,supports,url
+S1,public,Dawn,2024-11-29,EASA lifted the suspension of PIA's authorisation (29 Nov 2024),https://dawn.com/news/1875575
+S2,public,Express Tribune,2024-11-30,EASA imposed the ban on 30 Jun 2020,https://tribune.com.pk/story/2512846/entertainment
+S3,public,Express Tribune (Finance Ministry CMU report),2025-07-13,FY2024 net loss Rs4.6bn; Rs26bn gain is a ~Rs30bn non-cash deferred-tax recognition; Rs660bn debt moved to PIA Holding Co; finance cost Rs79bn to Rs10bn,https://tribune.com.pk/story/2555581/pia-incurs-net-loss-of-rs46-billion
+S4,public,Reuters via bdnews24,2025-04-09,FY2024 accounts approved; operating profit Rs9.3bn,https://bdnews24.com/aviation/e2ed3a3ef6b1
+S5,public,Dawn (Reuters),2025-09-17,H1 2025 pre-tax profit Rs11.5bn and net Rs6.8bn; ~Rs40bn/yr revenue estimate for the bans; govt took ~80% of legacy debt,https://www.dawn.com/news/1942425
+S6,public,Dawn / Business Recorder,2025-12-24,Auction 23 Dec 2025: Arif Habib consortium Rs135bn for 75% vs reserve Rs100bn; Lucky Rs134bn; Airblue Rs26.5bn in round one,https://www.brecorder.com/news/amp/40398840
+S7,public,Express Tribune,2025-12-24,Government receives about Rs10.1bn cash; the rest is reinvested in the airline,https://tribune.com.pk/story/2583720/govt-finally-cuts-loose-white-elephant-pia
+S8,public,Dawn,2025-12-25,Government retains 25% (worth Rs45bn at the deal price),https://www.dawn.com/news/1963124
+S9,public,Arab News,2025-12-23,Rs135bn = US$482m; implied value of the airline Rs180bn,https://www.arabnews.pk/node/2627260
+S10,public,The News,2026-06-30,Management control transferred; consortium paid Rs10bn to government and injected Rs80bn equity,https://www.thenews.pk/print/1423190-arif-habib-consortium-takes-over-pia-management
+S11,public,Profit (Pakistan Today),2025-09-16,UK lifted its five-year ban in July 2025,https://profit.pakistantoday.com.pk/?p=212280
+A1,author,Taha Waseem,2025-08,Readme.PIA.pdf: summary claims,raw_pia/PIA/Readme.PIA.pdf
+A2,author,Taha Waseem,2025-08,PIA-Business Case.pdf: recommendations and 2026 projections,raw_pia/PIA/Documentation/PIA-Business Case.pdf
+A3,author,Taha Waseem,2025-08,Six data modules (Fleet Maintenance Groundings Delays Operations Finances),raw_pia/PIA/Data/

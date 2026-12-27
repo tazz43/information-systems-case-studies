@@ -1,0 +1,35 @@
+aircraft_id,aircraft_type,operational_status,grounding_reason,total_hours_flown,route_category
+PA-001,A320-200,Operational,,14546,Domestic
+PA-002,A320-200,Operational,,17432,Domestic
+PA-003,A320-200,Operational,,12102,Domestic
+PA-004,A320-200,Operational,,13690,Domestic
+PA-005,A320-200,Operational,,10234,International
+PA-006,A320-200,Operational,,13100,Domestic
+PA-007,A320-200,Grounded,Technical,15554,International
+PA-008,A320-200,Operational,,16222,International
+PA-009,ATR42-500,Operational,,17112,Domestic
+PA-010,ATR42-500,Grounded,Operational (EASA ban),19330,Domestic
+PA-011,ATR42-500,Operational,,18034,Domestic
+PA-012,B777-200ER,Operational,,20002,International
+PA-013,B777-200ER,Operational,,18214,International
+PA-014,B777-200ER,Operational,,23022,International
+PA-015,B777-200ER,Grounded,Technical,18332,International
+PA-016,B777-200ER,Operational,,20432,International
+PA-017,B777-200ER,Operational,,22234,International
+PA-018,B777-200ER,Operational,,24412,International
+PA-019,B777-200ER,Operational,,19033,International
+PA-020,B777-200ER,Grounded,Operational (EASA ban),20013,International
+PA-021,B777-200ER,Operational,,18987,International
+PA-022,B777-200ER,Operational,,17322,International
+PA-023,A320-200,Operational,,11221,International
+PA-024,A320-200,Operational,,13432,International
+PA-025,A320-200,Operational,,14233,Domestic
+PA-026,A320-200,Operational,,10211,Domestic
+PA-027,A320-200,Operational,,9123,Domestic
+PA-028,A320-200,Operational,,15653,Domestic
+PA-029,A320-200,Operational,,14544,Domestic
+PA-030,A320-200,Operational,,13322,Domestic
+PA-031,ATR42-500,Operational,,20763,Domestic
+PA-032,ATR42-500,Operational,,22445,Domestic
+PA-033,B777-200ER,Operational,,18344,International
+PA-034,A320-200,Operational,,17432,Domestic

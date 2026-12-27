@@ -1,0 +1,41 @@
+row,aircraft_id,grounding_reason,physical,start_date,end_date_exclusive,censored,dropped,repaired,cost_pkr_m
+1,PA-002,Spare Parts Shortage,1,2022-06-04,2022-10-05,0,,,23
+2,PA-005,Bird Strike,1,2024-04-04,2024-05-09,0,,,15
+3,PA-006,Spare Parts Shortage,1,2023-01-26,2023-05-29,0,,,5
+4,PA-009,Fuel Shortage,1,2023-10-03,2023-12-31,0,,end,40
+5,PA-012,Regulatory (EASA Ban),0,2020-06-10,2025-01-01,1,,,1200
+6,PA-015,Regulatory (EASA Ban),0,2020-06-10,2022-01-02,0,duplicate-episode,,700
+7,PA-001,Bird Strike,1,2022-07-15,2022-08-20,0,,,20
+8,PA-031,Fuel Shortage,1,2023-10-02,2023-12-31,0,,,42
+9,PA-034,Technical Issue,1,2022-04-01,2022-08-22,0,,,45
+10,PA-025,Technical Issue,1,2023-01-05,2023-05-15,0,,,90
+11,PA-013,Regulatory (EASA Ban),0,2020-06-10,2021-04-15,0,,,500
+12,PA-014,Technical Issue,1,2023-10-18,2023-12-30,0,,,18
+13,PA-003,Technical Issue,1,2023-02-05,2023-04-02,0,,,32
+14,PA-024,Technical Issue,1,2022-09-20,2023-05-04,0,,,95
+15,PA-029,Technical Issue,1,2024-05-11,2024-12-16,0,,,255
+16,PA-032,Technical Issue,1,2023-06-26,2024-01-04,0,,,75
+17,PA-021,Regulatory (EASA Ban),0,2020-06-10,2022-02-22,0,,,900
+18,PA-028,Technical Issue,1,2023-02-10,2023-09-18,0,,,270
+19,PA-018,Technical Issue,1,2022-01-27,2022-10-19,0,,,70
+20,PA-019,Fuel Shortage,1,2023-10-02,2024-01-01,0,,,43
+21,PA-004,Technical Issue,1,2022-04-14,2022-08-19,0,,,18
+22,PA-002,Technical Issue,1,2022-06-15,2022-09-06,0,,,85
+23,PA-006,Spare Parts Shortage,1,2022-09-09,2023-01-04,0,,,140
+24,PA-007,Technical Issue,1,2024-06-18,2024-08-03,0,,,35
+25,PA-010,Bird Strike,1,2022-01-10,2023-03-23,0,,,19
+26,PA-019,Technical Issue,1,2022-02-11,2022-06-20,0,,,280
+27,PA-011,Bird Strike,1,2022-10-30,2022-12-19,0,,,17
+28,PA-033,Fuel Shortage,1,2023-10-04,2024-01-03,0,,,43
+29,PA-030,Fuel Shortage,1,2023-07-14,2023-09-20,0,,,30
+30,PA-029,Spare Parts Shortage,1,2024-12-22,2025-01-01,1,,,4
+31,PA-026,Technical Issue,1,2022-02-01,2022-06-18,0,,,40
+32,PA-027,Fuel Shortage,1,2023-10-04,2024-12-30,0,,,42
+33,PA-001,Spare Parts Shortage,1,2022-10-30,2023-02-05,0,,,60
+34,PA-008,Spare Parts Shortage,1,2022-03-02,2022-05-17,0,,,12
+35,PA-034,Technical Issue,1,2023-05-11,2023-05-28,0,,,45
+36,PA-033,Regulatory (EASA Ban),0,2020-06-10,2025-01-01,1,,,95
+37,PA-007,Spare Parts Shortage,1,2024-09-14,2024-12-04,0,,,15
+38,PA-002,Fuel Shortage,1,2023-10-04,2024-01-01,0,,,1000
+39,PA-015,Regulatory (EASA Ban),0,2020-06-10,2025-01-01,1,,,1200
+40,PA-020,Regulatory (EASA Ban),0,2020-06-10,2025-01-01,1,,,1200

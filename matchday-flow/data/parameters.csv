@@ -1,0 +1,40 @@
+key,group,label,unit,base,low,high,status,source_or_rationale
+capacity,seats,Bundesliga capacity,seats,75024,75024,75024,SOURCED,Bundesliga.com 2025/26 stadium article: 75024 seats (S3)
+fee_adv_pct,seats,Advance booking fee paid by Zweitmarkt buyer,share of ticket price,0.15,0.15,0.15,SOURCED,FC Bayern ticket exchange FAQ (S1)
+sysfee_low_eur,seats,System fee (goods value up to EUR 150),EUR,5,5,5,SOURCED,FC Bayern ticket exchange FAQ (S1)
+sysfee_high_eur,seats,System fee (goods value above EUR 150),EUR,8,8,8,SOURCED,FC Bayern ticket exchange FAQ (S1)
+halftime_min,halftime,Half-time interval,min,15,15,15,SOURCED,IFAB Law 7.2: not exceeding 15 minutes (S5)
+gate_limit_per_h,gates,Upper limit entry rate per entry point,persons/h,660,660,660,SOURCED,UK Green Guide via SGSA (S4)
+noshow_base,seats,Base no-show rate (ticket sold but seat unused),share of capacity,0.04,0.02,0.07,ASSUMED,Not published; turnstile scan data would measure it
+mult_midweek,seats,No-show multiplier midweek fixture,x,1.4,1.1,1.8,ASSUMED,Plausible direction only
+mult_fri_night,seats,No-show multiplier Friday night,x,1.1,1.0,1.3,ASSUMED,Plausible direction only
+mult_sat_evening,seats,No-show multiplier Saturday evening,x,1.0,1.0,1.0,ASSUMED,Reference level
+mult_weekend,seats,No-show multiplier other weekend,x,1.0,0.9,1.2,ASSUMED,Reference level
+mult_highest,seats,No-show multiplier for highest-demand fixtures,x,0.7,0.5,0.9,ASSUMED,Club names four fixtures with clearly higher demand (S2); direction only
+avg_ticket_eur,seats,Average face value of a resold ticket,EUR,49.25,38,62,ASSUMED,Real 2026/27 category prices (S6) under an assumed seat mix
+season_credit_ratio,seats,Seller credit as share of day-ticket price,x,1.0,0.8,1.0,ASSUMED,FAQ says credit is pro-rata season price (S1); ratio unknown. 1.0 is conservative
+resale_prob,seats,Probability a listed seat is resold before the 3 h cut-off,share,0.90,0.70,0.98,ASSUMED,Demand is at least 2x seats (S2) so supply of listings is binding
+list_rate_asis,seats,Share of no-show seats listed in time today (LEVER baseline),share,0.30,0.15,0.45,ASSUMED,Not published
+list_rate_tobe,seats,Share listed in time with reminders and one-tap listing (LEVER),share,0.55,0.40,0.70,ASSUMED,Design target
+gates_n,gates,Number of entry points in use,count,190,140,240,ASSUMED,Not found in public sources; calibrated so today's late-entry share is plausible (about 10%)
+gate_rate_per_h,gates,Realised entry rate per entry point,persons/h,500,400,600,ASSUMED,Below the 660 limit (S4)
+arrival_beta_a,gates,Arrival profile shape a (Beta over the 90 min before kick-off),-,4,3,5,ASSUMED,Peak about 22 min before kick-off
+arrival_beta_b,gates,Arrival profile shape b,-,2,1.5,2.5,ASSUMED,
+arrival_window_min,gates,Arrival window before kick-off,min,90,90,90,ASSUMED,Stadium opening convention
+balance_eff_asis,gates,Gate balance efficiency today (usable share of entry capacity),share,0.75,0.65,0.85,ASSUMED,Fans use nearest gate; not measured
+balance_eff_tobe,gates,Gate balance efficiency with live gate guidance (LEVER),share,0.90,0.82,0.94,ASSUMED,Design target
+nudge_share_tobe,gates,Share of fans shifted earlier by early-arrival incentives (LEVER),share,0.25,0.10,0.40,ASSUMED,Design target
+nudge_shift_min,gates,Minutes earlier that nudged fans arrive,min,20,10,30,ASSUMED,
+p_buy,halftime,Share of attending fans who try to buy at half-time,share,0.25,0.18,0.35,ASSUMED,Not published
+basket_eur,halftime,Average basket per buying fan,EUR,11,8,14,ASSUMED,Not published
+pos_per_1000,halftime,Walk-up service positions per 1000 fans,positions,15,10,18,ASSUMED,Calibrated so today's lost half-time sales are plausible (about a quarter); see doc 03
+service_walk_s,halftime,Walk-up service time per customer,s,50,40,70,ASSUMED,
+patience_median_min,halftime,Median patience before a fan gives up,min,5,3,8,ASSUMED,Vendor survey says max acceptable wait 10 min (S7); stated preference only
+patience_sigma,halftime,Spread of patience (lognormal sigma),-,0.5,0.5,0.5,ASSUMED,
+walk_back_min,halftime,Minutes needed to be back at the seat before restart,min,3,2,4,ASSUMED,
+arrival_tau_min,halftime,Decay of kiosk arrivals (mean minutes),min,3,2,5,ASSUMED,Most arrivals in first minutes of the break
+mobile_adoption_tobe,halftime,Share of buyers using mobile pre-order and pick-up (LEVER),share,0.30,0.15,0.50,ASSUMED,Vendor surveys report stated interest only (S7)
+pickup_per_1000,halftime,Pick-up lane positions per 1000 fans,positions,4,3,6,ASSUMED,
+service_pickup_s,halftime,Pick-up service time per customer,s,20,15,30,ASSUMED,
+mobile_basket_uplift,halftime,Basket uplift of mobile orders vs walk-up (LEVER),share,0.08,0.03,0.12,ASSUMED,No measured evidence found
+club_net_share_conc,halftime,Share of gross concession sales that reaches the club as net contribution,share,0.25,0.15,0.35,ASSUMED,Concession contract terms not public

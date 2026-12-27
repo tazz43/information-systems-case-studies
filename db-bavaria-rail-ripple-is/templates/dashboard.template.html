@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DB Bavaria Rail — Delay Ripple &amp; Fahrgastrechte IS</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --border: #e5e7eb;
+      --text: #111827;
+      --muted: #6b7280;
+      --db-red: #dc2626;
+      --db-dark: #991b1b;
+      --amber: #d97706;
+      --green: #16a34a;
+      --blue: #2563eb;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: linear-gradient(180deg, #fef2f2 0%, var(--bg) 320px);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .hero {
+      background: linear-gradient(120deg, #b91c1c 0%, #dc2626 55%, #334155 100%);
+      color: #fff;
+      padding: 22px 28px;
+      box-shadow: 0 4px 18px rgba(185, 28, 28, 0.22);
+    }
+    .hero-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .eyebrow { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: #fecaca; }
+    h1 { margin: 2px 0 4px; font-size: 22px; font-weight: 800; }
+    .hero p { margin: 0; font-size: 13px; color: #fee2e2; }
+    .view-switch {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 4px;
+      border-radius: 12px;
+      gap: 4px;
+    }
+    .view-switch button {
+      border: none;
+      background: transparent;
+      padding: 8px 14px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #fee2e2;
+      cursor: pointer;
+    }
+    .view-switch button.active { background: #fff; color: var(--db-red); box-shadow: 0 2px 6px rgba(0,0,0,0.12); }
+    .wrap { max-width: 1160px; margin: 0 auto; padding: 24px 28px 56px; }
+    .view { display: none; }
+    .view.active { display: block; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 22px;
+      box-shadow: 0 4px 12px rgba(17, 24, 39, 0.04);
+      margin-bottom: 18px;
+    }
+    .sim-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+    .sim-controls { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    input[type="range"] { width: 220px; accent-color: var(--db-red); cursor: pointer; }
+    .btn-pill {
+      border: 1px solid #fecaca;
+      background: #fef2f2;
+      color: var(--db-dark);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-pill:hover { background: #fee2e2; }
+    .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 18px; }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--db-red);
+      border-radius: 14px;
+      padding: 16px 18px;
+      box-shadow: 0 4px 12px rgba(17, 24, 39, 0.04);
+    }
+    .kpi.k-green { border-top-color: var(--green); }
+    .kpi.k-amber { border-top-color: var(--amber); }
+    .kpi.k-blue { border-top-color: var(--blue); }
+    .kpi-label { font-size: 12px; font-weight: 600; color: var(--muted); }
+    .kpi-val { font-size: 26px; font-weight: 800; margin: 4px 0; }
+    .kpi-sub { font-size: 12px; color: var(--muted); }
+    .corridor-strip {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .station-node {
+      background: #f8fafc;
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+      font-size: 12px;
+      position: relative;
+    }
+    .station-node.hot { border-color: var(--db-red); background: #fef2f2; }
+    .station-node.ok { border-color: var(--green); background: #f0fdf4; }
+    .station-node strong { display: block; font-size: 13px; margin-bottom: 4px; }
+    .grid-2 { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 18px; }
+    .card-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+    h2 { margin: 0; font-size: 15px; font-weight: 700; }
+    .bar-list { display: flex; flex-direction: column; gap: 12px; }
+    .bar-item { display: grid; grid-template-columns: 150px 1fr 80px; gap: 12px; align-items: center; font-size: 13px; }
+    .track { height: 11px; background: #f3f4f6; border-radius: 999px; overflow: hidden; }
+    .fill { height: 100%; border-radius: 999px; transition: width 0.25s; }
+    select, input[type="number"] {
+      border: 1px solid #d1d5db;
+      background: #f9fafb;
+      color: var(--text);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 13px;
+    }
+    .table-wrap { overflow-x: auto; max-height: 440px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 10px; border-bottom: 1px solid #f3f4f6; text-align: left; }
+    th { font-size: 12px; color: var(--muted); background: var(--surface); position: sticky; top: 0; }
+    .pill { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+    .pill-red { background: #fee2e2; color: #b91c1c; }
+    .pill-green { background: #dcfce7; color: #15803d; }
+    .pill-amber { background: #fef3c7; color: #b45309; }
+    .pill-blue { background: #dbeafe; color: #1d4ed8; }
+    .flow-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .flow-col { background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+    .flow-step { background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; font-size: 12px; margin-top: 8px; }
+    .calc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 12px; }
+    .calc-grid label { display: flex; flex-direction: column; gap: 5px; font-size: 12px; color: var(--muted); font-weight: 600; }
+    .calc-result { background: #fef2f2; border-left: 4px solid var(--db-red); border-radius: 8px; padding: 12px 14px; font-size: 13px; }
+    @media (max-width: 900px) {
+      .kpis, .grid-2, .corridor-strip, .flow-compare, .calc-grid { grid-template-columns: 1fr; }
+      .bar-item { grid-template-columns: 1fr; gap: 4px; }
+    }
+    .note { border-left:4px solid var(--amber); background:#fffbeb; border-radius:8px; padding:10px 14px; font-size:13px; margin-bottom:18px; }
+    .chart svg { width:100%; height:auto; display:block; }
+    .muted { color:var(--muted); font-size:12px; }
+  </style>
+</head>
+<body>
+  <div class="hero"><div class="hero-inner">
+    <div><div class="eyebrow">Rail information system · Munich – Passau corridor</div>
+      <h1>Hold the connection or depart on time?</h1>
+      <p>A hold only helps if it is long enough, and it delays everyone already on the waiting train.</p></div>
+    <div class="view-switch"><button class="active" data-view="overview">Hold model</button><button data-view="process">Process &amp; refund calculator</button></div>
+  </div></div>
+  <div class="wrap">
+    <div id="view-overview" class="view active">
+      <div class="note"><strong>Synthetic data.</strong> The 16 connections are invented. Passengers on the connecting train and knock-on delay are assumptions (docs/03).</div>
+      <div class="card"><div class="sim-row">
+        <div class="sim-controls"><label for="cap"><strong>Longest hold allowed</strong></label><input id="cap" type="range" min="0" max="40" value="15" /><strong id="capL" style="min-width:55px"></strong></div>
+        <div class="sim-controls">
+          <label>Rule <select id="rule"><option value="dss">Decision support: hold if it saves net time</option><option value="fixed">Always hold within the limit</option></select></label>
+          <label>On connecting train <select id="level"><option value="low">80 passengers</option><option value="base" selected>150 passengers</option><option value="high">250 passengers</option></select></label>
+        </div></div></div>
+      <div class="kpis" id="kpis"></div>
+      <div class="grid-2">
+        <div class="card"><div class="card-head"><h2>Net passenger-hours saved by hold limit</h2><span class="muted"><b style="color:var(--green)">━</b> decision support <b style="color:var(--db-red)">━</b> always hold</span></div><div class="chart" id="chart"></div></div>
+        <div class="card"><div class="card-head"><h2>Passengers still missing connections, by hub</h2></div><div class="bar-list" id="hubs"></div></div>
+      </div>
+      <div class="card"><div class="card-head"><h2>16 connections</h2><select id="filter"><option value="ALL">All</option><option value="HELD">Held</option><option value="MISSED">Not held</option></select></div>
+        <div class="table-wrap"><table><thead><tr><th>Train</th><th>Route</th><th>Hub</th><th>Passengers at risk</th><th>Hold needed</th><th>Delay if missed</th><th>Refund if missed</th><th>Hold pays below</th><th>Decision</th></tr></thead><tbody id="rows"></tbody></table></div>
+        <p class="muted">"Hold pays below": the hold saves net time while the connecting train carries fewer passengers than this.</p></div>
+    </div>
+    <div id="view-process" class="view">
+      <div class="card"><div class="card-head"><h2>Dispatch process</h2></div><div class="flow-compare">
+        <div class="flow-col"><strong style="color:var(--db-red)">As-Is: depart on schedule</strong>
+          <div class="flow-step">1. The inbound train arrives 11–45 minutes late.</div><div class="flow-step">2. The connecting train leaves after its 5–10 minute buffer.</div>
+          <div class="flow-step">3. <span data-s="risk"></span> transfer passengers miss their connection.</div><div class="flow-step">4. Refund exposure: <span data-s="ref0"></span>.</div></div>
+        <div class="flow-col"><strong style="color:var(--green)">To-Be: decide case by case</strong>
+          <div class="flow-step">1. Live delay data gives the hold each connection needs.</div><div class="flow-step">2. The system compares minutes saved with minutes lost on the waiting train.</div>
+          <div class="flow-step">3. With a 15-minute limit it holds <span data-s="held"></span> connections and saves <span data-s="saved"></span> passengers.</div><div class="flow-step">4. Longer cases go to a human dispatcher or an alternative (replacement bus, later through train).</div></div>
+      </div></div>
+      <div class="card"><div class="card-head"><h2>Refund calculator (single tickets)</h2></div><div class="calc-grid">
+        <label>Fare (€)<input id="rF" type="number" value="68" min="0" /></label><label>Passengers arriving late<input id="rP" type="number" value="118" min="0" /></label>
+        <label>Arrival delay (min)<input id="rD" type="number" value="124" min="0" /></label>
+        <label>Cause<select id="rC"><option value="0">Railway operations</option><option value="1">Force majeure</option></select></label></div><div id="calc" class="calc-result"></div></div>
+    </div>
+  </div>
+  <script>
+    const D = /*__DATA__*/null, S = D.summary, $ = (id) => document.getElementById(id);
+    const n = (v) => Math.round(v).toLocaleString("en-US");
+    document.querySelectorAll(".view-switch button").forEach((b) => b.addEventListener("click", () => {
+      document.querySelectorAll(".view-switch button, .view").forEach((e) => e.classList.remove("active"));
+      b.classList.add("active"); $("view-" + b.dataset.view).classList.add("active");
+    }));
+    const P = S.policies, texts = { risk: n(S.transfer_pax_at_risk), ref0: "€" + n(P.no_hold.refund_eur), held: P.dss_cap.held.length, saved: n(P.dss_cap.saved_pax) };
+    document.querySelectorAll("[data-s]").forEach((e) => e.textContent = texts[e.dataset.s]);
+    function render() {
+      const cap = +$("cap").value, rule = $("rule").value, lv = $("level").value, r = D.grid[`${rule}|${lv}|${cap}`];
+      $("capL").textContent = cap + " min";
+      const card = (c, l, v, s) => `<div class="kpi ${c}"><div class="kpi-label">${l}</div><div class="kpi-val">${v}</div><div class="kpi-sub">${s}</div></div>`;
+      $("kpis").innerHTML = card("k-green", "Passengers who make their connection", n(r.saved_pax), `of ${n(S.transfer_pax_at_risk)} at risk`)
+        + card("k-blue", "Connections held", `${r.held.length} / ${S.connections}`, `Holds needed: ${S.min_need}–${S.max_need} min`)
+        + card("k-amber", "Net time saved", n(r.net_pax_min / 60) + " h", "Passenger-hours, after delay to others")
+        + card("", "Refund exposure", "€" + n(r.refund_eur), `Without holds: €${n(P.no_hold.refund_eur)}`);
+      const W = 560, H = 210, L = 44, B = 26, xs = [...Array(41).keys()], ser = ["dss", "fixed"].map((k) => xs.map((c) => D.grid[`${k}|${lv}|${c}`].net_pax_min / 60));
+      const lo = Math.min(0, ...ser.flat()), hi = Math.max(1, ...ser.flat()), X = (c) => L + c / 40 * (W - L - 12), Y = (v) => 10 + (hi - v) / (hi - lo) * (H - B - 10);
+      const line = (a, col) => `<polyline fill="none" stroke="${col}" stroke-width="2.5" points="${a.map((v, i) => X(i) + "," + Y(v)).join(" ")}"/>`;
+      $("chart").innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Net passenger-hours saved by hold limit"><line x1="${L}" x2="${W - 12}" y1="${Y(0)}" y2="${Y(0)}" stroke="#9ca3af"/>`
+        + line(ser[1], "var(--db-red)") + line(ser[0], "var(--green)") + `<line x1="${X(cap)}" x2="${X(cap)}" y1="10" y2="${H - B}" stroke="#111827" stroke-dasharray="4 3"/>`
+        + [0, 10, 20, 30, 40].map((c) => `<text x="${X(c)}" y="${H - 6}" font-size="11" text-anchor="${c === 40 ? "end" : "middle"}" fill="#6b7280">${c} min</text>`).join("")
+        + [lo, 0, hi].filter((v, i) => i === 1 || Math.abs(Y(v) - Y(0)) > 12).map((v) => `<text x="${L - 6}" y="${Y(v) + 4}" font-size="11" text-anchor="end" fill="#6b7280">${n(v)}</text>`).join("") + "</svg>";
+      const hub = {}; D.trains.forEach((t) => hub[t.hub] = (hub[t.hub] || 0) + (r.held.includes(t.id) ? 0 : t.pax));
+      const hs = Object.entries(hub).sort((a, b) => b[1] - a[1]), mx = Math.max(1, hs[0][1]);
+      $("hubs").innerHTML = hs.map(([h, v]) => `<div class="bar-item"><span>${h}</span><div class="track"><div class="fill" style="width:${100 * v / mx}%;background:var(--db-red)"></div></div><strong style="text-align:right">${v}</strong></div>`).join("");
+      const f = $("filter").value;
+      $("rows").innerHTML = D.trains.filter((t) => f === "ALL" || (f === "HELD") === r.held.includes(t.id)).map((t) => {
+        const h = r.held.includes(t.id), why = h ? "Hold" : !t.pax ? "No one at risk" : t.need > cap ? "Too long" : "Costs more time";
+        return `<tr><td><strong>${t.id}</strong></td><td>${t.leg}</td><td>${t.hub}</td><td>${t.pax}</td><td>${t.need} min</td><td>${t.missed_delay} min</td><td>${t.fm ? "Force majeure" : "€" + n(t.refund)}</td><td>${t.even ? t.even + " passengers" : "–"}</td><td><span class="pill ${h ? "pill-green" : "pill-red"}">${why}</span></td></tr>`;
+      }).join("");
+    }
+    function calc() {
+      const f = +$("rF").value || 0, p = +$("rP").value || 0, d = +$("rD").value || 0, per = f * (d >= 120 ? .5 : .25);
+      $("calc").innerHTML = $("rC").value === "1" ? "<strong>€0</strong>: force majeure is exempt." : d < 60 ? "<strong>€0</strong>: below 60 minutes." : per < 4 ? `<strong>€0</strong>: €${per.toFixed(2)} per ticket is below the €4 payout minimum.` : `${d >= 120 ? 50 : 25}% of the fare = €${per.toFixed(2)} each → <strong>€${n(per * p)}</strong> if every passenger claims.`;
+    }
+    ["cap", "rule", "level", "filter"].forEach((id) => $(id).addEventListener("input", render));
+    ["rF", "rP", "rD", "rC"].forEach((id) => $(id).addEventListener("input", calc));
+    render(); calc();
+  </script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+train_id,line_type,corridor_leg,passengers,avg_fare_eur,transfer_hub,buffer_min,primary_delay_min,delay_if_missed_min,transfer_pax_at_risk,force_majeure
+RE-4072,Regional (RE 3),München → Passau,340,29,Landshut Hbf,6,18,64,72,no
+RE-4074,Regional (RE 3),München → Passau,310,29,Plattling,7,22,68,64,no
+ICE-27,ICE International,Nürnberg → Passau,460,68,Regensburg Hbf,8,35,124,118,no
+ICE-29,ICE International,Frankfurt → Passau,490,74,Plattling,6,28,122,105,no
+RE-4076,Regional (RE 3),München → Passau,295,29,Freising,5,14,42,38,no
+ALX-354,Regional Express,München → Regensburg,280,32,Landshut Hbf,5,19,62,55,no
+RB-32,Regionalbahn,Plattling → Passau,190,18,Plattling,6,15,65,44,no
+ICE-91,ICE International,Hamburg → Passau,510,82,Nürnberg Hbf,9,40,126,134,no
+RE-4078,Regional (RE 3),München → Passau,325,29,Landshut Hbf,6,12,35,24,no
+RE-4080,Regional (RE 3),München → Passau,360,29,Plattling,5,25,71,82,no
+ICE-229,ICE International,Dortmund → Passau,440,66,Regensburg Hbf,7,32,121,96,no
+RB-34,Regionalbahn,Landshut → Plattling,175,18,Plattling,6,16,48,31,no
+RE-4082,Regional (RE 3),München → Passau,330,29,Landshut Hbf,6,11,22,0,no
+ICE-21,ICE International,Frankfurt → Passau,470,72,Passau Hbf,10,45,95,40,yes
+RE-4084,Regional (RE 3),München → Passau,305,29,Freising,5,17,61,58,no
+ICE-23,ICE International,Köln → Passau,450,76,Regensburg Hbf,8,29,88,74,no

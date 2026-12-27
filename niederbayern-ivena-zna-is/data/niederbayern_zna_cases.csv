@@ -1,0 +1,25 @@
+case_id,pzc_code,rmi_specialty,mts_level,mts_color,mts_target_min,age_years,default_hospital,load_at_arrival_pct,as_is_wait_min,eligible_116117
+NB-01,111451,Trauma Shock,1,Red,0,45,Klinikum Passau,110,8,no
+NB-02,121681,Stroke Unit,1,Red,0,68,Klinikum Passau,115,12,no
+NB-03,131622,Cardiac/CPU,2,Orange,10,62,Klinikum Passau,115,24,no
+NB-04,122742,Stroke Unit,2,Orange,10,74,Klinikum Passau,120,28,no
+NB-05,132592,Cardiac/CPU,2,Orange,10,59,Klinikum Passau,120,26,no
+NB-06,211342,General Surgery,3,Yellow,30,34,Klinikum Passau,115,52,no
+NB-07,212512,General Internal,3,Yellow,30,51,Klinikum Passau,110,48,no
+NB-08,221792,Neurology,3,Yellow,30,79,Klinikum Passau,115,55,no
+NB-09,231092,Pediatric (<16),3,Yellow,30,9,Klinikum Passau,110,38,no
+NB-10,310273,Mild GI/Internal,4,Green,90,27,Klinikum Passau,115,135,yes
+NB-11,311413,Minor Sprain,4,Green,90,41,Klinikum Passau,110,128,yes
+NB-12,320643,Chronic Back Pain,5,Blue,120,64,Klinikum Passau,115,165,yes
+NB-13,121711,Stroke Unit,1,Red,0,71,Klinikum Passau,125,14,no
+NB-14,131552,Cardiac/CPU,2,Orange,10,55,DONAUISAR Deggendorf,95,9,no
+NB-15,211482,Trauma/Ortho,3,Yellow,30,48,Klinikum Passau,115,49,no
+NB-16,212662,General Internal,3,Yellow,30,66,Krankenhaus Vilshofen,85,22,no
+NB-17,310313,Minor Respiratory,4,Green,90,31,Klinikum Passau,120,142,yes
+NB-18,321223,Chronic Rash,5,Blue,120,22,Klinikum Passau,115,158,yes
+NB-19,112392,Trauma/Ortho,2,Orange,10,39,Klinikum Passau,120,25,no
+NB-20,211532,General Internal,3,Yellow,30,53,Krankenhaus Freyung,80,20,no
+NB-21,132692,Cardiac/CPU,2,Orange,10,69,Krankenhaus Rotthalmünster,85,8,no
+NB-22,311583,Mild Vertigo,4,Green,90,58,Klinikum Passau,110,118,no
+NB-23,212442,General Surgery,3,Yellow,30,44,Klinikum Passau,115,46,no
+NB-24,320363,Chronic Headache,5,Blue,120,36,Klinikum Passau,115,150,yes

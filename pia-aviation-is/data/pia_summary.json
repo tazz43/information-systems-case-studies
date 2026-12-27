@@ -1,0 +1,662 @@
+{
+  "meta": {
+    "as_of": "2024-12-31",
+    "seed": 2026,
+    "mc_runs": 5000
+  },
+  "fleet": {
+    "total": 34,
+    "operational": 30,
+    "grounded": [
+      "PA-007",
+      "PA-010",
+      "PA-015",
+      "PA-020"
+    ],
+    "by_type": {
+      "A320-200": 17,
+      "ATR42-500": 5,
+      "B777-200ER": 12
+    }
+  },
+  "groundings": {
+    "rows": 40,
+    "raw_cost_pkr_m": 8818,
+    "dropped_duplicate_pkr_m": 700,
+    "deduplicated_cost_pkr_m": 8118,
+    "v1_deduplicated_cost_pkr_m": 6918,
+    "cost_if_outlier_is_100_pkr_m": 7218,
+    "duplicate_overstatement_pct": 8.6,
+    "by_reason": {
+      "Regulatory (EASA Ban)": {
+        "rows": 6,
+        "cost_pkr_m": 5095,
+        "days_in_window": 4436,
+        "physical": false
+      },
+      "Technical Issue": {
+        "rows": 15,
+        "cost_pkr_m": 1453,
+        "days_in_window": 2063,
+        "physical": true
+      },
+      "Fuel Shortage": {
+        "rows": 7,
+        "cost_pkr_m": 1240,
+        "days_in_window": 971,
+        "physical": true
+      },
+      "Spare Parts Shortage": {
+        "rows": 7,
+        "cost_pkr_m": 259,
+        "days_in_window": 628,
+        "physical": true
+      },
+      "Bird Strike": {
+        "rows": 4,
+        "cost_pkr_m": 71,
+        "days_in_window": 558,
+        "physical": true
+      }
+    }
+  },
+  "availability": {
+    "quarterly_avg_grounded_physical": [
+      3.14,
+      6.57,
+      5.58,
+      4.47,
+      5.17,
+      2.74,
+      2.6,
+      7.63,
+      1.05,
+      2.09,
+      2.54,
+      2.61
+    ],
+    "quarterly_avg_grounded_all": [
+      7.72,
+      10.57,
+      9.58,
+      8.47,
+      9.17,
+      6.74,
+      6.6,
+      11.63,
+      5.05,
+      6.09,
+      6.54,
+      6.61
+    ],
+    "by_year": {
+      "2022": {
+        "physical_days": 1805,
+        "technical_parts_days": 1363,
+        "calendar_days": 365,
+        "availability_pct": 85.5
+      },
+      "2023": {
+        "physical_days": 1655,
+        "technical_parts_days": 969,
+        "calendar_days": 365,
+        "availability_pct": 86.7
+      },
+      "2024": {
+        "physical_days": 760,
+        "technical_parts_days": 359,
+        "calendar_days": 366,
+        "availability_pct": 93.9
+      }
+    },
+    "peak_concurrent_all_causes": 12,
+    "peak_concurrent_physical": 8,
+    "peak_all_by_year": {
+      "2022": 12,
+      "2023": 12,
+      "2024": 7
+    },
+    "avg_addressable_days_per_year": 897
+  },
+  "operations": {
+    "quarters": [
+      "2022 Q1",
+      "2022 Q2",
+      "2022 Q3",
+      "2022 Q4",
+      "2023 Q1",
+      "2023 Q2",
+      "2023 Q3",
+      "2023 Q4",
+      "2024 Q1",
+      "2024 Q2",
+      "2024 Q3",
+      "2024 Q4"
+    ],
+    "cancel_rate_pct": [
+      4.4,
+      4.1,
+      4.3,
+      3.8,
+      14.6,
+      13.3,
+      16.5,
+      12.0,
+      2.8,
+      2.2,
+      1.8,
+      1.3
+    ],
+    "flights_2023": 19550,
+    "flights_2024": 22600,
+    "rpk_2024": 8060.0,
+    "ask_2024": 10360.0,
+    "ask_q4_2024_annualised": 10800.0,
+    "total_cancellations": 3965,
+    "total_delay_hours": 19800.0,
+    "load_factor_check": "pass: rpk/ask reproduces load_factor_pct in all 12 quarters; domestic+international = flights in all 12",
+    "grounding_vs_cancellation": {
+      "n": 12,
+      "spearman_rho": 0.43,
+      "pearson_r": 0.26,
+      "perm_p": 0.167,
+      "r2_pearson": 0.07,
+      "q3_2023_cancel_pct": 16.5,
+      "q3_2023_grounded": 2.6,
+      "q4_2024_cancel_pct": 1.3,
+      "q4_2024_grounded": 2.6,
+      "q2_2022_grounded": 6.6,
+      "q2_2022_cancel_pct": 4.1
+    }
+  },
+  "maintenance": {
+    "events": 294,
+    "by_type": {
+      "C": 50,
+      "A": 193,
+      "B": 51
+    },
+    "tails_with_records": 25,
+    "tails_without": [
+      "PA-005",
+      "PA-007",
+      "PA-008",
+      "PA-010",
+      "PA-014",
+      "PA-015",
+      "PA-017",
+      "PA-019",
+      "PA-020"
+    ],
+    "mean_duration_days": {
+      "A": 1.1,
+      "B": 2.2,
+      "C": 18.5
+    },
+    "duration_range_days": {
+      "A": [
+        1,
+        5
+      ],
+      "B": [
+        1,
+        4
+      ],
+      "C": [
+        14,
+        26
+      ]
+    },
+    "cost_total_pkr_m": 3256.3,
+    "cost_by_year_pkr_m": {
+      "2022": 1532.4,
+      "2023": 431.1,
+      "2024": 1292.7
+    },
+    "cost_by_check_pkr_m": {
+      "A": 390.9,
+      "B": 239.4,
+      "C": 2625.9
+    },
+    "c_checks_by_year": {
+      "2022": 25,
+      "2024": 20,
+      "2023": 5
+    },
+    "c_check_days_total": 925,
+    "c_check_days_per_year": 308.3,
+    "c_check_cost_per_year_pkr_m": 875.3,
+    "mean_slippage_days": 3.4,
+    "median_slippage_days": 2,
+    "event_log_vs_pnl_pct": {
+      "2022": 7.7,
+      "2023": 1.7,
+      "2024": 8.6
+    }
+  },
+  "delays": {
+    "events": 99,
+    "hours": 317.5,
+    "cost_pkr_m": 110.53,
+    "cancelled": 16,
+    "duration_missing": 15,
+    "cost_missing": 25,
+    "by_type": {
+      "Technical": {
+        "events": 58,
+        "hours": 188.0,
+        "cost_pkr_m": 97.16
+      },
+      "External": {
+        "events": 19,
+        "hours": 54.0,
+        "cost_pkr_m": 4.4
+      },
+      "Operational": {
+        "events": 12,
+        "hours": 32.0,
+        "cost_pkr_m": 3.0
+      },
+      "Bird Strike": {
+        "events": 6,
+        "hours": 26.5,
+        "cost_pkr_m": 2.57
+      },
+      "Bad Weather": {
+        "events": 3,
+        "hours": 13.0,
+        "cost_pkr_m": 3.4
+      },
+      "Crew-Related": {
+        "events": 1,
+        "hours": 4.0,
+        "cost_pkr_m": 0.0
+      }
+    },
+    "technical_event_share_pct": 58.6,
+    "technical_cost_share_pct": 87.9,
+    "coverage_hours_pct": 1.6,
+    "coverage_cancellations_pct": 0.4
+  },
+  "finance": {
+    "footing": [
+      {
+        "year": 2022,
+        "revenue": 178.5,
+        "cost_lines": 228.7,
+        "implied_net": -50.2,
+        "reported_net": -97.0,
+        "gap": 46.8,
+        "other_revenue": 10.5
+      },
+      {
+        "year": 2023,
+        "revenue": 190.0,
+        "cost_lines": 258.7,
+        "implied_net": -68.7,
+        "reported_net": -75.0,
+        "gap": 6.3,
+        "other_revenue": 11.0
+      },
+      {
+        "year": 2024,
+        "revenue": 239.7,
+        "cost_lines": 159.1,
+        "implied_net": 80.6,
+        "reported_net": 26.2,
+        "gap": 54.4,
+        "other_revenue": 11.0
+      }
+    ],
+    "fuel_change_2024_pct": -23.5,
+    "labour_change_2024_pct": -30.0,
+    "flights_change_2024_pct": 15.6,
+    "debt_2023": 825.0,
+    "debt_2024_csv": 45.0,
+    "debt_2024_author_readme": 450.0,
+    "debt_carved_out_public": 660.0,
+    "operating_profit_2024_public": 9.3,
+    "reported_profit_2024": 26.2,
+    "underlying_2024": -4.6,
+    "deferred_tax_gain_public": 30.0
+  },
+  "derived": {
+    "available_aircraft_days_2024": 11684,
+    "rev_per_aircraft_day_pkr_m": 20.515,
+    "rev_per_aircraft_year_pkr_b": 7.49,
+    "c_check_days_per_year": 308.3,
+    "addressable_grounding_days_per_year": 897,
+    "pax_revenue_per_rpk_pkr": 24.81
+  },
+  "model": {
+    "levers_default": {
+      "lease_n": 5,
+      "mro_cut": 0.3
+    },
+    "scenarios": {
+      "conservative": {
+        "baseline": -4.6,
+        "lease": -4.32,
+        "mro": 0.16,
+        "route": 2.0,
+        "total": -6.76,
+        "mro_days_saved": 159.76
+      },
+      "base": {
+        "baseline": -4.6,
+        "lease": 0.72,
+        "mro": 1.1,
+        "route": 5.6,
+        "total": 2.81,
+        "mro_days_saved": 227.04
+      },
+      "optimistic": {
+        "baseline": -4.6,
+        "lease": 7.61,
+        "mro": 2.22,
+        "route": 12.0,
+        "total": 17.22,
+        "mro_days_saved": 294.31
+      }
+    },
+    "mc": {
+      "runs": 5000,
+      "p10": 0.4,
+      "median": 2.8,
+      "p90": 5.4,
+      "share_positive_pct": 93.5,
+      "share_above_target_pct": 0.0,
+      "max": 9.7
+    },
+    "tornado": [
+      {
+        "param": "route_net_recovery",
+        "at_low": 0.01,
+        "at_high": 5.61,
+        "swing": 5.6
+      },
+      {
+        "param": "contribution_margin",
+        "at_low": 0.78,
+        "at_high": 4.85,
+        "swing": 4.08
+      },
+      {
+        "param": "route_contribution",
+        "at_low": 1.21,
+        "at_high": 5.21,
+        "swing": 4.0
+      },
+      {
+        "param": "lease_cost_per_aircraft",
+        "at_low": 4.31,
+        "at_high": 0.81,
+        "swing": 3.5
+      },
+      {
+        "param": "a320_in_service_share",
+        "at_low": 1.47,
+        "at_high": 4.16,
+        "swing": 2.7
+      },
+      {
+        "param": "a320_size_factor",
+        "at_low": 1.64,
+        "at_high": 3.99,
+        "swing": 2.36
+      },
+      {
+        "param": "mro_epsilon",
+        "at_low": 2.4,
+        "at_high": 3.23,
+        "swing": 0.83
+      },
+      {
+        "param": "mro_run_cost",
+        "at_low": 2.91,
+        "at_high": 2.61,
+        "swing": 0.3
+      }
+    ],
+    "ceiling_pkr_b": 18.0,
+    "ceiling_components": {
+      "baseline": -4.6,
+      "lease": 7.61,
+      "mro": 3.02,
+      "route": 12.0,
+      "total": 18.03,
+      "mro_days_saved": 392.42
+    },
+    "ceiling_full_route_recovery_pkr_b": 26.0,
+    "route_recovery_needed_for_target": 3.77,
+    "target_pkr_b": 50.0,
+    "h1_2025_pretax_annualised_pkr_b": 23.0,
+    "h1_2025_net_pkr_b": 6.8,
+    "v1": {
+      "reproduces_50": 49.9,
+      "lease_profit_per_aircraft_pkr_b": 6.6,
+      "lease_profit_per_aircraft_usd_m": 23.6,
+      "lease_margin_pct": 69.0,
+      "lease_rev_vs_fleet_avg_aircraft_x": 1.27,
+      "lf_5pp_rev_v1_pkr_b": 25.5,
+      "lf_5pp_rev_from_data_pkr_b": 13.4,
+      "mro_claim_pkr_b": 6.5,
+      "mro_c_check_cost_pool_pkr_b": 0.88,
+      "mro_event_log_pool_pkr_b": 1.09,
+      "mro_pnl_line_2024_pkr_b": 15.0
+    },
+    "params": {
+      "fx_pkr_per_usd": {
+        "low": 280.0,
+        "base": 280.0,
+        "high": 280.0,
+        "fav": "none",
+        "status": "SOURCED"
+      },
+      "baseline_net_2024": {
+        "low": -4.6,
+        "base": -4.6,
+        "high": -4.6,
+        "fav": "none",
+        "status": "SOURCED"
+      },
+      "ban_revenue_loss": {
+        "low": 40.0,
+        "base": 40.0,
+        "high": 40.0,
+        "fav": "none",
+        "status": "SOURCED"
+      },
+      "contribution_margin": {
+        "low": 0.2,
+        "base": 0.3,
+        "high": 0.4,
+        "fav": "high",
+        "status": "ASSUMED"
+      },
+      "a320_size_factor": {
+        "low": 0.45,
+        "base": 0.6,
+        "high": 0.75,
+        "fav": "high",
+        "status": "ASSUMED"
+      },
+      "a320_in_service_share": {
+        "low": 0.5,
+        "base": 0.7,
+        "high": 0.9,
+        "fav": "high",
+        "status": "ASSUMED"
+      },
+      "lease_cost_per_aircraft": {
+        "low": 0.5,
+        "base": 0.8,
+        "high": 1.2,
+        "fav": "low",
+        "status": "ASSUMED"
+      },
+      "mro_epsilon": {
+        "low": 0.25,
+        "base": 0.5,
+        "high": 0.75,
+        "fav": "high",
+        "status": "ASSUMED"
+      },
+      "mro_run_cost": {
+        "low": 0.2,
+        "base": 0.3,
+        "high": 0.5,
+        "fav": "low",
+        "status": "ASSUMED"
+      },
+      "route_net_recovery": {
+        "low": 0.2,
+        "base": 0.4,
+        "high": 0.6,
+        "fav": "high",
+        "status": "ASSUMED"
+      },
+      "route_contribution": {
+        "low": 0.25,
+        "base": 0.35,
+        "high": 0.5,
+        "fav": "high",
+        "status": "ASSUMED"
+      }
+    }
+  },
+  "sale": {
+    "forecast_value_pkr_b": [
+      100,
+      150
+    ],
+    "outcome_value_pkr_b": 135,
+    "reserve_pkr_b": 100,
+    "stake_sold_pct": 75,
+    "govt_retained_forecast_pct": 20,
+    "govt_retained_outcome_pct": 25,
+    "cash_to_govt_pkr_b": 10.1,
+    "reinvested_pkr_b": 124.9,
+    "implied_100pct_value_pkr_b": 180,
+    "usd_m": 482,
+    "auction_date": "2025-12-23",
+    "management_handover": "2026-06-29/30",
+    "cash_share_pct": 7.5
+  },
+  "claims": [
+    {
+      "claim": "Fleet is 12 B777 / 12 A320 / 10 ATR",
+      "from": "README, Business Case",
+      "data": "Registry: 12 / 17 / 5 (34 tails)",
+      "verdict": "Contradicted"
+    },
+    {
+      "claim": "26 aircraft operational in 2024",
+      "from": "Business Case",
+      "data": "Registry: 30 of 34; the log never shows more than 7 grounded at once in 2024 (so at least 27 available)",
+      "verdict": "Not reproducible"
+    },
+    {
+      "claim": "11-17 aircraft grounded in 2022-23",
+      "from": "README, Business Case",
+      "data": "Grounding log peak: 12 (2022) and 12 (2023) at once, all causes; 8 counting physical groundings only",
+      "verdict": "Not reproducible"
+    },
+    {
+      "claim": "Grounding cost about PKR 1.5bn a year",
+      "from": "README",
+      "data": "Physical-cause groundings by start year: 2022 0.92bn, 2023 1.77bn, 2024 0.32bn (regulatory rows excluded)",
+      "verdict": "Partly consistent"
+    },
+    {
+      "claim": "295 maintenance events: A ~200, B ~70, C ~25",
+      "from": "README, Business Case",
+      "data": "294 events: A 193, B 51, C 50",
+      "verdict": "Total matches; mix differs (C is double)"
+    },
+    {
+      "claim": "Durations: A 2-4 days, B 7-14, C 14-30",
+      "from": "README",
+      "data": "Means: A 1.1, B 2.2, C 18.5 days (C range 14-26)",
+      "verdict": "Only C is consistent"
+    },
+    {
+      "claim": "Maintenance cost PKR 8-10bn a year, 25bn in 2023",
+      "from": "README",
+      "data": "Event log: 1.09bn a year, 2023 is the lowest (0.43bn). The P&L line (20/25/15bn) is a different, larger pool; the event log covers 7.7% / 1.7% / 8.6% of it",
+      "verdict": "Different pools; not comparable"
+    },
+    {
+      "claim": "Flights 4,500 to 6,000 a quarter; load factor 68% to 80%; on-time 60% to 85%; cancellations 200 to 80",
+      "from": "README, Business Case",
+      "data": "Operations table reproduces all four; load factor recomputes from RPK/ASK",
+      "verdict": "Consistent"
+    },
+    {
+      "claim": "Debt fell 825bn to 450bn (README) or 45bn (Business Case)",
+      "from": "README vs Business Case",
+      "data": "Finances PDF: 45bn. Public record: Rs660bn moved to a state holding company",
+      "verdict": "Conflict"
+    },
+    {
+      "claim": "2024 +26bn profit came from debt restructuring",
+      "from": "Docs v1",
+      "data": "Finance Ministry: ~Rs30bn non-cash deferred-tax recognition; Rs4.6bn loss excluding it",
+      "verdict": "Contradicted by public record"
+    },
+    {
+      "claim": "AI predictive maintenance saves PKR 5bn a year (30% fewer C-check days)",
+      "from": "README, Business Case",
+      "data": "C-check cost pool is 0.88bn a year; 30% fewer C-check days is worth about 1.1bn net in the model",
+      "verdict": "Not supported"
+    },
+    {
+      "claim": "Net profit PKR 50bn in 2026",
+      "from": "README, Business Case",
+      "data": "Model base +2.8bn; ceiling with every assumption at its favourable end +18.0bn",
+      "verdict": "Not reproducible"
+    },
+    {
+      "claim": "Sale at PKR 100-150bn, state keeps 20%, complete by end-2025",
+      "from": "Business Case",
+      "data": "Auction 23 Dec 2025: Rs135bn for 75%; state keeps 25%; about Rs10bn is cash to the state; handover June 2026",
+      "verdict": "Value and timing in range; stake and cash differ"
+    }
+  ],
+  "dq": {
+    "total": 41,
+    "by_severity": {
+      "High": 16,
+      "Medium": 11,
+      "Low": 13,
+      "Info": 1
+    },
+    "by_rule": {
+      "D01": 1,
+      "D02": 1,
+      "D03": 3,
+      "D04": 1,
+      "F01": 3,
+      "F02": 1,
+      "F03": 1,
+      "F04": 1,
+      "G01": 3,
+      "G03": 1,
+      "G04": 2,
+      "G05": 1,
+      "G06": 1,
+      "G07": 1,
+      "G08": 6,
+      "G09": 1,
+      "G10": 1,
+      "G11": 1,
+      "G12": 3,
+      "M01": 3,
+      "M02": 1,
+      "M03": 1,
+      "O01": 1,
+      "R01": 1,
+      "R02": 1
+    }
+  }
+}

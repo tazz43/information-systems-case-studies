@@ -1,0 +1,4 @@
+year,total_revenue_pkr_b,passenger_revenue_pkr_b,cargo_revenue_pkr_b,fuel_cost_pkr_b,maintenance_cost_pkr_b,labour_cost_pkr_b,other_op_cost_pkr_b,finance_cost_pkr_b,reported_net_profit_pkr_b,underlying_net_profit_pkr_b,debt_outstanding_pkr_b
+2022,178.5,150.0,18.0,70.0,20.0,48.7,40.0,50.0,-97.0,-97.0,800.0
+2023,190.0,160.0,19.0,85.0,25.0,48.7,45.0,55.0,-75.0,-75.0,825.0
+2024,239.7,200.0,28.7,65.0,15.0,34.1,35.0,10.0,26.2,-4.6,45.0

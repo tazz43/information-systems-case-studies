@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FinTech BNPL — Checkout Risk &amp; Margin Optimization IS</title>
+  <style>
+    :root {
+      --bg: #faf7fb;
+      --surface: #ffffff;
+      --subtle: #fdf2f8;
+      --border: #e9d8fd;
+      --text: #1e1b4b;
+      --muted: #64748b;
+      --rose: #e11d48;
+      --indigo: #4f46e5;
+      --mint: #059669;
+      --amber: #d97706;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: linear-gradient(180deg, #fdf2f8 0%, var(--bg) 320px);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .hero {
+      background: linear-gradient(120deg, #be185d 0%, #7c3aed 55%, #4f46e5 100%);
+      color: #fff;
+      padding: 22px 28px;
+      box-shadow: 0 4px 20px rgba(124, 58, 237, 0.22);
+    }
+    .hero-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #fbcfe8;
+    }
+    h1 { margin: 2px 0 4px; font-size: 22px; font-weight: 800; }
+    .hero p { margin: 0; font-size: 13px; color: #ede9fe; }
+    .view-switch {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 4px;
+      border-radius: 12px;
+      gap: 4px;
+      backdrop-filter: blur(6px);
+    }
+    .view-switch button {
+      border: none;
+      background: transparent;
+      padding: 8px 14px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #fce7f3;
+      cursor: pointer;
+    }
+    .view-switch button.active {
+      background: #fff;
+      color: #7c3aed;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+    }
+    .wrap { max-width: 1160px; margin: 0 auto; padding: 24px 28px 56px; }
+    .view { display: none; }
+    .view.active { display: block; }
+    .card {
+      background: var(--surface);
+      border: 1px solid #ece9f6;
+      border-radius: 14px;
+      padding: 20px 22px;
+      box-shadow: 0 4px 14px rgba(30, 27, 75, 0.04);
+      margin-bottom: 18px;
+    }
+    .sim-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+    .sim-controls { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    input[type="range"] { width: 220px; accent-color: var(--rose); cursor: pointer; }
+    .btn-pill {
+      border: 1px solid #fbcfe8;
+      background: #fdf2f8;
+      color: #be185d;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-pill:hover { background: #fce7f3; }
+    .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 18px; }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid #ece9f6;
+      border-top: 4px solid var(--indigo);
+      border-radius: 14px;
+      padding: 16px 18px;
+      box-shadow: 0 4px 12px rgba(30, 27, 75, 0.04);
+      transition: transform 0.15s;
+    }
+    .kpi:hover { transform: translateY(-2px); }
+    .kpi.k-rose { border-top-color: var(--rose); }
+    .kpi.k-mint { border-top-color: var(--mint); }
+    .kpi.k-amber { border-top-color: var(--amber); }
+    .kpi-label { font-size: 12px; font-weight: 600; color: var(--muted); }
+    .kpi-val { font-size: 26px; font-weight: 800; margin: 4px 0; }
+    .kpi-sub { font-size: 12px; color: var(--muted); }
+    .grid-2 { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 18px; }
+    .card-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+    h2 { margin: 0; font-size: 15px; font-weight: 700; }
+    .bar-list { display: flex; flex-direction: column; gap: 12px; }
+    .bar-item { display: grid; grid-template-columns: 175px 1fr 88px; gap: 12px; align-items: center; font-size: 13px; }
+    .track { height: 11px; background: #f3f4f6; border-radius: 999px; overflow: hidden; }
+    .fill { height: 100%; border-radius: 999px; transition: width 0.25s; }
+    .donut-wrap { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+    .legend-col { display: flex; flex-direction: column; gap: 8px; font-size: 13px; }
+    .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; }
+    select, input[type="number"] {
+      border: 1px solid #ddd6fe;
+      background: #faf5ff;
+      color: var(--text);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 13px;
+    }
+    .table-wrap { overflow-x: auto; max-height: 440px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 10px; border-bottom: 1px solid #f1f5f9; text-align: left; }
+    th { font-size: 12px; color: var(--muted); background: var(--surface); position: sticky; top: 0; }
+    .pill { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+    .pill-rose { background: #ffe4e6; color: #be123c; }
+    .pill-mint { background: #d1fae5; color: #047857; }
+    .pill-indigo { background: #e0e7ff; color: #4338ca; }
+    .pill-amber { background: #fef3c7; color: #b45309; }
+    .flow-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .flow-col { background: #faf5ff; border: 1px solid #e9d5ff; border-radius: 12px; padding: 14px 16px; }
+    .flow-step { background: #fff; border: 1px solid #ede9fe; border-radius: 8px; padding: 8px 12px; font-size: 12px; margin-top: 8px; }
+    .calc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 12px; }
+    .calc-grid label { display: flex; flex-direction: column; gap: 5px; font-size: 12px; color: var(--muted); font-weight: 600; }
+    .calc-result { background: linear-gradient(90deg, #fdf2f8, #eef2ff); border-left: 4px solid var(--indigo); border-radius: 8px; padding: 12px 14px; font-size: 13px; }
+    @media (max-width: 900px) {
+      .kpis, .grid-2, .flow-compare, .calc-grid { grid-template-columns: 1fr; }
+      .bar-item { grid-template-columns: 1fr; gap: 4px; }
+    }
+    .note { border-left:4px solid var(--amber); background:#fffbeb; border-radius:8px; padding:10px 14px; font-size:13px; margin-bottom:18px; }
+    .chart svg { width:100%; height:auto; display:block; }
+    .muted { color:var(--muted); font-size:12px; }
+  </style>
+</head>
+<body>
+  <div class="hero"><div class="hero-inner">
+    <div><div class="eyebrow">FinTech information system · Buy now, pay later</div>
+      <h1>How good must a risk score be before it pays?</h1>
+      <p>Routing risky checkouts to instant payment cuts defaults, but also costs sales and fees.</p></div>
+    <div class="view-switch"><button class="active" data-view="overview">Model</button><button data-view="process">Process &amp; routing rule</button></div>
+  </div></div>
+  <div class="wrap">
+    <div id="view-overview" class="view active">
+      <div class="note"><strong>Synthetic portfolio.</strong> Orders, baskets and default rates are invented; behaviour and cost parameters are assumptions (docs/03). Not Klarna data.</div>
+      <div class="card"><div class="sim-row">
+        <div class="sim-controls"><label for="auc"><strong>Accuracy of the risk score (AUC)</strong></label><input id="auc" type="range" min="50" max="95" value="75" /><strong id="aucL" style="min-width:40px"></strong></div>
+        <label>Strategy <select id="how"><option value="policy">Fixed approval targets</option><option value="best">Best threshold per group</option><option value="none">Approve fast (today)</option></select></label>
+      </div><div class="muted" style="margin-top:8px">0.50 is a coin toss, 1.00 is perfect.</div></div>
+      <div class="kpis" id="kpis"></div>
+      <div class="grid-2">
+        <div class="card"><div class="card-head"><h2>Monthly net contribution by score accuracy</h2><span class="muted"><b style="color:var(--indigo)">━</b> fixed targets <b style="color:var(--mint)">━</b> best threshold <b style="color:var(--rose)">━</b> today</span></div><div class="chart" id="chart"></div></div>
+        <div class="card"><div class="card-head"><h2>Where each month's money goes</h2></div><div class="bar-list" id="money"></div></div>
+      </div>
+      <div class="card"><div class="card-head"><h2>12 customer groups</h2><select id="tier"><option value="ALL">All tiers</option><option>High-Velocity Risk</option><option>New Guest</option><option>Verified Returning</option></select></div>
+        <div class="table-wrap"><table><thead><tr><th>Category</th><th>Tier</th><th>Orders · basket</th><th>Default rate today</th><th>Approved orders rerouted</th><th>Default loss</th><th>Net contribution</th></tr></thead><tbody id="rows"></tbody></table></div></div>
+    </div>
+    <div id="view-process" class="view">
+      <div class="card"><div class="card-head"><h2>Checkout process</h2></div><div class="flow-compare">
+        <div class="flow-col"><strong style="color:var(--rose)">As-Is: approve fast</strong>
+          <div class="flow-step">1. Almost every basket gets "pay in 30 days".</div><div class="flow-step">2. Risky groups default at 4–12%.</div>
+          <div class="flow-step">3. Default losses (<span data-s="loss0"></span>) exceed merchant fees (<span data-s="fees0"></span>).</div><div class="flow-step">4. Net: <strong data-s="net0"></strong> per month.</div></div>
+        <div class="flow-col"><strong style="color:var(--mint)">To-Be: score first, then route</strong>
+          <div class="flow-step">1. Each checkout is scored in real time.</div><div class="flow-step">2. Risky orders are offered instant SEPA or card.</div>
+          <div class="flow-step">3. Some shoppers complete, others leave (<span data-s="lost"></span> in lost sales).</div><div class="flow-step">4. Net: <strong data-s="net1"></strong> per month at AUC 0.75; break-even at AUC <span data-s="be"></span>.</div></div>
+      </div><p class="muted">Since 20 November 2026 EU consumer-credit rules cover BNPL, including a creditworthiness check. "Approve fast" is therefore the historical starting point, not an option to keep.</p></div>
+      <div class="card">
+        <div class="card-head"><h2>Example of a routing rule (illustrative points, not a trained score)</h2></div>
+        <div class="calc-grid">
+          <label>Basket Value (€)<input id="cBasket" type="number" value="420" min="20" max="3000" /></label>
+          <label>Customer History
+            <select id="cHist">
+              <option value="returning">Verified Returning (3+ paid orders)</option>
+              <option value="guest" selected>New Guest Account</option>
+              <option value="velocity">High-Velocity (3+ carts in 24h)</option>
+            </select>
+          </label>
+          <label>Category
+            <select id="cCat">
+              <option value="fashion">Fashion / Home</option>
+              <option value="electronics" selected>Electronics / Gaming / Luxury</option>
+            </select>
+          </label>
+          <label>3DS / Bank Match
+            <select id="cKyc">
+              <option value="pass">Verified Match</option>
+              <option value="mismatch" selected>Address / Device Mismatch</option>
+            </select>
+          </label>
+        </div>
+        <div id="scorerOut" class="calc-result"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const D = /*__DATA__*/null, S = D.summary, $ = (id) => document.getElementById(id);
+    const n = (v) => Math.round(v).toLocaleString("en-US"), eur = (v) => (v < 0 ? "-€" : "€") + n(Math.abs(v)), col = (v) => v >= 0 ? "var(--mint)" : "var(--rose)";
+    document.querySelectorAll(".view-switch button").forEach((b) => b.addEventListener("click", () => {
+      document.querySelectorAll(".view-switch button, .view").forEach((e) => e.classList.remove("active"));
+      b.classList.add("active"); $("view-" + b.dataset.view).classList.add("active");
+    }));
+    const texts = { loss0: eur(S.as_is.loss), fees0: eur(S.as_is.fees), net0: eur(S.as_is.net), lost: eur(S.policy.lost_sales), net1: eur(S.policy.net), be: S.break_even_auc_policy.toFixed(2) };
+    document.querySelectorAll("[data-s]").forEach((e) => e.textContent = texts[e.dataset.s]);
+    function render() {
+      const auc = +$("auc").value, how = $("how").value, g = D.grid[`${how}|${auc}`], t = g.t, t0 = S.as_is;
+      $("aucL").textContent = (auc / 100).toFixed(2);
+      const card = (c, l, v, s) => `<div class="kpi ${c}"><div class="kpi-label">${l}</div><div class="kpi-val">${v}</div><div class="kpi-sub">${s}</div></div>`;
+      $("kpis").innerHTML = card("k-mint", "Net contribution / month", `<span style="color:${col(t.net)}">${eur(t.net)}</span>`, "Today: " + eur(t0.net))
+        + card("k-rose", "Default losses / month", eur(t.loss), `${Math.round(100 * (1 - t.loss / t0.loss))}% below today`)
+        + card("", "Lost sales / month", eur(t.lost_sales), "Shoppers who leave after a BNPL refusal")
+        + card("k-amber", "Break-even accuracy", "AUC " + S.break_even_auc_policy.toFixed(2), "For fixed approval targets");
+      const W = 560, H = 220, L = 52, B = 26, xs = [...Array(46).keys()].map((i) => 50 + i), ser = [["policy", "var(--indigo)"], ["best", "var(--mint)"], ["none", "var(--rose)"]].map(([k, c]) => [xs.map((a) => D.grid[`${k}|${a}`].t.net), c]);
+      const all = ser.flatMap((s) => s[0]), lo = Math.min(...all), hi = Math.max(...all), X = (a) => L + (a - 50) / 45 * (W - L - 12), Y = (v) => 10 + (hi - v) / (hi - lo) * (H - B - 10);
+      $("chart").innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Net contribution by AUC"><line x1="${L}" x2="${W - 12}" y1="${Y(0)}" y2="${Y(0)}" stroke="#9ca3af"/>`
+        + ser.map(([a, c]) => `<polyline fill="none" stroke="${c}" stroke-width="2.5" points="${a.map((v, i) => X(xs[i]) + "," + Y(v)).join(" ")}"/>`).join("")
+        + `<line x1="${X(auc)}" x2="${X(auc)}" y1="10" y2="${H - B}" stroke="#111827" stroke-dasharray="4 3"/>`
+        + [50, 60, 70, 80, 90].map((a) => `<text x="${X(a)}" y="${H - 6}" font-size="11" text-anchor="middle" fill="#6b7280">${(a / 100).toFixed(2)}</text>`).join("")
+        + [lo, 0, hi].map((v) => `<text x="${L - 6}" y="${Y(v) + 4}" font-size="11" text-anchor="end" fill="#6b7280">${Math.round(v / 1000)}k</text>`).join("") + "</svg>";
+      const m = [["Merchant fees", t.fees, 1], ["Margin on instant payments", t.step_margin, 1], ["Default losses", t.loss, 0], ["Financing", t.funding, 0], ["Risk checks", t.screening, 0]], mx = Math.max(...m.map((r) => r[1]));
+      $("money").innerHTML = m.map(([l, v, plus]) => `<div class="bar-item"><span>${l}</span><div class="track"><div class="fill" style="width:${100 * v / mx}%;background:${plus ? "var(--mint)" : "var(--rose)"}"></div></div><strong style="text-align:right">${plus ? "+" : "−"}€${n(v)}</strong></div>`).join("");
+      const f = $("tier").value;
+      $("rows").innerHTML = D.cohorts.map((c, i) => [c, g.rows[i]]).filter(([c]) => f === "ALL" || c.tier === f).map(([c, r]) => `<tr><td><strong>${c.category}</strong></td><td><span class="pill ${c.tier.includes("Risk") ? "pill-rose" : c.tier.includes("Guest") ? "pill-amber" : "pill-indigo"}">${c.tier}</span></td><td>${n(c.orders)} · €${c.basket}</td><td>${(100 * c.default).toFixed(1)}%</td><td>${r[0]}%</td><td>${eur(r[1])}</td><td><strong style="color:${col(r[2])}">${eur(r[2])}</strong></td></tr>`).join("");
+    }
+    function scoreCart() {
+      const b = Number($("cBasket").value) || 0;
+      const h = $("cHist").value;
+      const cat = $("cCat").value;
+      const kyc = $("cKyc").value;
+      let score = 15;
+      if (h === "guest") score += 28;
+      if (h === "velocity") score += 52;
+      if (b >= 300) score += 18;
+      if (cat === "electronics") score += 15;
+      if (kyc === "mismatch") score += 22;
+      score = Math.min(99, score);
+
+      let rail = "Approve Instant BNPL (30-Day Invoice)", col = "var(--mint)";
+      if (score >= 70) { rail = "Decline BNPL → Offer Instant SEPA / 3DS Card Only"; col = "var(--rose)"; }
+      else if (score >= 45) { rail = "Extra verification before BNPL"; col = "var(--amber)"; }
+
+      $("scorerOut").innerHTML = `Risk Score: <strong style="color:${col};">${score} / 100</strong> · Recommended Checkout Action: <strong>${rail}</strong>`;
+    }
+
+    ["auc", "how", "tier"].forEach((id) => $(id).addEventListener("input", render));
+    ["cBasket", "cHist", "cCat", "cKyc"].forEach((id) => $(id).addEventListener("input", scoreCart));
+    render(); scoreCart();
+  </script>
+</body>
+</html>

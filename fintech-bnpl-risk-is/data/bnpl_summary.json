@@ -1,0 +1,134 @@
+{
+  "cohorts": 12,
+  "monthly_orders": 16100,
+  "params": {
+    "auc": [
+      0.65,
+      0.75,
+      0.85
+    ],
+    "completion": [
+      0.45,
+      0.6,
+      0.75
+    ],
+    "step_up_margin": [
+      0.002,
+      0.005,
+      0.008
+    ],
+    "funding_rate": [
+      0.03,
+      0.04,
+      0.06
+    ],
+    "screening_eur": [
+      0.1,
+      0.3,
+      0.5
+    ]
+  },
+  "as_is": {
+    "bnpl": 3656698,
+    "step": 0,
+    "lost_sales": 0,
+    "loss": 147319,
+    "fees": 110716,
+    "step_margin": 0,
+    "funding": 12022,
+    "screening": 0,
+    "net": -48625
+  },
+  "policy": {
+    "bnpl": 3314662,
+    "step": 205222,
+    "lost_sales": 136814,
+    "loss": 76347,
+    "fees": 100300,
+    "step_margin": 1026,
+    "funding": 10898,
+    "screening": 4830,
+    "net": 9252
+  },
+  "best": {
+    "bnpl": 2141165,
+    "step": 909320,
+    "lost_sales": 606213,
+    "loss": 22899,
+    "fees": 64875,
+    "step_margin": 4547,
+    "funding": 7039,
+    "screening": 4830,
+    "net": 34653
+  },
+  "loss_reduction_pct": {
+    "policy": 48.2,
+    "best": 84.5
+  },
+  "break_even_auc_policy": 0.7,
+  "break_even_auc_best": 0.501,
+  "auc_where_policy_beats_as_is": 0.501,
+  "scenarios": {
+    "conservative": {
+      "none": -54636,
+      "policy": -18572,
+      "best": 17989
+    },
+    "base": {
+      "none": -48625,
+      "policy": 9252,
+      "best": 34653
+    },
+    "optimistic": {
+      "none": -45620,
+      "policy": 35047,
+      "best": 55379
+    }
+  },
+  "sensitivity": [
+    {
+      "param": "auc",
+      "low": -9185,
+      "high": 28077,
+      "swing": 37262
+    },
+    {
+      "param": "funding_rate",
+      "low": 11976,
+      "high": 3803,
+      "swing": 8173
+    },
+    {
+      "param": "screening_eur",
+      "low": 12472,
+      "high": 6032,
+      "swing": 6440
+    },
+    {
+      "param": "step_up_margin",
+      "low": 8636,
+      "high": 9868,
+      "swing": 1231
+    },
+    {
+      "param": "completion",
+      "low": 8995,
+      "high": 9508,
+      "swing": 513
+    }
+  ],
+  "best_reject_pct": {
+    "BNPL-01": 100,
+    "BNPL-02": 11,
+    "BNPL-03": 59,
+    "BNPL-04": 7,
+    "BNPL-05": 100,
+    "BNPL-06": 65,
+    "BNPL-07": 8,
+    "BNPL-08": 82,
+    "BNPL-09": 12,
+    "BNPL-10": 36,
+    "BNPL-11": 9,
+    "BNPL-12": 100
+  }
+}

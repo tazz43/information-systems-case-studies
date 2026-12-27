@@ -1,0 +1,12 @@
+[project]
+name = "passau-hydro-kritis-is"
+version = "1.0.0"
+description = "Dreiflüsse-Leitstand: Multi-Layer Information System for River-Confluence Risk Fusion, KRITIS Cascading Impact Analysis, Process Mining, and Emergency Resource Optimization in Passau, Germany."
+readme = "README.md"
+requires-python = ">=3.9"
+authors = [
+  { name = "Taha Waseem" }
+]
+
+[tool.unittest]
+start-directory = "tests"

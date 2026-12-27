@@ -1,0 +1,135 @@
+{
+  "connections": 16,
+  "cap_min": 15,
+  "onboard": {
+    "low": 80,
+    "base": 150,
+    "high": 250
+  },
+  "knock_on": {
+    "low": 1.0,
+    "base": 1.3,
+    "high": 1.6
+  },
+  "transfer_pax_at_risk": 1035,
+  "min_need": 5,
+  "max_need": 35,
+  "policies": {
+    "no_hold": {
+      "held": [],
+      "saved_pax": 0,
+      "missed_pax": 1035,
+      "refund_eur": 20604,
+      "net_pax_min": 0
+    },
+    "fixed_7": {
+      "held": [
+        "RE-4078"
+      ],
+      "saved_pax": 24,
+      "missed_pax": 1011,
+      "refund_eur": 20604,
+      "net_pax_min": -474
+    },
+    "fixed_cap": {
+      "held": [
+        "RE-4072",
+        "RE-4074",
+        "RE-4076",
+        "ALX-354",
+        "RB-32",
+        "RE-4078",
+        "RB-34",
+        "RE-4084"
+      ],
+      "saved_pax": 386,
+      "missed_pax": 649,
+      "refund_eur": 18560,
+      "net_pax_min": 1245
+    },
+    "dss_cap": {
+      "held": [
+        "RE-4072",
+        "RE-4074",
+        "RB-32",
+        "RE-4084"
+      ],
+      "saved_pax": 238,
+      "missed_pax": 797,
+      "refund_eur": 19000,
+      "net_pax_min": 3082
+    },
+    "dss_unlimited": {
+      "held": [
+        "RE-4072",
+        "RE-4074",
+        "ICE-27",
+        "ICE-29",
+        "RB-32",
+        "ICE-91",
+        "RE-4080",
+        "ICE-229",
+        "RE-4084",
+        "ICE-23"
+      ],
+      "saved_pax": 847,
+      "missed_pax": 188,
+      "refund_eur": 440,
+      "net_pax_min": 27644
+    }
+  },
+  "sensitivity_dss_cap": {
+    "favourable": {
+      "held": [
+        "RE-4072",
+        "RE-4074",
+        "RE-4076",
+        "ALX-354",
+        "RB-32",
+        "RE-4078",
+        "RB-34",
+        "RE-4084"
+      ],
+      "saved_pax": 386,
+      "missed_pax": 649,
+      "refund_eur": 18560,
+      "net_pax_min": 11250
+    },
+    "base": {
+      "held": [
+        "RE-4072",
+        "RE-4074",
+        "RB-32",
+        "RE-4084"
+      ],
+      "saved_pax": 238,
+      "missed_pax": 797,
+      "refund_eur": 19000,
+      "net_pax_min": 3082
+    },
+    "unfavourable": {
+      "held": [],
+      "saved_pax": 0,
+      "missed_pax": 1035,
+      "refund_eur": 20604,
+      "net_pax_min": 0
+    }
+  },
+  "break_even_onboard": {
+    "RE-4072": 240,
+    "RE-4074": 174,
+    "ICE-27": 326,
+    "ICE-29": 367,
+    "RE-4076": 107,
+    "ALX-354": 145,
+    "RB-32": 211,
+    "ICE-91": 316,
+    "RE-4078": 89,
+    "RE-4080": 161,
+    "ICE-229": 284,
+    "RB-34": 91,
+    "ICE-21": 53,
+    "RE-4084": 182,
+    "ICE-23": 182
+  }
+}

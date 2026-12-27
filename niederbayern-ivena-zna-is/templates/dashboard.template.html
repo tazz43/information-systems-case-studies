@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lower Bavaria — IVENA Emergency Triage &amp; Bed Coordination IS</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --subtle: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --teal: #0d9488;
+      --teal-soft: #ccfbf1;
+      --blue: #2563eb;
+      --blue-soft: #eff6ff;
+      --green: #15803d;
+      --green-soft: #dcfce7;
+      --red: #b91c1c;
+      --red-soft: #fee2e2;
+      --amber: #b45309;
+      --amber-soft: #fef3c7;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 18px 28px;
+    }
+    .topbar-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--teal);
+    }
+    h1 { margin: 2px 0 4px; font-size: 21px; font-weight: 700; letter-spacing: -0.01em; }
+    .sub { margin: 0; font-size: 13px; color: var(--muted); }
+    .view-switch {
+      display: inline-flex;
+      background: #f1f5f9;
+      padding: 4px;
+      border-radius: 10px;
+      gap: 4px;
+    }
+    .view-switch button {
+      border: none;
+      background: transparent;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .view-switch button.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+    }
+    .wrap {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 24px 28px 56px;
+    }
+    .view { display: none; }
+    .view.active { display: block; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 22px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+      margin-bottom: 18px;
+    }
+    .sim-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+    .sim-controls { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    input[type="range"] { width: 220px; accent-color: var(--teal); cursor: pointer; }
+    .btn-ghost {
+      border: 1px solid var(--border);
+      background: var(--subtle);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-ghost:hover { background: #e2e8f0; }
+    .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 18px; }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+    .kpi-label { font-size: 12px; font-weight: 600; color: var(--muted); }
+    .kpi-val { font-size: 26px; font-weight: 800; margin: 4px 0; letter-spacing: -0.02em; }
+    .kpi-sub { font-size: 12px; color: var(--muted); }
+    .grid-2 { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 18px; }
+    .card-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+    h2 { margin: 0; font-size: 15px; font-weight: 700; }
+    .bar-list { display: flex; flex-direction: column; gap: 12px; }
+    .bar-item { display: grid; grid-template-columns: 205px 1fr 75px; gap: 12px; align-items: center; font-size: 13px; }
+    .track { height: 10px; background: #f1f5f9; border-radius: 999px; overflow: hidden; }
+    .fill { height: 100%; border-radius: 999px; transition: width 0.2s; }
+    .triage-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
+    .triage-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 12px;
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 12px;
+    }
+    select, input[type="number"] {
+      border: 1px solid var(--border);
+      background: var(--subtle);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 13px;
+    }
+    .table-wrap { overflow-x: auto; max-height: 440px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 10px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { font-size: 12px; color: var(--muted); font-weight: 600; background: var(--surface); position: sticky; top: 0; }
+    .pill { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+    .pill-red { background: var(--red-soft); color: var(--red); }
+    .pill-green { background: var(--green-soft); color: var(--green); }
+    .pill-amber { background: var(--amber-soft); color: var(--amber); }
+    .pill-blue { background: var(--blue-soft); color: var(--blue); }
+    .flow-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .flow-col { background: var(--subtle); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+    .flow-step { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; font-size: 12px; margin-top: 8px; }
+    .calc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 12px; }
+    .calc-grid label { display: flex; flex-direction: column; gap: 5px; font-size: 12px; color: var(--muted); font-weight: 600; }
+    .calc-result { background: var(--teal-soft); border-left: 4px solid var(--teal); border-radius: 8px; padding: 12px 14px; font-size: 13px; }
+    @media (max-width: 900px) {
+      .kpis, .grid-2, .flow-compare, .calc-grid { grid-template-columns: 1fr; }
+      .bar-item { grid-template-columns: 1fr; gap: 4px; }
+    }
+    .note { border-left:4px solid var(--amber); background:var(--amber-soft); border-radius:8px; padding:10px 14px; font-size:13px; margin-bottom:18px; }
+    .muted { color:var(--muted); font-size:12px; }
+  </style>
+</head>
+<body>
+  <div class="topbar"><div class="topbar-inner">
+    <div><div class="eyebrow">Healthcare information system · Lower Bavaria</div>
+      <h1>Which measure relieves the emergency department in Passau?</h1>
+      <p class="sub">Steering to 116 117, pre-alert and IVENA transfers, compared step by step and including ambulance time.</p></div>
+    <div class="view-switch"><button class="active" data-view="overview">Model &amp; cases</button><button data-view="process">Process, RACI &amp; transfer check</button></div>
+  </div></div>
+  <div class="wrap">
+    <div id="view-overview" class="view active">
+      <div class="note"><strong>Teaching model with 24 synthetic cases. Not for clinical use.</strong> Transport times and load effects are assumptions (docs/05).</div>
+      <div class="card"><div class="sim-row">
+        <label><strong>Measures active</strong> <select id="step"><option value="as_is">Today</option><option value="deflect">+ steer to 116 117</option><option value="prealert">+ pre-alert</option><option value="rebalance" selected>+ transfers (all measures)</option><option value="rebalance_only">Transfers only, no 116 117</option></select></label>
+        <label>Extra ambulance time <select id="tf"><option value="0">none</option><option value="50">half</option><option value="100" selected>as assumed</option><option value="150">1.5 times</option></select></label>
+        <label>Effect of one case on occupancy <select id="lf"><option value="50">small</option><option value="100" selected>as assumed</option><option value="150">large</option></select></label>
+      </div></div>
+      <div class="kpis" id="kpis"></div>
+      <div class="grid-2">
+        <div class="card"><div class="card-head"><h2>Where the 24 cases go</h2></div><div class="bar-list" id="bars"></div></div>
+        <div class="card">
+          <div class="card-head"><h2>Manchester Triage (MTS) Target Wait Limits</h2></div>
+          <div class="triage-grid">
+            <div class="triage-row"><span><span class="pill pill-red">1 · Red</span> Immediate shock / stroke</span><strong>Max 0 min</strong></div>
+            <div class="triage-row"><span><span class="pill pill-amber">2 · Orange</span> Very urgent cardiac / trauma</span><strong>Max 10 min</strong></div>
+            <div class="triage-row"><span><span class="pill pill-amber">3 · Yellow</span> Urgent surgery / internal</span><strong>Max 30 min</strong></div>
+            <div class="triage-row"><span><span class="pill pill-green">4 · Green</span> Standard (116 117 candidate)</span><strong>Max 90 min</strong></div>
+            <div class="triage-row"><span><span class="pill pill-blue">5 · Blue</span> Non-urgent (outpatient care)</span><strong>Max 120 min</strong></div>
+          </div>
+        </div>
+      </div>
+      <div class="card"><div class="card-head"><h2>24 cases</h2><select id="filter"><option value="ALL">All</option><option value="CRIT">Red and orange</option><option value="CHANGED">Destination changed</option><option value="BREACH">Above target</option></select></div>
+        <div class="table-wrap"><table><thead><tr><th>Case · PZC</th><th>Specialty · age</th><th>Triage</th><th>Destination</th><th>Wait today</th><th>Wait now</th><th>Extra transport</th><th>Target</th></tr></thead><tbody id="rows"></tbody></table></div></div>
+    </div>
+    <div id="view-process" class="view">
+      <div class="card"><div class="card-head"><h2>Emergency routing process</h2></div><div class="flow-compare">
+        <div class="flow-col"><strong style="color:var(--red)">As-Is: most cases go to Passau</strong>
+          <div class="flow-step">1. 20 of 24 cases arrive at Klinikum Passau.</div><div class="flow-step">2. Low-urgency cases fill treatment bays.</div><div class="flow-step">3. <span data-s="b0"></span> of 24 waits are above the triage target.</div></div>
+        <div class="flow-col"><strong style="color:var(--green)">To-Be: steer, pre-alert, transfer only if faster</strong>
+          <div class="flow-step">1. Suitable green and blue cases go to 116 117: <span data-s="b1"></span> waits above target remain.</div><div class="flow-step">2. A six-digit PZC pre-alert readies the shock room: <span data-s="b2"></span> remain.</div><div class="flow-step">3. A transfer needs a capable hospital and must save time including transport. Red is never diverted.</div></div>
+      </div></div>
+      <div class="card">
+        <div class="card-head"><h2>Regional Healthcare RACI Governance</h2></div>
+        <table>
+          <thead><tr><th>Stakeholder</th><th>Clinical / Operational Role</th><th>IS Touchpoint</th><th>RACI</th></tr></thead>
+          <tbody>
+            <tr><td><strong>ILS Passau (112)</strong></td><td>Emergency dispatch &amp; routing</td><td>Reads live IVENA capacities</td><td><span class="pill pill-red">A / R</span></td></tr>
+            <tr><td><strong>Rettungsdienst (EMS)</strong></td><td>On-scene stabilization</td><td>Sends 6-digit PZC pre-alert</td><td><span class="pill pill-amber">R</span></td></tr>
+            <tr><td><strong>Klinikum Passau ZNA</strong></td><td>Overregional Trauma, Stroke, CPU, Peds &lt;16</td><td>Publishes ZNA load &amp; preps shock room</td><td><span class="pill pill-blue">C</span></td></tr>
+            <tr><td><strong>Regional ZNAs (4 Hospitals)</strong></td><td>Vilshofen, Rotthalmünster, Freyung, Deggendorf</td><td>Accepts specialty-matched overflow</td><td><span class="pill pill-amber">R</span></td></tr>
+            <tr><td><strong>KVB 116 117 Portal</strong></td><td>Outpatient acute doctor network</td><td>Takes Green/Blue non-urgent cases</td><td><span class="pill pill-green">I / R</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      
+      <div class="card"><div class="card-head"><h2>Transfer check</h2></div><div class="calc-grid">
+        <label>Specialty<select id="rS"><option value="spec">Stroke / neurology / cardiac</option><option value="trauma">Trauma</option><option value="gen">General internal / surgery</option></select></label>
+        <label>Triage level<select id="rM"><option value="1">1 · Red</option><option value="2" selected>2 · Orange</option><option value="3">3 · Yellow</option><option value="4">4 · Green</option></select></label>
+        <label>Age<input id="rA" type="number" value="59" min="0" max="110" /></label>
+        <label>Current wait in Passau (min)<input id="rW" type="number" value="26" min="0" /></label></div><div id="calc" class="calc-result"></div></div>
+    </div>
+  </div>
+  <script>
+    const D = /*__DATA__*/null, S = D.summary, $ = (id) => document.getElementById(id);
+    document.querySelectorAll(".view-switch button").forEach((b) => b.addEventListener("click", () => {
+      document.querySelectorAll(".view-switch button, .view").forEach((e) => e.classList.remove("active"));
+      b.classList.add("active"); $("view-" + b.dataset.view).classList.add("active");
+    }));
+    const texts = { b0: S.steps.as_is.breaches, b1: S.steps.deflect.breaches, b2: S.steps.prealert.breaches };
+    document.querySelectorAll("[data-s]").forEach((e) => e.textContent = texts[e.dataset.s]);
+    const PILL = { Red: "pill-red", Orange: "pill-amber", Yellow: "pill-amber", Green: "pill-green", Blue: "pill-blue" };
+    function render() {
+      const r = D.grid[`${$("step").value}|${$("lf").value}|${$("tf").value}`], z = S.steps.as_is;
+      const card = (l, v, s) => `<div class="kpi"><div class="kpi-label">${l}</div><div class="kpi-val">${v}</div><div class="kpi-sub">${s}</div></div>`;
+      $("kpis").innerHTML = card("Waits above triage target", `${r.breaches} of ${r.zna_cases}`, `Today: ${z.breaches} of ${z.zna_cases}`)
+        + card("Red and orange: time to doctor", r.critical_wait + " min", `Today: ${z.critical_wait} min`)
+        + card("Yellow: time to doctor", r.yellow_time + " min", `Today: ${z.yellow_time} min; target 30`)
+        + card("116 117 / transferred", `${r.deflected} / ${r.moved}`, `${r.passau_cases} cases remain in Passau`);
+      $("bars").innerHTML = D.hospitals.map((h) => `<div class="bar-item"><span>${h}</span><div class="track"><div class="fill" style="width:${100 * r.load[h] / 24}%;background:${h.startsWith("KVB") ? "var(--blue)" : "var(--teal)"}"></div></div><strong style="text-align:right">${r.load[h]}</strong></div>`).join("");
+      const f = $("filter").value;
+      $("rows").innerHTML = D.cases.map((c, i) => [c, r.rows[i]]).filter(([c, x]) => f === "ALL" || (f === "CRIT" && c.mts <= 2) || (f === "CHANGED" && x.dest !== c.origin) || (f === "BREACH" && x.breach))
+        .map(([c, x]) => `<tr><td><strong>${c.id}</strong> · ${c.pzc}</td><td>${c.spec} · ${c.age}</td><td><span class="pill ${PILL[c.color]}">${c.color}, max ${c.target} min</span></td><td>${x.dest}</td><td>${c.wait0} min</td><td><strong>${x.wait === null ? "outpatient" : Math.round(x.wait) + " min"}</strong></td><td>${x.extra ? "+" + Math.round(x.extra) + " min" : "–"}</td><td>${x.wait === null ? "–" : `<span class="pill ${x.breach ? "pill-red" : "pill-green"}">${x.breach ? "Above" : "Met"}</span>`}</td></tr>`).join("");
+    }
+    function curve(level, load) {
+      const p = D.curve[level]; let i = 1; while (i < p.length - 1 && load > p[i][0]) i++;
+      return Math.max(3, p[i - 1][1] + (p[i][1] - p[i - 1][1]) * (load - p[i - 1][0]) / (p[i][0] - p[i - 1][0]));
+    }
+    function calc() {
+      const s = $("rS").value, m = +$("rM").value, a = +$("rA").value || 0, w = +$("rW").value || 0, out = $("calc");
+      if (m === 1) { out.innerHTML = "<strong>Go to Passau with pre-alert.</strong> Red cases are never diverted past a capable hospital."; return; }
+      if (a < 16) { out.innerHTML = "<strong>Go to Passau.</strong> Children need the paediatric department."; return; }
+      const names = Object.keys(D.extra).filter((h) => s === "gen" || (s === "trauma" && m > 2) || /Rotth|Degg/.test(h));
+      const best = names.map((h) => [D.extra[h] + curve(m, D.start[h]), h]).sort((x, y) => x[0] - y[0])[0];
+      out.innerHTML = `Best alternative: ${best[1]}, ${D.extra[best[1]]} min extra transport + ${Math.round(best[0] - D.extra[best[1]])} min wait = ${Math.round(best[0])} min, against ${w} min in Passau. <strong>${best[0] <= w - 5 ? "Transfer saves time." : "Stay with Passau."}</strong>`;
+    }
+    ["step", "tf", "lf", "filter"].forEach((id) => $(id).addEventListener("input", render));
+    ["rS", "rM", "rA", "rW"].forEach((id) => $(id).addEventListener("input", calc));
+    render(); calc();
+  </script>
+</body>
+</html>

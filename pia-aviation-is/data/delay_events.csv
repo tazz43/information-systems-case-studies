@@ -1,0 +1,100 @@
+flight_no,aircraft_type,date,route,status,delay_type,duration_hours,cost_pkr_m,delay_reason,duration_missing,cost_missing
+PIA304,A320-200,2022-01-01,KHI-LHE,Delayed,Bad Weather,4.0,0.50,Heavy Fog at destination,0,0
+PIA783,B777-200ER,2022-01-19,KHI-YYZ,Delayed,Technical,5.0,1.50,Unusual Engine noise during taxi,0,0
+PIA123,B777-200ER,2022-01-25,KHI-KUL,Delayed,Technical,7.0,4.00,Autopilot Malfunction,0,0
+PIA210,A320-200,2022-02-04,KHI-ISB,Delayed,Technical,3.0,0.90,Fluctuating N1/N2 reading,0,0
+PIA612,A320-200,2022-02-10,LHE-UET,Cancelled,Technical,0.0,4.90,Flap Asymmetry warning,1,0
+PIA121,ATR42-500,2022-02-23,PEW-CJL,Delayed,Bird Strike,2.0,0.50,Bird Strike,0,0
+PIA465,A320-200,2022-03-01,KHI-MUX,Delayed,Operational,2.5,0.00,Late Boarding,0,1
+PIA910,B777-200ER,2022-03-03,LHE-YYZ,Delayed,Technical,0.0,0.10,IFE System Failure,0,0
+PIA422,B777-200ER,2022-03-14,YYZ-LHE,Delayed,Operational,4.0,0.00,Fight Amongst Cabin Crew,0,0
+PIA456,ATR42-500,2022-04-05,KHI-GWD,Cancelled,Technical,0.0,2.00,Hydraulic Fluid Leak,1,0
+PIA112,B777-200ER,2022-04-11,ISB-YYZ,Delayed,Technical,3.0,0.50,GPS Signal Error,0,0
+PIA312,A320-200,2022-04-30,KHI-BAH,Delayed,Operational,2.0,0.00,Late Boarding,0,1
+PIA302,A320-200,2022-05-15,LHE-KHI,Delayed,Operational,2.0,0.00,Fuel Truck Delay/Miscommunication,0,0
+PIA576,ATR42-500,2022-05-27,SKZ-GWD,Delayed,Bird Strike,5.0,0.50,Bird Strike,0,0
+PIA721,B777-200ER,2022-06-18,LHE-SHJ,Delayed,Technical,2.5,0.15,Lavatory Flush System Failure,0,0
+PIA789,A320-200,2022-06-25,LHE-YYZ,Delayed,Technical,3.0,0.50,Air conditioning failure,0,0
+PIA784,B777-200ER,2022-07-05,YYZ-KHI,Delayed,Technical,5.5,2.50,Oxygen Mask Auto-deploy,0,0
+PIA211,A320-200,2022-07-15,ISB-KHI,Delayed,Bird Strike,1.5,0.07,Bird Strike,0,0
+PIA279,A320-200,2022-07-24,LHE-KWI,Delayed,Operational,2.5,0.00,Late Boarding,0,1
+PIA622,A320-200,2022-08-08,KHI-UET,Delayed,Operational,8.0,2.00,Brake Overheating after landing,0,0
+PK301,B777-200ER,2022-08-19,YYZ-ISB,Delayed,Technical,3.0,0.80,Leak in air duct,0,0
+PIA121,ATR42-500,2022-08-29,PEW-CJL,Delayed,Bird Strike,6.0,0.60,Bird Strike,0,0
+PIA781,B777-200ER,2022-09-04,ISB-YYZ,Delayed,Technical,2.5,1.00,Cargo Door Malfunction,0,0
+PIA522,A320-200,2022-09-10,LHE-ISB,Cancelled,Technical,0.0,2.50,Battery Overheating Incident,1,0
+PIA800,A320-200,2022-09-20,ISB-DXB,Delayed,Technical,4.0,5.00,Sudden APU Failure,0,0
+PIA783,B777-200ER,2022-10-01,KHI-YYZ,Delayed,Technical,2.0,0.40,Ground Power Unit Failure,0,0
+PIA465,A320-200,2022-10-30,KHI-MUX,Cancelled,Technical,0.0,4.00,Nose Gear Retraction Issue,1,0
+PIA400,ATR42-500,2022-11-19,SKZ-MUX,Delayed,Technical,6.0,1.00,Brake Failure,0,0
+PIA729,B777-200ER,2022-11-29,KHI-SHJ,Delayed,Technical,2.0,0.20,Ground Power Unit Failure,0,0
+PIA826,A320-200,2022-12-14,LHE-DXB,Delayed,Bad Weather,4.0,1.00,Bad Weather (too much wind),0,0
+PIA854,A320-200,2022-12-19,KHI-DXB,Delayed,Technical,3.0,1.90,Engine Vibration Warning,0,0
+PIA123,B777-200ER,2023-01-10,KHI-KUL,Delayed,Operational,1.5,0.00,Late Boarding,0,1
+PIA267,ATR42-500,2023-01-21,ISB-KDU,Delayed,Bad Weather,5.0,1.90,Weather (snow) on runway,0,0
+PIA934,ATR42-500,2023-02-05,ISB-JED,Delayed,Operational,2.0,1.00,Late Boarding,0,0
+PK300,B777-200ER,2023-02-16,ISB-YYZ,Delayed,Technical,2.0,0.50,Air conditioning failure,0,0
+PIA134,A320-200,2023-03-02,KHI-ISB,Delayed,Technical,1.0,0.05,Seatbelt light circuit failure,0,0
+PIA888,A320-200,2023-03-12,UET-KHI,Delayed,Technical,4.0,2.70,Main Door won't close,0,0
+PIA722,B777-200ER,2023-03-29,SHJ-LHE,Delayed,Technical,3.5,0.95,Brake Overheating after landing,0,0
+PIA304,A320-200,2023-04-08,KHI-LHE,Delayed,Technical,10.0,3.00,Hydraulic Fluid Leak,0,0
+PIA300,B777-200ER,2023-04-20,ISB-YYZ,Delayed,Technical,1.5,0.25,GPS Signal Error,0,0
+PIA540,ATR42-500,2023-04-30,KHI-GWD,Delayed,Bird Strike,6.0,0.40,Bird nest in engine bay,0,0
+PIA522,A320-200,2023-05-19,LHE-ISB,Cancelled,External,0.0,0.00,Political Unrest in Lahore,1,1
+PIA712,A320-200,2023-05-19,LHE-JED,Cancelled,External,0.0,0.00,Political Unrest in Lahore,1,1
+PIA612,A320-200,2023-05-19,LHE-UET,Cancelled,External,0.0,0.00,Political Unrest in Lahore,1,1
+PIA110,A320-200,2023-05-19,LHE-PEW,Delayed,External,4.0,0.00,Political Unrest in Lahore,0,1
+PIA309,A320-200,2023-05-19,LHE-KHI,Delayed,External,3.0,0.00,Political Unrest in Lahore,0,1
+PIA540,ATR42-500,2023-05-20,KHI-GWD,Delayed,Technical,3.0,0.50,Leak in air duct,0,0
+PIA640,A320-200,2023-07-22,LHE-KWI,Delayed,Technical,2.0,1.50,Cargo Door Malfunction,0,0
+PIA812,A320-200,2023-07-30,KHI-UET,Cancelled,Technical,0.0,4.50,Radar Screen Blackout,1,0
+PIA789,B777-200ER,2023-08-20,LHE-YYZ,Delayed,Operational,2.0,0.00,Late Boarding,0,1
+PIA125,B777-200ER,2023-08-23,LHE-KUL,Delayed,Technical,18.0,7.00,Nose Gear Retraction Issue,0,0
+PIA800,B777-200ER,2023-09-07,ISB-DXB,Delayed,Technical,14.0,6.00,Cabin Pressurisation system failure,0,0
+PIA540,B777-200ER,2023-09-18,KHI-GWD,Delayed,Technical,2.0,0.50,Air conditioning failure,0,0
+PIA783,B777-200ER,2023-09-29,KHI-YYZ,Delayed,Technical,6.0,4.00,Engine Vibration Warning,0,0
+PIA227,A320-200,2023-10-06,KHI-JED,Delayed,Technical,5.0,2.00,Engine Oil Leak,0,0
+PIA522,A320-200,2023-10-06,LHE-ISB,Cancelled,External,0.0,0.00,Mass Fuel Shortages,1,1
+PK305,A320-200,2023-10-06,LHE-KHI,Cancelled,External,0.0,0.00,Mass Fuel Shortages,1,1
+PIA135,B777-200ER,2023-10-07,ISB-LHE,Cancelled,External,0.0,0.00,Mass Fuel Shortages,1,1
+PK304,B777-200ER,2023-10-07,KHI-LHE,Cancelled,External,0.0,0.00,Mass Fuel Shortages,1,1
+PIA145,A320-200,2023-10-07,ISB-KUL,Delayed,External,5.0,0.00,Mass Fuel Shortages,0,1
+PIA721,A320-200,2023-10-08,LHE-SHJ,Delayed,External,6.0,0.00,Mass Fuel Shortages,0,1
+PIA976,A320-200,2023-10-08,KHI-BAH,Delayed,External,4.0,0.00,Mass Fuel Shortages,0,1
+PIA210,B777-200ER,2023-10-10,KHI-ISB,Cancelled,External,7.0,0.00,Mass Fuel Shortages,0,1
+PIA419,B777-200ER,2023-10-10,MUX-KHI,Cancelled,External,6.0,0.00,Mass Fuel Shortages,0,1
+PIA279,A320-200,2023-10-13,LHE-KWI,Delayed,External,6.0,4.00,Mass Fuel Shortages,0,0
+PIA309,A320-200,2023-10-13,LHE-KHI,Delayed,External,5.0,0.00,Mass Fuel Shortages,0,1
+PIA540,ATR42-500,2023-10-18,KHI-GWD,Cancelled,External,3.0,0.00,Mass Fuel Shortages,0,1
+PIA121,ATR42-500,2023-10-18,PEW-CJL,Cancelled,Technical,2.0,0.40,Ground Power Unit Failure,0,0
+PK300,B777-200ER,2023-10-18,ISB-YYZ,Delayed,Technical,7.0,4.00,Autopilot Malfunction,0,0
+PIA211,A320-200,2023-11-30,KHI-ISB,Delayed,Technical,3.0,0.90,Fluctuating N1/N2 reading,0,0
+PIA123,B777-200ER,2023-12-07,KHI-KUL,Delayed,Technical,0.0,4.90,Flap Asymmetry warning,1,0
+PIA854,A320-200,2023-12-17,KHI-DXB,Delayed,Technical,2.0,0.20,Cockpit window fogging,0,0
+PIA973,A320-200,2023-12-21,KHI-DOH,Delayed,Technical,2.5,0.06,Seatbelt light circuit failure,0,0
+PIA278,A320-200,2023-12-28,KWI-LHE,Delayed,Technical,0.0,0.10,IFE System Failure,0,0
+PIA465,A320-200,2023-12-20,KHI-MUX,Delayed,Crew-Related,4.0,0.00,Fight Amongst Cabin Crew,0,0
+PIA575,ATR42-500,2024-01-03,SKZ-GWD,Delayed,Technical,0.0,2.00,Hydraulic Fluid Leak,1,0
+PIA789,B777-200ER,2024-02-06,LHE-YYZ,Delayed,Technical,3.0,0.50,GPS Signal Error,0,0
+PIA800,A320-200,2024-03-04,ISB-DXB,Delayed,Technical,3.0,1.90,Engine Vibration Warning,0,0
+PIA540,ATR42-500,2024-04-16,KHI-GWD,Delayed,External,0.0,0.00,Unassessable runway,1,1
+PK300,B777-200ER,2024-05-15,ISB-YYZ,Delayed,Technical,2.0,1.00,Yaw Damper Fault,0,0
+PIA522,A320-200,2024-05-31,LHE-ISB,Delayed,Technical,2.0,0.50,Air conditioning failure,0,0
+PIA790,B777-200ER,2024-06-18,YYZ-LHE,Delayed,Technical,1.0,0.05,Seatbelt light circuit failure,0,0
+PIA134,A320-200,2024-07-05,KHI-ISB,Delayed,Technical,3.0,1.90,Engine Vibration Warning,0,0
+PIA622,A320-200,2024-07-28,KHI-UET,Delayed,Operational,3.0,0.00,Late Boarding,0,1
+PIA540,A320-200,2024-08-13,KHI-GWD,Delayed,Technical,2.0,1.00,Yaw Damper Fault,0,0
+PK301,B777-200ER,2024-08-25,YYZ-ISB,Delayed,Technical,2.0,0.50,Air conditioning failure,0,0
+PIA541,ATR42-500,2024-09-01,GWD-KHI,Delayed,Technical,1.0,0.05,Seatbelt light circuit failure,0,0
+PK304,A320-200,2024-09-06,KHI-LHE,Delayed,Technical,3.0,0.50,Air conditioning failure,0,0
+PIA789,B777-200ER,2024-09-10,LHE-YYZ,Delayed,Technical,5.0,1.50,Unusual Engine noise during taxi,0,0
+PIA783,B777-200ER,2024-09-21,KHI-YYZ,Delayed,Technical,7.0,4.00,Autopilot Malfunction,0,0
+PIA279,A320-200,2024-10-02,LHE-KWI,Delayed,Technical,3.0,0.90,Fluctuating N1/N2 reading,0,0
+PIA121,ATR42-500,2024-10-14,PEW-CJL,Delayed,Bird Strike,6.0,0.50,Bird Strike,0,0
+PIA692,B777-200ER,2024-11-19,ISB-GIL,Delayed,Technical,0.0,0.10,IFE System Failure,0,0
+PIA824,A320-200,2024-11-25,LHE-UET,Delayed,Technical,4.0,0.00,Fight Amongst Cabin Crew,0,0
+PIA124,B777-200ER,2024-12-01,KUL-KHI,Delayed,External,5.0,0.40,Labor Disputes,0,0
+PIA540,ATR42-500,2024-12-06,KHI-GWD,Delayed,Operational,1.5,0.00,Late Boarding,0,1
+PIA575,ATR42-500,2024-12-21,GWD-SKZ,Delayed,Technical,5.0,1.90,Engine Overheating,0,0
+PK300,B777-200ER,2024-12-26,ISB-YYZ,Delayed,Technical,2.0,1.00,Yaw Damper Fault,0,0
+PIA110,A320-200,2024-12-30,LHE-PEW,Delayed,Operational,1.0,0.00,Late Boarding,0,1

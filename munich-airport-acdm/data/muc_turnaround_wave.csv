@@ -1,0 +1,21 @@
+flight_id,route,distance_km,intra_eu,terminal,stand,pax_total,pax_connecting,inbound_delay_min,tobt_updated_on_time,turnaround_delay_min,iata_delay_code,delay_category,extraordinary_exempt,extraordinary_min,arrival_delay_min
+LH1940,MUC-BER,480,yes,T2,204,168,62,10,yes,14,11,Passenger/Check-in,no,0,18
+LH2012,MUC-FRA,300,yes,T2,208,182,84,25,no,42,32,Ramp Loading/Baggage,no,0,58
+LH1854,MUC-MAD,1495,yes,T2,212,174,55,40,no,148,41,Aircraft Technical Defect,no,0,192
+LH1620,MUC-ATH,1515,yes,T2,215,186,71,35,no,155,32,Ramp Loading/Baggage,no,0,188
+LH2416,MUC-LHR,940,no,T2S,245,190,92,15,yes,12,81,ATFM En-Route Capacity,yes,12,22
+LH1982,MUC-LIS,1965,yes,T2,219,178,48,50,no,142,31,Loadsheet/Docs Late,no,0,195
+LH722,MUC-PEK,7720,no,T2S,252,294,165,30,no,160,32,Ramp Loading/Baggage,no,0,185
+LH410,MUC-JFK,6480,no,T2S,254,310,180,20,yes,25,81,ATFM En-Route Capacity,yes,25,38
+LH452,MUC-LAX,9620,no,T2S,256,318,172,45,no,146,41,Aircraft Technical Defect,no,0,190
+EW1902,MUC-PMI,1215,yes,T1,114,176,12,60,no,130,32,Ramp Loading/Baggage,no,0,184
+AF1423,MUC-CDG,685,yes,T1,118,154,34,15,yes,18,89,Airport/ATC Pushback,yes,18,26
+BA951,MUC-LHR,940,no,T1,122,162,40,30,no,35,11,Passenger/Check-in,no,0,52
+LH1792,MUC-IST,1580,no,T2,221,180,68,55,no,138,31,Loadsheet/Docs Late,no,0,186
+LH2306,MUC-AMS,665,yes,T2,206,148,58,0,yes,5,0,On-Time,no,0,0
+LH1684,MUC-OTP,1185,yes,T2,210,164,64,20,yes,28,32,Ramp Loading/Baggage,no,0,40
+LH1908,MUC-BCN,1095,yes,T2,214,184,52,40,no,145,89,Airport/ATC Pushback,yes,145,185
+LH714,MUC-HND,9360,no,T2S,258,288,154,10,yes,15,0,On-Time,no,0,12
+LH2138,MUC-STR,195,yes,T2,202,112,74,35,no,48,31,Loadsheet/Docs Late,no,0,76
+KL1794,MUC-AMS,665,yes,T1,116,158,44,12,yes,14,11,Passenger/Check-in,no,0,19
+LH1760,MUC-FCO,730,yes,T2,216,175,66,30,no,44,32,Ramp Loading/Baggage,no,0,65

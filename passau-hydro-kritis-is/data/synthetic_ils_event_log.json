@@ -1,0 +1,301 @@
+{
+  "metadata": {
+    "dataset_type": "Synthetic / Reconstructed Operational Benchmark Event Log",
+    "calibration_basis": "Calibrated to Bavarian HND Meldestufen (MS1-MS4), ILS Passau / SÄE crisis staff workflow, and THW/Feuerwehr Passau flood protection stages.",
+    "disclaimer": "Individual timestamps, resource IDs, and case traces are synthetically generated for Information Systems process mining and conformance analysis; they do not represent confidential internal ILS Passau records."
+  },
+  "reference_bpmn_model": {
+    "model_id": "BAYERN_HOCHWASSER_SÄE_V2",
+    "activities": [
+      {"id": "HND_Gauge_Alert", "label": "HND Pegelalarm", "sla_minutes": 15, "mandatory_from_ms": 1},
+      {"id": "ILS_Triage_Assessment", "label": "ILS Lagebewertung", "sla_minutes": 25, "mandatory_from_ms": 1},
+      {"id": "SÄE_Crisis_Staff_Convene", "label": "SÄE Krisenstab Einberufung", "sla_minutes": 45, "mandatory_from_ms": 2},
+      {"id": "Road_Closure_Promenade", "label": "Sperrung Uferstraßen", "sla_minutes": 60, "mandatory_from_ms": 2},
+      {"id": "Mobile_Barrier_Dispatch", "label": "Aufbau Mobile Schutzwände", "sla_minutes": 90, "mandatory_from_ms": 2},
+      {"id": "Sandbag_Logistics_Trigger", "label": "Sandsack-Logistik Bauhof", "sla_minutes": 110, "mandatory_from_ms": 3},
+      {"id": "THW_Pump_Deployment", "label": "THW Großpumpen-Einsatz", "sla_minutes": 95, "mandatory_from_ms": 3},
+      {"id": "KRITIS_Grid_Isolation", "label": "KRITIS Netz- & Trafoschutz", "sla_minutes": 75, "mandatory_from_ms": 4},
+      {"id": "Citizen_NINA_Warning", "label": "Katastrophenwarnung NINA/Katwarn", "sla_minutes": 40, "mandatory_from_ms": 3},
+      {"id": "Post_Event_Audit", "label": "Nachbereitung & Einsatzaudit", "sla_minutes": 180, "mandatory_from_ms": 1}
+    ],
+    "precedence_rules": [
+      ["HND_Gauge_Alert", "ILS_Triage_Assessment"],
+      ["ILS_Triage_Assessment", "SÄE_Crisis_Staff_Convene"],
+      ["SÄE_Crisis_Staff_Convene", "Road_Closure_Promenade"],
+      ["SÄE_Crisis_Staff_Convene", "Mobile_Barrier_Dispatch"],
+      ["SÄE_Crisis_Staff_Convene", "Citizen_NINA_Warning"],
+      ["Mobile_Barrier_Dispatch", "THW_Pump_Deployment"],
+      ["SÄE_Crisis_Staff_Convene", "KRITIS_Grid_Isolation"]
+    ]
+  },
+  "cases": [
+    {
+      "case_id": "PAS-2024-PFINGST-01",
+      "campaign": "Pfingsthochwasser 2024 (Altstadt)",
+      "meldestufe": 4,
+      "peak_donau_cm": 998,
+      "events": [
+        {"activity": "HND_Gauge_Alert", "offset_min": 0, "resource": "HND_Bayern_API", "sector": "ALTSTADT_ORTSPITZE"},
+        {"activity": "ILS_Triage_Assessment", "offset_min": 14, "resource": "ILS_Passau_Dispo1", "sector": "ALTSTADT_ORTSPITZE"},
+        {"activity": "SÄE_Crisis_Staff_Convene", "offset_min": 48, "resource": "Stadt_Passau_SÄE", "sector": "ILS_STADTWERKE_HUB"},
+        {"activity": "Road_Closure_Promenade", "offset_min": 82, "resource": "Polizei_Bauhof", "sector": "FRITZ_SCHAEFFER_PROMENADE"},
+        {"activity": "Mobile_Barrier_Dispatch", "offset_min": 156, "resource": "FF_Passau_THW", "sector": "RATHAUSPLATZ_HOELLGASSE"},
+        {"activity": "Citizen_NINA_Warning", "offset_min": 175, "resource": "ILS_Passau_Dispo1", "sector": "ALTSTADT_ORTSPITZE"},
+        {"activity": "Sandbag_Logistics_Trigger", "offset_min": 295, "resource": "Bauhof_Abfuellstation", "sector": "RATHAUSPLATZ_HOELLGASSE"},
+        {"activity": "THW_Pump_Deployment", "offset_min": 362, "resource": "THW_OV_Passau", "sector": "RATHAUSPLATZ_HOELLGASSE"},
+        {"activity": "KRITIS_Grid_Isolation", "offset_min": 420, "resource": "Stadtwerke_Passau", "sector": "SUB_ST_NIKOLA"},
+        {"activity": "Post_Event_Audit", "offset_min": 560, "resource": "Stadt_Passau_SÄE", "sector": "ILS_STADTWERKE_HUB"}
+      ]
+    },
+    {
+      "case_id": "PAS-2024-PFINGST-02",
+      "campaign": "Pfingsthochwasser 2024 (Innstadt)",
+      "meldestufe": 4,
+      "peak_donau_cm": 998,
+      "events": [
+        {"activity": "HND_Gauge_Alert", "offset_min": 0, "resource": "HND_Bayern_API", "sector": "INNSTADT_ZENTRUM"},
+        {"activity": "ILS_Triage_Assessment", "offset_min": 18, "resource": "ILS_Passau_Dispo2", "sector": "INNSTADT_ZENTRUM"},
+        {"activity": "SÄE_Crisis_Staff_Convene", "offset_min": 52, "resource": "Stadt_Passau_SÄE", "sector": "ILS_STADTWERKE_HUB"},
+        {"activity": "Mobile_Barrier_Dispatch", "offset_min": 124, "resource": "FF_Innstadt_THW", "sector": "INNSTADT_ZENTRUM"},
+        {"activity": "Road_Closure_Promenade", "offset_min": 140, "resource": "Polizei_Bauhof", "sector": "MARIENBRUECKE_INN"},
+        {"activity": "Citizen_NINA_Warning", "offset_min": 165, "resource": "ILS_Passau_Dispo2", "sector": "INNSTADT_ZENTRUM"},
+        {"activity": "Sandbag_Logistics_Trigger", "offset_min": 288, "resource": "Bauhof_Abfuellstation", "sector": "INNSTADT_ZENTRUM"},
+        {"activity": "THW_Pump_Deployment", "offset_min": 350, "resource": "THW_OV_Passau", "sector": "UNI_PASSAU_CAMPUS"},
+        {"activity": "KRITIS_Grid_Isolation", "offset_min": 412, "resource": "Stadtwerke_Passau", "sector": "SUB_ST_NIKOLA"},
+        {"activity": "Post_Event_Audit", "offset_min": 540, "resource": "Stadt_Passau_SÄE", "sector": "ILS_STADTWERKE_HUB"}
+      ]
+    },
+    {
+      "case_id": "PAS-2024-PFINGST-03",
+      "campaign": "Pfingsthochwasser 2024 (Ilzstadt)",
+      "meldestufe": 3,
+      "peak_donau_cm": 965,
+      "events": [
+        {"activity": "HND_Gauge_Alert", "offset_min": 0, "resource": "HND_Bayern_API", "sector": "ILZSTADT_SEKTOR"},
+        {"activity": "ILS_Triage_Assessment", "offset_min": 20, "resource": "ILS_Passau_Dispo1", "sector": "ILZSTADT_SEKTOR"},
+        {"activity": "Road_Closure_Promenade", "offset_min": 65, "resource": "Polizei_Bauhof", "sector": "ILZSTADT_SEKTOR"},
+        {"activity": "SÄE_Crisis_Staff_Convene", "offset_min": 78, "resource": "Stadt_Passau_SÄE", "sector": "ILS_STADTWERKE_HUB"},
+        {"activity": "Mobile_Barrier_Dispatch", "offset_min": 162, "resource": "FF_Ilzstadt", "sector": "ILZSTADT_SEKTOR"},
+        {"activity": "Sandbag_Logistics_Trigger", "offset_min": 290, "resource": "Bauhof_Abfuellstation", "sector": "ILZSTADT_SEKTOR"},
+        {"activity": "THW_Pump_Deployment", "offset_min": 370, "resource": "THW_OV_Passau", "sector": "ILZSTADT_SEKTOR"},
+        {"activity": "Citizen_NINA_Warning", "offset_min": 395, "resource": "ILS_Passau_Dispo1", "sector": "ILZSTADT_SEKTOR"},
+        {"activity": "Post_Event_Audit", "offset_min": 520, "resource": "Stadt_Passau_SÄE", "sector": "ILS_STADTWERKE_HUB"}
+      ]
+    },
+    {
+      "case_id": "PAS-2013-EXTREME-01",
+      "campaign": "Jahrhunderthochwasser 2013 (Altstadt)",
+      "meldestufe": 4,
+      "peak_donau_cm": 1289,
+      "events": [
+        {"activity": "HND_Gauge_Alert", "offset_min": 0, "resource": "HND_Bayern_API", "sector": "ALTSTADT_ORTSPITZE"},
+        {"activity": "ILS_Triage_Assessment", "offset_min": 22, "resource": "ILS_Passau_Dispo1", "sector": "ALTSTADT_ORTSPITZE"},
+        {"activity": "Road_Closure_Promenade", "offset_min": 58, "resource": "Polizei_Bauhof", "sector": "FRITZ_SCHAEFFER_PROMENADE"},
+        {"activity": "SÄE_Crisis_Staff_Convene", "offset_min": 72, "resource": "Stadt_Passau_SÄE", "sector": "ILS_STADTWERKE_HUB"},
+        {"activity": "Mobile_Barrier_Dispatch", "offset_min": 184, "resource": "FF_Passau_THW", "sector": "RATHAUSPLATZ_HOELLGASSE"},
+        {"activity": "Sandbag_Logistics_Trigger", "offset_min": 342, "resource": "Bauhof_Abfuellstation", "sector": "RATHAUSPLATZ_HOELLGASSE"},
+        {"activity": "Sandbag_Logistics_Trigger", "offset_min": 410, "resource": "THW_Bundeswehr_Hilfe", "sector": "ALTSTADT_ORTSPITZE"},
+        {"activity": "KRITIS_Grid_Isolation", "offset_min": 465, "resource": "Stadtwerke_Passau", "sector": "SUB_ST_NIKOLA"},
+        {"activity": "THW_Pump_Deployment", "offset_min": 530, "resource": "THW_OV_Passau", "sector": "RATHAUSPLATZ_HOELLGASSE"},
+        {"activity": "Citizen_NINA_Warning", "offset_min": 555, "resource": "ILS_Passau_Dispo1", "sector": "ALTSTADT_ORTSPITZE"},
+        {"activity": "Post_Event_Audit", "offset_min": 740, "resource": "Stadt_Passau_SÄE", "sector": "ILS_STADTWERKE_HUB"}
+      ]
+    },
+    {
+      "case_id": "PAS-2013-EXTREME-02",
+      "campaign": "Jahrhunderthochwasser 2013 (St. Nikola / Uni)",
+      "meldestufe": 4,
+      "peak_donau_cm": 1289,
+      "events": [
+        {"activity": "HND_Gauge_Alert", "offset_min": 0, "resource": "HND_Bayern_API", "sector": "UNI_PASSAU_CAMPUS"},
+        {"activity": "ILS_Triage_Assessment", "offset_min": 19, "resource": "ILS_Passau_Dispo2", "sector": "UNI_PASSAU_CAMPUS"},
+        {"activity": "SÄE_Crisis_Staff_Convene", "offset_min": 61, "resource": "Stadt_Passau_SÄE", "sector": "ILS_STADTWERKE_HUB"},
+        {"activity": "KRITIS_Grid_Isolation", "offset_min": 125, "resource": "Stadtwerke_Passau", "sector": "SUB_ST_NIKOLA"},
+        {"activity": "Mobile_Barrier_Dispatch", "offset_min": 218, "resource": "FF_Passau_THW", "sector": "UNI_PASSAU_CAMPUS"},
+        {"activity": "Road_Closure_Promenade", "offset_min": 240, "resource": "Polizei_Bauhof", "sector": "SCHANZLBRUECKE"},
+        {"activity": "Sandbag_Logistics_Trigger", "offset_min": 388, "resource": "Bauhof_Abfuellstation", "sector": "UNI_PASSAU_CAMPUS"},
+        {"activity": "THW_Pump_Deployment", "offset_min": 470, "resource": "THW_OV_Passau", "sector": "SUB_ST_NIKOLA"},
+        {"activity": "Citizen_NINA_Warning", "offset_min": 495, "resource": "ILS_Passau_Dispo2", "sector": "UNI_PASSAU_CAMPUS"},
+        {"activity": "Post_Event_Audit", "offset_min": 680, "resource": "Stadt_Passau_SÄE", "sector": "ILS_STADTWERKE_HUB"}
+      ]
+    },
+    {
+      "case_id": "PAS-2025-SPRING-01",
+      "campaign": "Frühjahrshochwasser 2025 (Altstadt)",
+      "meldestufe": 3,
+      "peak_donau_cm": 815,
+      "events": [
+        {"activity": "HND_Gauge_Alert", "offset_min": 0, "resource": "HND_Bayern_API", "sector": "FRITZ_SCHAEFFER_PROMENADE"},
+        {"activity": "ILS_Triage_Assessment", "offset_min": 12, "resource": "ILS_Passau_Dispo1", "sector": "FRITZ_SCHAEFFER_PROMENADE"},
+        {"activity": "SÄE_Crisis_Staff_Convene", "offset_min": 40, "resource": "Stadt_Passau_SÄE", "sector": "ILS_STADTWERKE_HUB"},
+        {"activity": "Road_Closure_Promenade", "offset_min": 75, "resource": "Polizei_Bauhof", "sector": "FRITZ_SCHAEFFER_PROMENADE"},
+        {"activity": "Mobile_Barrier_Dispatch", "offset_min": 132, "resource": "FF_Passau_THW", "sector": "ALTSTADT_ORTSPITZE"},
+        {"activity": "Citizen_NINA_Warning", "offset_min": 152, "resource": "ILS_Passau_Dispo1", "sector": "ALTSTADT_ORTSPITZE"},
+        {"activity": "Sandbag_Logistics_Trigger", "offset_min": 255, "resource": "Bauhof_Abfuellstation", "sector": "ALTSTADT_ORTSPITZE"},
+        {"activity": "THW_Pump_Deployment", "offset_min": 318, "resource": "THW_OV_Passau", "sector": "HAFEN_RACKLAU"},
+        {"activity": "Post_Event_Audit", "offset_min": 450, "resource": "Stadt_Passau_SÄE", "sector": "ILS_STADTWERKE_HUB"}
+      ]
+    },
+    {
+      "case_id": "PAS-2025-SPRING-02",
+      "campaign": "Frühjahrshochwasser 2025 (Racklau / Hbf)",
+      "meldestufe": 3,
+      "peak_donau_cm": 815,
+      "events": [
+        {"activity": "HND_Gauge_Alert", "offset_min": 0, "resource": "HND_Bayern_API", "sector": "HAFEN_RACKLAU"},
+        {"activity": "ILS_Triage_Assessment", "offset_min": 15, "resource": "ILS_Passau_Dispo2", "sector": "HAFEN_RACKLAU"},
+        {"activity": "SÄE_Crisis_Staff_Convene", "offset_min": 44, "resource": "Stadt_Passau_SÄE", "sector": "ILS_STADTWERKE_HUB"},
+        {"activity": "Road_Closure_Promenade", "offset_min": 76, "resource": "Polizei_Bauhof", "sector": "HAFEN_RACKLAU"},
+        {"activity": "Mobile_Barrier_Dispatch", "offset_min": 142, "resource": "FF_Passau_THW", "sector": "HAFEN_RACKLAU"},
+        {"activity": "Citizen_NINA_Warning", "offset_min": 160, "resource": "ILS_Passau_Dispo2", "sector": "HAFEN_RACKLAU"},
+        {"activity": "Sandbag_Logistics_Trigger", "offset_min": 248, "resource": "Bauhof_Abfuellstation", "sector": "HAFEN_RACKLAU"},
+        {"activity": "THW_Pump_Deployment", "offset_min": 308, "resource": "THW_OV_Passau", "sector": "HAFEN_RACKLAU"},
+        {"activity": "Post_Event_Audit", "offset_min": 435, "resource": "Stadt_Passau_SÄE", "sector": "ILS_STADTWERKE_HUB"}
+      ]
+    },
+    {
+      "case_id": "PAS-2025-DRILL-01",
+      "campaign": "Stabsrahmenübung SÄE Passau (Standard-Konform)",
+      "meldestufe": 4,
+      "peak_donau_cm": 940,
+      "events": [
+        {"activity": "HND_Gauge_Alert", "offset_min": 0, "resource": "HND_Bayern_API", "sector": "ALTSTADT_ORTSPITZE"},
+        {"activity": "ILS_Triage_Assessment", "offset_min": 11, "resource": "ILS_Passau_Dispo1", "sector": "ALTSTADT_ORTSPITZE"},
+        {"activity": "SÄE_Crisis_Staff_Convene", "offset_min": 38, "resource": "Stadt_Passau_SÄE", "sector": "ILS_STADTWERKE_HUB"},
+        {"activity": "Road_Closure_Promenade", "offset_min": 68, "resource": "Polizei_Bauhof", "sector": "FRITZ_SCHAEFFER_PROMENADE"},
+        {"activity": "Mobile_Barrier_Dispatch", "offset_min": 118, "resource": "FF_Passau_THW", "sector": "RATHAUSPLATZ_HOELLGASSE"},
+        {"activity": "Citizen_NINA_Warning", "offset_min": 135, "resource": "ILS_Passau_Dispo1", "sector": "ALTSTADT_ORTSPITZE"},
+        {"activity": "Sandbag_Logistics_Trigger", "offset_min": 210, "resource": "Bauhof_Abfuellstation", "sector": "RATHAUSPLATZ_HOELLGASSE"},
+        {"activity": "THW_Pump_Deployment", "offset_min": 265, "resource": "THW_OV_Passau", "sector": "RATHAUSPLATZ_HOELLGASSE"},
+        {"activity": "KRITIS_Grid_Isolation", "offset_min": 310, "resource": "Stadtwerke_Passau", "sector": "SUB_ST_NIKOLA"},
+        {"activity": "Post_Event_Audit", "offset_min": 420, "resource": "Stadt_Passau_SÄE", "sector": "ILS_STADTWERKE_HUB"}
+      ]
+    },
+    {
+      "case_id": "PAS-2025-DRILL-02",
+      "campaign": "Stabsrahmenübung SÄE Passau (Fast-Track Digital)",
+      "meldestufe": 4,
+      "peak_donau_cm": 940,
+      "events": [
+        {"activity": "HND_Gauge_Alert", "offset_min": 0, "resource": "HND_Bayern_API", "sector": "INNSTADT_ZENTRUM"},
+        {"activity": "ILS_Triage_Assessment", "offset_min": 10, "resource": "ILS_Passau_Dispo2", "sector": "INNSTADT_ZENTRUM"},
+        {"activity": "SÄE_Crisis_Staff_Convene", "offset_min": 35, "resource": "Stadt_Passau_SÄE", "sector": "ILS_STADTWERKE_HUB"},
+        {"activity": "Road_Closure_Promenade", "offset_min": 64, "resource": "Polizei_Bauhof", "sector": "MARIENBRUECKE_INN"},
+        {"activity": "Mobile_Barrier_Dispatch", "offset_min": 112, "resource": "FF_Innstadt_THW", "sector": "INNSTADT_ZENTRUM"},
+        {"activity": "Citizen_NINA_Warning", "offset_min": 128, "resource": "ILS_Passau_Dispo2", "sector": "INNSTADT_ZENTRUM"},
+        {"activity": "Sandbag_Logistics_Trigger", "offset_min": 195, "resource": "Bauhof_Abfuellstation", "sector": "INNSTADT_ZENTRUM"},
+        {"activity": "THW_Pump_Deployment", "offset_min": 250, "resource": "THW_OV_Passau", "sector": "UNI_PASSAU_CAMPUS"},
+        {"activity": "KRITIS_Grid_Isolation", "offset_min": 298, "resource": "Stadtwerke_Passau", "sector": "SUB_ST_NIKOLA"},
+        {"activity": "Post_Event_Audit", "offset_min": 405, "resource": "Stadt_Passau_SÄE", "sector": "ILS_STADTWERKE_HUB"}
+      ]
+    },
+    {
+      "case_id": "PAS-2023-AUTUMN-01",
+      "campaign": "Herbsthochwasser 2023 (MS2 Advisory)",
+      "meldestufe": 2,
+      "peak_donau_cm": 755,
+      "events": [
+        {"activity": "HND_Gauge_Alert", "offset_min": 0, "resource": "HND_Bayern_API", "sector": "FRITZ_SCHAEFFER_PROMENADE"},
+        {"activity": "ILS_Triage_Assessment", "offset_min": 13, "resource": "ILS_Passau_Dispo1", "sector": "FRITZ_SCHAEFFER_PROMENADE"},
+        {"activity": "SÄE_Crisis_Staff_Convene", "offset_min": 45, "resource": "Stadt_Passau_SÄE", "sector": "ILS_STADTWERKE_HUB"},
+        {"activity": "Road_Closure_Promenade", "offset_min": 79, "resource": "Polizei_Bauhof", "sector": "FRITZ_SCHAEFFER_PROMENADE"},
+        {"activity": "Mobile_Barrier_Dispatch", "offset_min": 148, "resource": "FF_Passau_THW", "sector": "ALTSTADT_ORTSPITZE"},
+        {"activity": "Post_Event_Audit", "offset_min": 295, "resource": "Stadt_Passau_SÄE", "sector": "ILS_STADTWERKE_HUB"}
+      ]
+    },
+    {
+      "case_id": "PAS-2023-AUTUMN-02",
+      "campaign": "Herbsthochwasser 2023 (Racklau)",
+      "meldestufe": 2,
+      "peak_donau_cm": 755,
+      "events": [
+        {"activity": "HND_Gauge_Alert", "offset_min": 0, "resource": "HND_Bayern_API", "sector": "HAFEN_RACKLAU"},
+        {"activity": "ILS_Triage_Assessment", "offset_min": 16, "resource": "ILS_Passau_Dispo2", "sector": "HAFEN_RACKLAU"},
+        {"activity": "Road_Closure_Promenade", "offset_min": 52, "resource": "Polizei_Bauhof", "sector": "HAFEN_RACKLAU"},
+        {"activity": "SÄE_Crisis_Staff_Convene", "offset_min": 74, "resource": "Stadt_Passau_SÄE", "sector": "ILS_STADTWERKE_HUB"},
+        {"activity": "Mobile_Barrier_Dispatch", "offset_min": 152, "resource": "FF_Passau_THW", "sector": "HAFEN_RACKLAU"},
+        {"activity": "Post_Event_Audit", "offset_min": 310, "resource": "Stadt_Passau_SÄE", "sector": "ILS_STADTWERKE_HUB"}
+      ]
+    },
+    {
+      "case_id": "PAS-2026-WINTER-01",
+      "campaign": "Schneeschmelze 2026 (MS1 Routine)",
+      "meldestufe": 1,
+      "peak_donau_cm": 712,
+      "events": [
+        {"activity": "HND_Gauge_Alert", "offset_min": 0, "resource": "HND_Bayern_API", "sector": "ALTSTADT_ORTSPITZE"},
+        {"activity": "ILS_Triage_Assessment", "offset_min": 11, "resource": "ILS_Passau_Dispo1", "sector": "ALTSTADT_ORTSPITZE"},
+        {"activity": "Post_Event_Audit", "offset_min": 125, "resource": "ILS_Passau_Dispo1", "sector": "ILS_STADTWERKE_HUB"}
+      ]
+    },
+    {
+      "case_id": "PAS-2024-PFINGST-04",
+      "campaign": "Pfingsthochwasser 2024 (Uni Campus)",
+      "meldestufe": 4,
+      "peak_donau_cm": 998,
+      "events": [
+        {"activity": "HND_Gauge_Alert", "offset_min": 0, "resource": "HND_Bayern_API", "sector": "UNI_PASSAU_CAMPUS"},
+        {"activity": "ILS_Triage_Assessment", "offset_min": 15, "resource": "ILS_Passau_Dispo2", "sector": "UNI_PASSAU_CAMPUS"},
+        {"activity": "SÄE_Crisis_Staff_Convene", "offset_min": 50, "resource": "Stadt_Passau_SÄE", "sector": "ILS_STADTWERKE_HUB"},
+        {"activity": "Road_Closure_Promenade", "offset_min": 88, "resource": "Polizei_Bauhof", "sector": "SCHANZLBRUECKE"},
+        {"activity": "Mobile_Barrier_Dispatch", "offset_min": 168, "resource": "FF_Passau_THW", "sector": "UNI_PASSAU_CAMPUS"},
+        {"activity": "Citizen_NINA_Warning", "offset_min": 184, "resource": "ILS_Passau_Dispo2", "sector": "UNI_PASSAU_CAMPUS"},
+        {"activity": "Sandbag_Logistics_Trigger", "offset_min": 312, "resource": "Bauhof_Abfuellstation", "sector": "UNI_PASSAU_CAMPUS"},
+        {"activity": "Sandbag_Logistics_Trigger", "offset_min": 355, "resource": "Bauhof_Abfuellstation", "sector": "UNI_PASSAU_CAMPUS"},
+        {"activity": "THW_Pump_Deployment", "offset_min": 420, "resource": "THW_OV_Passau", "sector": "UNI_PASSAU_CAMPUS"},
+        {"activity": "KRITIS_Grid_Isolation", "offset_min": 465, "resource": "Stadtwerke_Passau", "sector": "SUB_ST_NIKOLA"},
+        {"activity": "Post_Event_Audit", "offset_min": 610, "resource": "Stadt_Passau_SÄE", "sector": "ILS_STADTWERKE_HUB"}
+      ]
+    },
+    {
+      "case_id": "PAS-2024-PFINGST-05",
+      "campaign": "Pfingsthochwasser 2024 (Klinikum Corridor)",
+      "meldestufe": 4,
+      "peak_donau_cm": 998,
+      "events": [
+        {"activity": "HND_Gauge_Alert", "offset_min": 0, "resource": "HND_Bayern_API", "sector": "KLINIKUM_PASSAU"},
+        {"activity": "ILS_Triage_Assessment", "offset_min": 13, "resource": "ILS_Passau_Dispo1", "sector": "KLINIKUM_PASSAU"},
+        {"activity": "SÄE_Crisis_Staff_Convene", "offset_min": 43, "resource": "Stadt_Passau_SÄE", "sector": "ILS_STADTWERKE_HUB"},
+        {"activity": "Road_Closure_Promenade", "offset_min": 79, "resource": "Polizei_Bauhof", "sector": "SCHANZLBRUECKE"},
+        {"activity": "Mobile_Barrier_Dispatch", "offset_min": 144, "resource": "FF_Passau_THW", "sector": "KLINIKUM_PASSAU"},
+        {"activity": "Citizen_NINA_Warning", "offset_min": 162, "resource": "ILS_Passau_Dispo1", "sector": "KLINIKUM_PASSAU"},
+        {"activity": "THW_Pump_Deployment", "offset_min": 225, "resource": "THW_OV_Passau", "sector": "KLINIKUM_PASSAU"},
+        {"activity": "KRITIS_Grid_Isolation", "offset_min": 270, "resource": "Stadtwerke_Passau", "sector": "KLINIKUM_PASSAU"},
+        {"activity": "Post_Event_Audit", "offset_min": 420, "resource": "Stadt_Passau_SÄE", "sector": "ILS_STADTWERKE_HUB"}
+      ]
+    },
+    {
+      "case_id": "PAS-2022-SUMMER-01",
+      "campaign": "Starkregen-Hochwasser 2022 (Ilzstadt)",
+      "meldestufe": 3,
+      "peak_donau_cm": 792,
+      "events": [
+        {"activity": "HND_Gauge_Alert", "offset_min": 0, "resource": "HND_Bayern_API", "sector": "ILZSTADT_SEKTOR"},
+        {"activity": "ILS_Triage_Assessment", "offset_min": 17, "resource": "ILS_Passau_Dispo2", "sector": "ILZSTADT_SEKTOR"},
+        {"activity": "SÄE_Crisis_Staff_Convene", "offset_min": 55, "resource": "Stadt_Passau_SÄE", "sector": "ILS_STADTWERKE_HUB"},
+        {"activity": "Road_Closure_Promenade", "offset_min": 94, "resource": "Polizei_Bauhof", "sector": "ILZSTADT_SEKTOR"},
+        {"activity": "Mobile_Barrier_Dispatch", "offset_min": 170, "resource": "FF_Ilzstadt", "sector": "ILZSTADT_SEKTOR"},
+        {"activity": "Sandbag_Logistics_Trigger", "offset_min": 302, "resource": "Bauhof_Abfuellstation", "sector": "ILZSTADT_SEKTOR"},
+        {"activity": "THW_Pump_Deployment", "offset_min": 368, "resource": "THW_OV_Passau", "sector": "ILZSTADT_SEKTOR"},
+        {"activity": "Post_Event_Audit", "offset_min": 500, "resource": "Stadt_Passau_SÄE", "sector": "ILS_STADTWERKE_HUB"}
+      ]
+    },
+    {
+      "case_id": "PAS-2021-JULY-01",
+      "campaign": "Juli-Hochwasser 2021 (Altstadt)",
+      "meldestufe": 3,
+      "peak_donau_cm": 842,
+      "events": [
+        {"activity": "HND_Gauge_Alert", "offset_min": 0, "resource": "HND_Bayern_API", "sector": "ALTSTADT_ORTSPITZE"},
+        {"activity": "ILS_Triage_Assessment", "offset_min": 14, "resource": "ILS_Passau_Dispo1", "sector": "ALTSTADT_ORTSPITZE"},
+        {"activity": "SÄE_Crisis_Staff_Convene", "offset_min": 49, "resource": "Stadt_Passau_SÄE", "sector": "ILS_STADTWERKE_HUB"},
+        {"activity": "Road_Closure_Promenade", "offset_min": 84, "resource": "Polizei_Bauhof", "sector": "FRITZ_SCHAEFFER_PROMENADE"},
+        {"activity": "Mobile_Barrier_Dispatch", "offset_min": 154, "resource": "FF_Passau_THW", "sector": "RATHAUSPLATZ_HOELLGASSE"},
+        {"activity": "Citizen_NINA_Warning", "offset_min": 172, "resource": "ILS_Passau_Dispo1", "sector": "ALTSTADT_ORTSPITZE"},
+        {"activity": "Sandbag_Logistics_Trigger", "offset_min": 286, "resource": "Bauhof_Abfuellstation", "sector": "RATHAUSPLATZ_HOELLGASSE"},
+        {"activity": "THW_Pump_Deployment", "offset_min": 352, "resource": "THW_OV_Passau", "sector": "RATHAUSPLATZ_HOELLGASSE"},
+        {"activity": "Post_Event_Audit", "offset_min": 485, "resource": "Stadt_Passau_SÄE", "sector": "ILS_STADTWERKE_HUB"}
+      ]
+    }
+  ]
+}

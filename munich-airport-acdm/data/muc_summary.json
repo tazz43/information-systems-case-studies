@@ -1,0 +1,551 @@
+{
+  "meta": {
+    "data_status": "SYNTHETIC stress-test wave - not real MUC operations data. See docs/05.",
+    "threshold_min": 180,
+    "connection_risk_proxy_min": 45
+  },
+  "total_flights": 20,
+  "missed_tobt_updates": 12,
+  "mean_arrival_delay_min": 96.5,
+  "benchmark_check": {
+    "coda_2023": {
+      "avg_arrival_delay_min": 16.1,
+      "avg_delay_per_flight_min": 17.5,
+      "reactionary_share": 0.46,
+      "departure_punctuality_15min": 0.679
+    },
+    "wave_mean_arrival_delay_vs_network": 6.0
+  },
+  "as_is": {
+    "liable_flights": 7,
+    "exposure_eur": 672300,
+    "connecting_pax_at_risk": 907,
+    "liable_flight_ids": [
+      "LH1854",
+      "LH1620",
+      "LH1982",
+      "LH722",
+      "LH452",
+      "EW1902",
+      "LH1792"
+    ]
+  },
+  "scenarios": {
+    "conservative": {
+      "penalty_min": 15,
+      "fraction": 0.5,
+      "recovery_min": 7.5,
+      "mean_arrival_delay_min": 92.0,
+      "liable_flights": 4,
+      "exposure_eur": 379900,
+      "saving_eur": 292400,
+      "connecting_pax_at_risk": 867,
+      "cleared": [
+        "LH722",
+        "EW1902",
+        "LH1792"
+      ],
+      "still_liable": [
+        "LH1854",
+        "LH1620",
+        "LH1982",
+        "LH452"
+      ]
+    },
+    "base": {
+      "penalty_min": 20,
+      "fraction": 0.75,
+      "recovery_min": 15.0,
+      "mean_arrival_delay_min": 87.5,
+      "liable_flights": 1,
+      "exposure_eur": 71200,
+      "saving_eur": 601100,
+      "connecting_pax_at_risk": 783,
+      "cleared": [
+        "LH1854",
+        "LH1620",
+        "LH722",
+        "LH452",
+        "EW1902",
+        "LH1792"
+      ],
+      "still_liable": [
+        "LH1982"
+      ]
+    },
+    "optimistic": {
+      "penalty_min": 25,
+      "fraction": 1.0,
+      "recovery_min": 25.0,
+      "mean_arrival_delay_min": 81.5,
+      "liable_flights": 0,
+      "exposure_eur": 0,
+      "saving_eur": 672300,
+      "connecting_pax_at_risk": 717,
+      "cleared": [
+        "LH1854",
+        "LH1620",
+        "LH1982",
+        "LH722",
+        "LH452",
+        "EW1902",
+        "LH1792"
+      ],
+      "still_liable": []
+    }
+  },
+  "break_even": {
+    "per_flight": [
+      {
+        "flight_id": "EW1902",
+        "route": "MUC-PMI",
+        "arrival_delay_min": 184,
+        "minutes_needed": 5,
+        "tobt_missed": true,
+        "exposure_eur": 44000
+      },
+      {
+        "flight_id": "LH722",
+        "route": "MUC-PEK",
+        "arrival_delay_min": 185,
+        "minutes_needed": 6,
+        "tobt_missed": true,
+        "exposure_eur": 176400
+      },
+      {
+        "flight_id": "LH1792",
+        "route": "MUC-IST",
+        "arrival_delay_min": 186,
+        "minutes_needed": 7,
+        "tobt_missed": true,
+        "exposure_eur": 72000
+      },
+      {
+        "flight_id": "LH1620",
+        "route": "MUC-ATH",
+        "arrival_delay_min": 188,
+        "minutes_needed": 9,
+        "tobt_missed": true,
+        "exposure_eur": 74400
+      },
+      {
+        "flight_id": "LH452",
+        "route": "MUC-LAX",
+        "arrival_delay_min": 190,
+        "minutes_needed": 11,
+        "tobt_missed": true,
+        "exposure_eur": 190800
+      },
+      {
+        "flight_id": "LH1854",
+        "route": "MUC-MAD",
+        "arrival_delay_min": 192,
+        "minutes_needed": 13,
+        "tobt_missed": true,
+        "exposure_eur": 43500
+      },
+      {
+        "flight_id": "LH1982",
+        "route": "MUC-LIS",
+        "arrival_delay_min": 195,
+        "minutes_needed": 16,
+        "tobt_missed": true,
+        "exposure_eur": 71200
+      }
+    ],
+    "curve": [
+      {
+        "recovery_min": 0,
+        "exposure_eur": 672300,
+        "liable_flights": 7
+      },
+      {
+        "recovery_min": 1,
+        "exposure_eur": 672300,
+        "liable_flights": 7
+      },
+      {
+        "recovery_min": 2,
+        "exposure_eur": 672300,
+        "liable_flights": 7
+      },
+      {
+        "recovery_min": 3,
+        "exposure_eur": 672300,
+        "liable_flights": 7
+      },
+      {
+        "recovery_min": 4,
+        "exposure_eur": 672300,
+        "liable_flights": 7
+      },
+      {
+        "recovery_min": 5,
+        "exposure_eur": 628300,
+        "liable_flights": 6
+      },
+      {
+        "recovery_min": 6,
+        "exposure_eur": 451900,
+        "liable_flights": 5
+      },
+      {
+        "recovery_min": 7,
+        "exposure_eur": 379900,
+        "liable_flights": 4
+      },
+      {
+        "recovery_min": 8,
+        "exposure_eur": 379900,
+        "liable_flights": 4
+      },
+      {
+        "recovery_min": 9,
+        "exposure_eur": 305500,
+        "liable_flights": 3
+      },
+      {
+        "recovery_min": 10,
+        "exposure_eur": 305500,
+        "liable_flights": 3
+      },
+      {
+        "recovery_min": 11,
+        "exposure_eur": 114700,
+        "liable_flights": 2
+      },
+      {
+        "recovery_min": 12,
+        "exposure_eur": 114700,
+        "liable_flights": 2
+      },
+      {
+        "recovery_min": 13,
+        "exposure_eur": 71200,
+        "liable_flights": 1
+      },
+      {
+        "recovery_min": 14,
+        "exposure_eur": 71200,
+        "liable_flights": 1
+      },
+      {
+        "recovery_min": 15,
+        "exposure_eur": 71200,
+        "liable_flights": 1
+      },
+      {
+        "recovery_min": 16,
+        "exposure_eur": 0,
+        "liable_flights": 0
+      },
+      {
+        "recovery_min": 17,
+        "exposure_eur": 0,
+        "liable_flights": 0
+      },
+      {
+        "recovery_min": 18,
+        "exposure_eur": 0,
+        "liable_flights": 0
+      },
+      {
+        "recovery_min": 19,
+        "exposure_eur": 0,
+        "liable_flights": 0
+      },
+      {
+        "recovery_min": 20,
+        "exposure_eur": 0,
+        "liable_flights": 0
+      },
+      {
+        "recovery_min": 21,
+        "exposure_eur": 0,
+        "liable_flights": 0
+      },
+      {
+        "recovery_min": 22,
+        "exposure_eur": 0,
+        "liable_flights": 0
+      },
+      {
+        "recovery_min": 23,
+        "exposure_eur": 0,
+        "liable_flights": 0
+      },
+      {
+        "recovery_min": 24,
+        "exposure_eur": 0,
+        "liable_flights": 0
+      },
+      {
+        "recovery_min": 25,
+        "exposure_eur": 0,
+        "liable_flights": 0
+      },
+      {
+        "recovery_min": 26,
+        "exposure_eur": 0,
+        "liable_flights": 0
+      },
+      {
+        "recovery_min": 27,
+        "exposure_eur": 0,
+        "liable_flights": 0
+      },
+      {
+        "recovery_min": 28,
+        "exposure_eur": 0,
+        "liable_flights": 0
+      },
+      {
+        "recovery_min": 29,
+        "exposure_eur": 0,
+        "liable_flights": 0
+      },
+      {
+        "recovery_min": 30,
+        "exposure_eur": 0,
+        "liable_flights": 0
+      },
+      {
+        "recovery_min": 31,
+        "exposure_eur": 0,
+        "liable_flights": 0
+      },
+      {
+        "recovery_min": 32,
+        "exposure_eur": 0,
+        "liable_flights": 0
+      },
+      {
+        "recovery_min": 33,
+        "exposure_eur": 0,
+        "liable_flights": 0
+      },
+      {
+        "recovery_min": 34,
+        "exposure_eur": 0,
+        "liable_flights": 0
+      },
+      {
+        "recovery_min": 35,
+        "exposure_eur": 0,
+        "liable_flights": 0
+      },
+      {
+        "recovery_min": 36,
+        "exposure_eur": 0,
+        "liable_flights": 0
+      },
+      {
+        "recovery_min": 37,
+        "exposure_eur": 0,
+        "liable_flights": 0
+      },
+      {
+        "recovery_min": 38,
+        "exposure_eur": 0,
+        "liable_flights": 0
+      },
+      {
+        "recovery_min": 39,
+        "exposure_eur": 0,
+        "liable_flights": 0
+      },
+      {
+        "recovery_min": 40,
+        "exposure_eur": 0,
+        "liable_flights": 0
+      }
+    ],
+    "min_recovery_for_zero_exposure_min": 16,
+    "all_liable_flights_missed_tobt": true
+  },
+  "monte_carlo": {
+    "runs": 10000,
+    "seed": 261,
+    "noise_sd_min": 8.0,
+    "asis_eur": {
+      "mean": 568136,
+      "p10": 423900,
+      "p50": 600300,
+      "p90": 672300
+    },
+    "tobe_eur": {
+      "mean": 165050,
+      "p10": 0,
+      "p50": 143200,
+      "p90": 350300
+    },
+    "saving_eur": {
+      "mean": 403086,
+      "p10": 189600,
+      "p50": 410300,
+      "p90": 601100
+    },
+    "share_of_exposure_removed": 0.709,
+    "prob_tobe_exposure_zero": 0.156
+  },
+  "distance_validation": [
+    {
+      "flight_id": "LH1940",
+      "csv_km": 480,
+      "great_circle_km": 463,
+      "tier_changes": false
+    },
+    {
+      "flight_id": "LH2012",
+      "csv_km": 300,
+      "great_circle_km": 300,
+      "tier_changes": false
+    },
+    {
+      "flight_id": "LH1854",
+      "csv_km": 1495,
+      "great_circle_km": 1496,
+      "tier_changes": false
+    },
+    {
+      "flight_id": "LH1620",
+      "csv_km": 1515,
+      "great_circle_km": 1518,
+      "tier_changes": false
+    },
+    {
+      "flight_id": "LH2416",
+      "csv_km": 940,
+      "great_circle_km": 941,
+      "tier_changes": false
+    },
+    {
+      "flight_id": "LH1982",
+      "csv_km": 1965,
+      "great_circle_km": 1984,
+      "tier_changes": false
+    },
+    {
+      "flight_id": "LH722",
+      "csv_km": 7720,
+      "great_circle_km": 7721,
+      "tier_changes": false
+    },
+    {
+      "flight_id": "LH410",
+      "csv_km": 6480,
+      "great_circle_km": 6481,
+      "tier_changes": false
+    },
+    {
+      "flight_id": "LH452",
+      "csv_km": 9620,
+      "great_circle_km": 9616,
+      "tier_changes": false
+    },
+    {
+      "flight_id": "EW1902",
+      "csv_km": 1215,
+      "great_circle_km": 1216,
+      "tier_changes": false
+    },
+    {
+      "flight_id": "AF1423",
+      "csv_km": 685,
+      "great_circle_km": 682,
+      "tier_changes": false
+    },
+    {
+      "flight_id": "BA951",
+      "csv_km": 940,
+      "great_circle_km": 941,
+      "tier_changes": false
+    },
+    {
+      "flight_id": "LH1792",
+      "csv_km": 1580,
+      "great_circle_km": 1548,
+      "tier_changes": false
+    },
+    {
+      "flight_id": "LH2306",
+      "csv_km": 665,
+      "great_circle_km": 664,
+      "tier_changes": false
+    },
+    {
+      "flight_id": "LH1684",
+      "csv_km": 1185,
+      "great_circle_km": 1171,
+      "tier_changes": false
+    },
+    {
+      "flight_id": "LH1908",
+      "csv_km": 1095,
+      "great_circle_km": 1094,
+      "tier_changes": false
+    },
+    {
+      "flight_id": "LH714",
+      "csv_km": 9360,
+      "great_circle_km": 9359,
+      "tier_changes": false
+    },
+    {
+      "flight_id": "LH2138",
+      "csv_km": 195,
+      "great_circle_km": 192,
+      "tier_changes": false
+    },
+    {
+      "flight_id": "KL1794",
+      "csv_km": 665,
+      "great_circle_km": 664,
+      "tier_changes": false
+    },
+    {
+      "flight_id": "LH1760",
+      "csv_km": 730,
+      "great_circle_km": 730,
+      "tier_changes": false
+    }
+  ],
+  "delay_pareto": [
+    {
+      "code": "32",
+      "category": "Ramp Loading/Baggage",
+      "count": 6,
+      "total_delay_min": 559
+    },
+    {
+      "code": "31",
+      "category": "Loadsheet/Docs Late",
+      "count": 3,
+      "total_delay_min": 328
+    },
+    {
+      "code": "41",
+      "category": "Aircraft Technical Defect",
+      "count": 2,
+      "total_delay_min": 294
+    },
+    {
+      "code": "89",
+      "category": "Airport/ATC Pushback",
+      "count": 2,
+      "total_delay_min": 163
+    },
+    {
+      "code": "11",
+      "category": "Passenger/Check-in",
+      "count": 3,
+      "total_delay_min": 63
+    },
+    {
+      "code": "81",
+      "category": "ATFM En-Route Capacity",
+      "count": 2,
+      "total_delay_min": 37
+    }
+  ]
+}

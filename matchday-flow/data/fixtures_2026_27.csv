@@ -1,0 +1,18 @@
+match_id,matchday,date_start,date_end,opponent,day_type,kickoff,demand_tier,club_statement_requests
+BL-01,1,2026-08-28,2026-08-28,VfB Stuttgart,fri_night,20:30,highest,
+BL-04,4,2026-09-18,2026-09-20,1. FC Union Berlin,weekend,,high,
+BL-06,6,2026-10-17,2026-10-17,RB Leipzig,sat_evening,18:30,high,
+BL-08,8,2026-10-31,2026-10-31,Borussia Dortmund,sat_evening,18:30,highest,330000
+BL-10,10,2026-11-20,2026-11-20,1. FC Köln,fri_night,20:30,high,
+BL-12,12,2026-12-04,2026-12-06,SC Paderborn 07,weekend,,high,
+BL-14,14,2026-12-18,2026-12-20,Werder Bremen,weekend,,high,
+BL-16,16,2027-01-12,2027-01-14,Bayer 04 Leverkusen,midweek,,high,
+BL-19,19,2027-01-29,2027-01-31,FC Schalke 04,weekend,,highest,
+BL-20,20,2027-02-05,2027-02-07,SV Elversberg,weekend,,high,
+BL-22,22,2027-02-19,2027-02-21,FC Augsburg,weekend,,high,
+BL-24,24,2027-03-02,2027-03-04,SC Freiburg,midweek,,high,
+BL-26,26,2027-03-12,2027-03-14,1. FSV Mainz 05,weekend,,high,
+BL-28,28,2027-04-02,2027-04-04,Hamburger SV,weekend,,high,
+BL-30,30,2027-04-16,2027-04-18,TSG Hoffenheim,weekend,,high,
+BL-32,32,2027-05-07,2027-05-09,Borussia Mönchengladbach,weekend,,high,
+BL-34,34,2027-05-22,2027-05-22,Eintracht Frankfurt,weekend,15:30,highest,

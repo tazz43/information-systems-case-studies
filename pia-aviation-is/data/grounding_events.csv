@@ -1,0 +1,41 @@
+aircraft_id,raw_aircraft_id,aircraft_type,year,grounding_date,reactivation_date,days_grounded,grounding_reason,comments,current_status,cost_pkr_m,v1_flag
+PA-002,PA-002,A320-200,2022,2022-06-04,2022-10-05,123,Spare Parts Shortage,Backordered Avionics Suite,Operational,23,Clean
+PA-005,PA-005,A320-200,2024,2024-04-04,2024-05-09,35,Bird Strike,Structural Damage,Operational,15,Clean
+PA-006,PA-006,A320-200,2023,2023-01-26,2023-05-29,123,Spare Parts Shortage,Fuel Pump and System Kit Unavailable,Operational,5,Clean
+PA-009,PA-009,ATR42-500,2023,2023-10-03,2023-01-01,89,Fuel Shortage,Fuel Crisis,Operational,40,Date Inverted
+PA-012,PA-012,B777-200ER,2020,2020-06-10,,1666,Regulatory (EASA Ban),EASA Ban,Ongoing,1200,Clean
+PA-015,PA-015,B777-200ER,2020,2020-06-10,2022-01-02,571,Regulatory (EASA Ban),EASA Ban,Route Change,700,Duplicate Candidate
+PA-001,PA-001,A320-200,2022,2022-07-15,2022-08-20,36,Bird Strike,Structural Damage,Operational,20,Clean
+PA-031,PA-031,ATR42-500,2023,2023-10-02,2023-12-31,90,Fuel Shortage,Fuel Crisis,Operational,42,Clean
+PA-034,PA-034,A320-200,2022,2022-04-01,2022-08-22,143,Technical Issue,APU Repair Delayed,Operational,45,Clean
+PA-025,PA-025,A320-200,2023,2023-01-05,2023-05-15,130,Technical Issue,Landing Gear Overhaul,Operational,90,Typo Fixed
+PA-013,PA-013,B777-200ER,2020,2020-06-10,2021-04-15,309,Regulatory (EASA Ban),EASA Ban,Route Change,500,Clean
+PA-014,PA-014,B777-200ER,2023,2023-10-18,2023-12-30,73,Technical Issue,Cabin Interior Full Refurbishment,Operational,18,Clean
+PA-003,PA-003-,A320-200,2023,2023-02-05,2023-04-02,56,Technical Issue,APU Overhaul,Operational,32,ID Normalized
+PA-024,PA-024,A320-200,2022,2022-09-20,2023-05-04,226,Technical Issue,Major Structural Repair,Operational,95,Clean
+PA-029,PA-029,A320-200,2024,2024-05-11,2024-12-16,219,Technical Issue,Engine Overhaul,Operational,255,Typo Fixed
+PA-032,PA-032,ATR42-500,2023,2023-06-26,2024-01-04,192,Technical Issue,Engine Overhaul,Operational,75,Typo Fixed
+PA-021,PA-021,B777-200ER,2022,2020-06-10,2022-02-22,622,Regulatory (EASA Ban),EASA Ban,Route Change,900,Year/Date Mismatch
+PA-028,PA-028,A320-200,2023,2023-02-10,2023-09-18,220,Technical Issue,Engine Overhaul,Operational,270,Typo Fixed
+PA-018,PA-018,B777-200ER,2024,2022-01-27,2022-10-19,265,Technical Issue,APU Overhaul,Ongoing,70,Year/Date Mismatch
+PA-019,PA-019,B777-200ER,2023,2023-10-02,2024-01-01,91,Fuel Shortage,Fuel Crisis,Operational,43,Clean
+PA-004,PA-004,A320-200,2022,2022-04-14,2022-08-19,127,Technical Issue,Severe Fuel Leak,Operational,18,Clean
+PA-002,PA-002,A320-200,2022,2022-06-15,2022-09-06,83,Technical Issue,Landing Gear Overhaul,Operational,85,Typo Fixed
+PA-006,PA-006,A320-200,2022,2022-09-09,2023-01-04,117,Spare Parts Shortage,Engine Shipment Delayed,Operational,140,Clean
+PA-007,PA-007,A320-200,2024,2024-06-18,2024-08-03,46,Technical Issue,Heavy C check with additional findings,Operational,35,Clean
+PA-010,PA-010,ATR42-500,2022,2022-01-10,2023-03-23,437,Bird Strike,Structural Damage,Operational,19,Clean
+PA-019,PA-019,B777-200ER,2022,2022-02-11,2022-06-20,129,Technical Issue,Engine Overhaul,Operational,280,Typo Fixed
+PA-011,PA-011,ATR42-500,2022,2022-10-30,2022-12-19,50,Bird Strike,Structural Damage,Operational,17,Clean
+PA-033,PA-033,B777-200ER,2023,2023-10-04,2024-01-03,91,Fuel Shortage,Fuel Crisis,Operational,43,Clean
+PA-030,PA-030,A320-200,2023,2023-07-14,2023-09-20,68,Fuel Shortage,Fuel Crisis,Operational,30,Clean
+PA-029,PA-029,A320-200,2024,2024-12-22,,0,Spare Parts Shortage,Brake Assembly Backorder,Ongoing,4,Missing Days
+PA-026,PA-026,A320-200,2022,2022-02-01,2022-06-18,137,Technical Issue,Avionics Suite Replacement,Operational,40,Clean
+PA-027,PA-027,A320-200,2023,2023-10-04,2024-12-30,453,Fuel Shortage,Fuel Crisis,Operational,42,Clean
+PA-001,PA-001,A320-200,2022,2022-10-30,2023-02-05,98,Spare Parts Shortage,APU Repair Delayed,Operational,60,Clean
+PA-008,PA-008,A320-200,2022,2022-03-02,2022-05-17,76,Spare Parts Shortage,Landing Gear out of Stock,Operational,12,Clean
+PA-034,PA-034,A320-200,2023,2023-05-11,2023-05-28,17,Technical Issue,APU Overhaul,Operational,45,Clean
+PA-033,PA-033,B777-200ER,2020,2020-06-10,,1666,Regulatory (EASA Ban),EASA Ban,Ongoing,95,Clean
+PA-007,PA-007,A320-200,2024,2024-09-14,2024-12-04,81,Spare Parts Shortage,Strut out of Stock,Operational,15,Clean
+PA-002,PA-002,A320-200,2023,2023-10-04,2024-01-01,89,Fuel Shortage,Fuel Crisis,Operational,1000,Outlier Cost Check
+PA-015,PIA-015,B777-200ER,2020,2020-06-10,,1666,Regulatory (EASA Ban),EASA Ban,Ongoing,1200,ID Prefix Mismatch + Duplicate
+PA-020,PIA-020,B777-200ER,2020,2020-06-10,,1666,Regulatory (EASA Ban),EASA Ban,Ongoing,1200,ID Prefix Mismatch

@@ -1,0 +1,17 @@
+supplier_id,supplier_name,country,eu_origin,material,annual_tonnes,as_is_co2_per_t,to_be_co2_per_t,primary_data_verified,lksg_audit_ok,cbam_covered
+SUP-01,Anshan Heavy Forging,China,no,Steel,1800,2.35,1.45,no,no,yes
+SUP-02,Dnepr Alloy Works,Turkey,no,Steel,1400,2.10,1.35,no,no,yes
+SUP-03,Gujarat Castings Ltd,India,no,Aluminum,950,2.60,1.65,no,no,yes
+SUP-04,Danube Precision Steel,Austria,yes,Steel,2200,0.95,0.62,yes,yes,no
+SUP-05,Bavaria Green Foundry,Germany,yes,Aluminum,1100,0.85,0.58,yes,yes,no
+SUP-06,Silesia Auto Metals,Poland,yes,Steel,1600,1.40,0.92,yes,yes,no
+SUP-07,Marmara Sheet Co,Turkey,no,Aluminum,750,2.20,1.40,no,yes,yes
+SUP-08,Moravia Forged Parts,Czechia,yes,Steel,1350,1.30,0.88,yes,yes,no
+SUP-09,Yangtze Die-Cast,China,no,Aluminum,820,2.75,1.70,no,no,yes
+SUP-10,Ruhr Recycled Steel,Germany,yes,Steel,2600,0.72,0.48,yes,yes,no
+SUP-11,Styria Light Metals,Austria,yes,Aluminum,980,0.90,0.60,yes,yes,no
+SUP-12,Balkan Structural Steel,Serbia,no,Steel,1150,2.05,1.30,no,no,yes
+SUP-13,Lombardy Extrusions,Italy,yes,Aluminum,860,1.15,0.78,yes,yes,no
+SUP-14,Volga Metal Trade,Kazakhstan,no,Aluminum,640,2.45,1.60,no,no,yes
+SUP-15,Upper Palatinate Stamping,Germany,yes,Steel,1950,0.88,0.56,yes,yes,no
+SUP-16,Bohemia Drive Shafts,Czechia,yes,Steel,1250,1.25,0.85,yes,yes,no
