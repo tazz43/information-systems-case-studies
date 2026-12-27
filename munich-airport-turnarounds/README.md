@@ -1,4 +1,4 @@
-# Munich Airport (MUC) — A-CDM Turnarounds & the EU 261/2004 "Cliff"
+# Munich Airport: turnarounds and EU 261 compensation
 
 An **Information Systems (Wirtschaftsinformatik)** case study. Five organisations — airlines, ground handlers, the airport
 operator **FMG**, **DFS** air traffic control and **EUROCONTROL** — share one turnaround but historically not one picture of it.

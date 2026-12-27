@@ -1,5 +1,5 @@
 [project]
-name = "passau-hydro-kritis-is"
+name = "passau-flood-control"
 version = "1.0.0"
 description = "Dreiflüsse-Leitstand: Multi-Layer Information System for River-Confluence Risk Fusion, KRITIS Cascading Impact Analysis, Process Mining, and Emergency Resource Optimization in Passau, Germany."
 readme = "README.md"

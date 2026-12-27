@@ -1,4 +1,4 @@
-# Dreiflüsse-Leitstand: Passau Hydro-KRITIS & Process-Mining Decision Support System
+# Passau flood control
 
 An end-to-end **Information Systems (Wirtschaftsinformatik)** architecture built for **Passau, Germany (Dreiflüssestadt)**—where the **Donau**, **Inn**, and **Ilz** converge. The system fuses official Bavarian/Federal hydrological thresholds with **KRITIS cascading dependency modeling**, **BPMN process mining & conformance checking**, and **exact constrained emergency resource optimization** in a zero-dependency Python + SQLite + Interactive Web Cockpit stack.
 

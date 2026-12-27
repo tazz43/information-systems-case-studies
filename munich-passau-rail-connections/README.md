@@ -1,4 +1,4 @@
-# Hold or depart? Connection decisions on the Munich–Passau rail corridor
+# Munich–Passau rail: hold or depart?
 
 An **Information Systems (Wirtschaftsinformatik)** case study on delay propagation and passenger rights (Regulation (EU) 2021/782) between **Munich, Landshut, Plattling, Regensburg and Passau**.
 

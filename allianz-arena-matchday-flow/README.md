@@ -1,4 +1,4 @@
-# Matchday Flow — Allianz Arena, Bundesliga 2026/27
+# Allianz Arena: matchday flow
 
 An **Information Systems (Wirtschaftsinformatik)** case study. On an oversubscribed matchday (75,024 seats, at least twice as many requests as seats for every home game),
 value and fan time leak through three flows: **empty seats** (no-shows), **gate queues** and **half-time kiosk queues**.

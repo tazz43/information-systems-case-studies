@@ -1,4 +1,4 @@
-# Buy now, pay later: how good must a risk score be before it pays?
+# Buy now, pay later: how good must a risk score be?
 
 An **Information Systems (Wirtschaftsinformatik)** case study on risk-based checkout routing between BNPL and instant payment.
 

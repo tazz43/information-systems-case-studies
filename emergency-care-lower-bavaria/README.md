@@ -1,4 +1,4 @@
-# Lower Bavaria (Niederbayern) IVENA Emergency Triage & ZNA Bed Coordination IS
+# Emergency care in Lower Bavaria
 
 A **Healthcare Information Systems (Wirtschaftsinformatik)** case study modeling how **IVENA Bayern** real-time capacity sharing, **Manchester Triage System (MTS)** prioritization, **KVB `116 117`** outpatient deflection, and **HL7 FHIR / KHZG** interoperability affect emergency department (*ZNA*) crowding around **Passau, Lower Bavaria**.
 

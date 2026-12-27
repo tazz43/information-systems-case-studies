@@ -1,4 +1,4 @@
-# Bavarian Automotive Supply Chain ESG Information System (EU CBAM + CSRD + LkSG)
+# Supply chain carbon costs: CBAM, CSRD and LkSG
 
 An **Information Systems (Wirtschaftsinformatik)** case study modeling how Bavarian automotive & drivetrain manufacturers unify **EU CBAM** customs carbon accounting, **CSRD ESRS E1-6 Scope 3** reporting, and **German LkSG (BAFA)** supplier auditing into a single pre-PO ERP governance gate.
 

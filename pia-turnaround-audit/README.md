@@ -1,4 +1,4 @@
-# PIA Turnaround: Data Audit and 2026 Bridge
+# PIA turnaround: data audit and 2026 forecast
 
 An information-systems review of an airline turnaround case. It asks what six data modules (fleet, maintenance, groundings, delays, operations, finances) can and cannot support, then tests the case's headline claim: PKR 50bn net profit in 2026.
 
