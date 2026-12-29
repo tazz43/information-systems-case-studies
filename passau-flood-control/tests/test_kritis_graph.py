@@ -34,7 +34,7 @@ class TestKritisGraph(unittest.TestCase):
         self.assertTrue(len(klinikum["cascade_drivers"]) >= 1)
 
     def test_extreme_2013_triggers_bridge_closures(self) -> None:
-        res = evaluate_kritis_network(1289, 890, 410, db_path=self.db_path)
+        res = evaluate_kritis_network(1290, 1030, 395, db_path=self.db_path)
         self.assertGreaterEqual(res["summary"]["critical_assets"], 10)
         statuses = {b["status"] for b in res["bridges"]}
         self.assertIn("GESPERRT / UNPASSIERBAR", statuses)

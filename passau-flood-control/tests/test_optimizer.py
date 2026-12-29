@@ -41,12 +41,18 @@ class TestOptimizer(unittest.TestCase):
         self.assertGreater(comp["exposure_points_avoided"], 0)
 
     def test_optimizer_is_never_beaten_by_simple_rules(self) -> None:
-        for levels in ((765, 610, 295), (870, 660, 310), (998, 700, 335), (1289, 890, 410)):
+        for levels in ((765, 610, 295), (870, 660, 310), (998, 700, 335), (1290, 1030, 395)):
             for crews in (6, 12, 18, 30):
                 comp = optimize_resource_dispatch(*levels, budget_crews=crews, db_path=self.db_path)["comparison"]
                 best = comp["weighted_risk_cut_optimized_pct"]
                 self.assertGreaterEqual(best, comp["weighted_risk_cut_naive_pct"])
                 self.assertGreaterEqual(best, comp["weighted_risk_cut_worst_first_pct"])
+                self.assertGreaterEqual(best, comp["weighted_risk_cut_importance_first_pct"])
+
+    def test_most_important_first_finds_the_same_plan_at_2024_level(self) -> None:
+        comp = optimize_resource_dispatch(998, 700, 335, db_path=self.db_path)["comparison"]
+        self.assertTrue(comp["importance_first_same_plan"])
+        self.assertEqual(comp["weighted_risk_cut_importance_first_pct"], comp["weighted_risk_cut_optimized_pct"])
 
 
 if __name__ == "__main__":

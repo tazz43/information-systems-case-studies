@@ -6,7 +6,7 @@ An end-to-end **Information Systems (Wirtschaftsinformatik)** architecture built
 
 ## 1. Real-World Problem & IS Research Motivation
 
-Passau faces recurring compound river-confluence floods (notably **June 2013: 1,289 cm** and **June 2024 Pfingsthochwasser: 998 cm** at Pegel Passau/Donau). Municipal crisis response involves three classic **Information Systems** challenges:
+Passau faces recurring compound river-confluence floods (notably **June 2013: 1,290 cm** and **June 2024 Pfingsthochwasser: 998 cm** at Pegel Passau/Donau). Municipal crisis response involves three classic **Information Systems** challenges:
 
 1. **Multi-Source Hydrological & Spatial Fragmentation:** Individual river gauges (`Donau`, `Inn`, `Ilz`) do not show how localized inundations cascade across power substations, bridges, hospitals, and university campuses.
 2. **Process Governance & Bottleneck Opacity:** Emergency workflows across `HND Bayern`, `ILS Passau`, `SÄE Krisenstab`, `Feuerwehr`, `Bauhof`, and `THW` suffer from handoff delays, rework, and out-of-sequence actions under acute time pressure.
@@ -54,7 +54,7 @@ Formal **Wirtschaftsinformatik / Information Systems** modeling and governance d
 ## 3. Data Provenance & Academic Integrity
 
 - **Public Reference Data (`data/passau_reference_data.json`):**
-  - **Passau / Donau:** WSV Station `10091008`, UUID `9f12c405-35ac-4d90-9b7b-023be355867e`, River km `2226.7`, MW `490 cm`, official HND Meldestufen (`700 / 740 / 770 / 850 cm`), HSW shipping suspension (`780 cm`), LfU flood impact marks (`630, 725, 800, 900 cm`), and historical peaks (`2013-06-03: 1,289 cm`, `2024-06-04: 998 cm`).
+  - **Passau / Donau:** WSV Station `10091008`, UUID `9f12c405-35ac-4d90-9b7b-023be355867e`, River km `2226.7`, MW `490 cm`, official HND Meldestufen (`700 / 740 / 770 / 850 cm`), HSW shipping suspension (`780 cm`), LfU flood impact marks (`630, 725, 800, 900 cm`), and historical peaks (`2013-06-03: 1,290 cm`, `2024-06-04: 998 cm`).
   - **Passau Marienbrücke / Inn:** Official HND Meldestufen (`540 / 600 / 680 / 750 cm`) and June 2024 peak (`~700 cm`).
   - **Kalteneck / Ilz:** Official HND Meldestufen (`280 / 300 / 320 / 380 cm`).
   - **Passau KRITIS Nodes:** Real Passau geographic coordinates for Altstadt/Ortspitze, Universität Passau, Klinikum Passau, Hauptbahnhof, Kraftwerk Kachlet, Kraftwerk Ingling, Schanzlbrücke, Luitpoldbrücke, Marienbrücke, Innstadt, Ilzstadt, Hafengelände Racklau, Fritz-Schäffer-Promenade, and Obere Donaulände.
@@ -68,7 +68,7 @@ Formal **Wirtschaftsinformatik / Information Systems** modeling and governance d
 Running the calibrated **Pfingsthochwasser 2024 (`Donau 998 cm`, `Inn 700 cm`, `Ilz 335 cm`)** benchmark produces:
 - **Official alert state:** Meldestufen, flood marks and the shipping limit use the **measured** gauge reading only: `998 cm` triggers all 9 marks and Meldestufe 4. The asset-risk model adds an assumed confluence allowance (`+27 cm`) that never touches the official levels.
 - **KRITIS Cascade Analysis:** Identifies indirect risk propagation from `Umspannwerk St. Nikola`, `Schanzlbrücke`, and `Marienbrücke` onto elevated facilities such as `Klinikum Passau` and `Passau Hauptbahnhof`.
-- **Dispatch optimization:** the exact plan cuts importance-weighted network risk by **34.9%** (alphabetical order 13.0%, highest risk first 8.3%). Mean risk falls from `0.836` to `0.642` (**-23.3%**) with `800 m` barriers, `18` pumps, `180` sandbag pallets and `18` crews. Asset thresholds, catchments and dependency weights are assumptions, so these are model results, not a forecast.
+- **Dispatch optimization:** the exact plan cuts importance-weighted network risk by **34.9%** (alphabetical order 13.0%, highest risk first 8.3%). A simple rule, **most important asset first, finds the same plan** here and comes close in the other floods (32.1% against 34.6% in spring, 11.2% against 12.0% in 2013). Agreeing on priorities matters more than the algorithm. Mean risk falls from `0.836` to `0.642` (**-23.3%**) with `800 m` barriers, `18` pumps, `180` sandbag pallets and `18` crews. Asset thresholds, catchments and dependency weights are assumptions, so these are model results, not a forecast.
 - **Process Mining Audit (16 cases, 12 variants):** Discovers `62.5%` structural BPMN conformance, `90.4%` mean fitness, `12` SLA breaches, and quantifies `Sandbag_Logistics_Trigger` (`117.0 min` median wait vs. `110 min` SLA) as the top automation bottleneck.
 
 - **Assumptions:** [`docs/05_Assumptions_and_Limitations.md`](docs/05_Assumptions_and_Limitations.md) lists what is public data, what is assumed, and what changed in the last review.

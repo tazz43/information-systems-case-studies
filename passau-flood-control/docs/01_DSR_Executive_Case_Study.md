@@ -2,7 +2,7 @@
 
 ## 1. Research Context & Problem Relevance
 
-Passau (*Dreiflüssestadt*, Lower Bavaria) sits at the confluence of the **Donau**, **Inn**, and **Ilz**. Extreme compound floods—such as **June 2013 (1,289 cm Donau)** and **June 2024 Pfingsthochwasser (998 cm Donau, ~700 cm Inn)**—expose a classic **Information Systems (Wirtschaftsinformatik)** gap rather than a purely hydrological one:
+Passau (*Dreiflüssestadt*, Lower Bavaria) sits at the confluence of the **Donau**, **Inn**, and **Ilz**. Extreme compound floods—such as **June 2013 (1,290 cm Donau, 1,030 cm Inn)** and **June 2024 Pfingsthochwasser (998 cm Donau, ~700 cm Inn)**—expose a classic **Information Systems (Wirtschaftsinformatik)** gap rather than a purely hydrological one:
 
 1. **Fragmented Situational Awareness:** River gauges (`HND Bayern` / `PEGELONLINE WSV`) report water levels separately and do not show indirect **KRITIS** cascading risks (e.g., an elevated hospital losing grid power or ambulance bridge access).
 2. **Process-Execution Opacity:** Crisis workflows span multiple autonomous organizations (`ILS Passau`, `SÄE Krisenstab`, `Feuerwehr`, `THW`, `Bauhof`, `Stadtwerke Passau`), creating handoff delays, out-of-sequence closures, and rework under acute time pressure.
@@ -52,5 +52,5 @@ Effective municipal crisis IS requires clear organizational ownership across Bav
 
 ## 4. Academic Honesty & Data Scope
 
-- **Real Public Reference Data:** All gauge metadata, WSV Station UUID (`9f12c405-35ac-4d90-9b7b-023be355867e`), official HND Meldestufen, LfU flood impact marks (`630–900 cm`), historical peak levels (`2013: 1,289 cm`, `2024: 998 cm`), and landmark coordinates come from public records. On 27 December 2026 the Donau Meldestufen and the 2024 peak were re-checked against HND Bayern; HND lists the 2013 peak as 1,290 cm. Asset thresholds, catchments and dependency weights are **assumptions** (`docs/05`).
+- **Real Public Reference Data:** All gauge metadata, WSV Station UUID (`9f12c405-35ac-4d90-9b7b-023be355867e`), official HND Meldestufen, LfU flood impact marks (`630–900 cm`), historical peak levels (`2013: 1,290 cm`, `2024: 998 cm`), and landmark coordinates come from public records. In December 2026 the Meldestufen of all three gauges and the Donau and Inn peaks of 2013 were re-checked against HND Bayern; the Ilz peak of 2013 is not published there (`docs/05`). Asset thresholds, catchments and dependency weights are **assumptions** (`docs/05`).
 - **Calibrated Benchmark Event Logs:** Because internal ILS Passau dispatch timestamps are non-public operational records, the 16-case BPMN event log is an explicitly documented **synthetic benchmark** calibrated to official Bavarian HND/ILS/THW response stages.

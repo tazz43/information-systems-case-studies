@@ -86,7 +86,7 @@
       "case_id": "PAS-2013-EXTREME-01",
       "campaign": "Jahrhunderthochwasser 2013 (Altstadt)",
       "meldestufe": 4,
-      "peak_donau_cm": 1289,
+      "peak_donau_cm": 1290,
       "events": [
         {"activity": "HND_Gauge_Alert", "offset_min": 0, "resource": "HND_Bayern_API", "sector": "ALTSTADT_ORTSPITZE"},
         {"activity": "ILS_Triage_Assessment", "offset_min": 22, "resource": "ILS_Passau_Dispo1", "sector": "ALTSTADT_ORTSPITZE"},
@@ -105,7 +105,7 @@
       "case_id": "PAS-2013-EXTREME-02",
       "campaign": "Jahrhunderthochwasser 2013 (St. Nikola / Uni)",
       "meldestufe": 4,
-      "peak_donau_cm": 1289,
+      "peak_donau_cm": 1290,
       "events": [
         {"activity": "HND_Gauge_Alert", "offset_min": 0, "resource": "HND_Bayern_API", "sector": "UNI_PASSAU_CAMPUS"},
         {"activity": "ILS_Triage_Assessment", "offset_min": 19, "resource": "ILS_Passau_Dispo2", "sector": "UNI_PASSAU_CAMPUS"},

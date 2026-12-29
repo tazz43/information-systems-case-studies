@@ -33,7 +33,8 @@ def optimize_resource_dispatch(
     Minimises the importance-weighted total risk of the whole network AFTER cascades, subject to
     barrier, pump, sandbag and crew limits. Every feasible plan that cannot be extended is scored
     with the same cascade model the cockpit shows, so the result is the true optimum of that model.
-    It is compared with two simple rules: alphabetical order and highest direct risk first.
+    It is compared with three simple rules that fill up the same budget in a fixed order: alphabetical,
+    highest direct risk first, and most important asset first (the strongest of the three).
     """
     baseline_network = evaluate_kritis_network(donau_cm, inn_cm, ilz_cm, db_path=db_path)
     nodes = baseline_network["nodes"]
@@ -127,9 +128,11 @@ def optimize_resource_dispatch(
 
     naive_plan = fill_in_order(list(range(n_cand)))
     greedy_plan = fill_in_order(sorted(range(n_cand), key=lambda i: -candidates[i]["direct_risk"]))
+    importance_plan = fill_in_order(sorted(range(n_cand), key=lambda i: -weights[candidates[i]["asset_id"]]))
     optimized_network = network_for(best_plan)
     naive_network = network_for(naive_plan)
     greedy_network = network_for(greedy_plan)
+    importance_network = network_for(importance_plan)
     score_cut = lambda plan: round(100.0 * (1 - objective(plan) / base_score), 1) if base_score > 0 else 0.0
 
     used_barrier = sum(c["barrier_m"] for c in selected_plans)
@@ -167,10 +170,13 @@ def optimize_resource_dispatch(
             "unprotected_mean_risk": base_mean,
             "naive_dispatch_mean_risk": naive_mean,
             "worst_first_mean_risk": greedy_network["summary"]["mean_kritis_risk"],
+            "importance_first_mean_risk": importance_network["summary"]["mean_kritis_risk"],
             "optimized_mean_risk": opt_mean,
             "weighted_risk_cut_naive_pct": score_cut(naive_plan),
             "weighted_risk_cut_worst_first_pct": score_cut(greedy_plan),
+            "weighted_risk_cut_importance_first_pct": score_cut(importance_plan),
             "weighted_risk_cut_optimized_pct": score_cut(best_plan),
+            "importance_first_same_plan": set(importance_plan) == set(best_plan),
             "plans_scored": plans_scored,
             "risk_reduction_vs_unprotected_pct": round(
                 100.0 * (base_mean - opt_mean) / max(0.0001, base_mean), 1

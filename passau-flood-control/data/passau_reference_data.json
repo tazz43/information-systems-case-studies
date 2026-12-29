@@ -27,7 +27,7 @@
       "ms4_cm": 850,
       "hsw_cm": 780,
       "historical_peaks": {
-        "2013_06_03": 1289,
+        "2013_06_03": 1290,
         "2024_06_04": 998
       }
     },
@@ -49,6 +49,7 @@
       "ms4_cm": 750,
       "hsw_cm": null,
       "historical_peaks": {
+        "2013_06_03": 1030,
         "2024_06_04": 700
       }
     },
@@ -483,16 +484,16 @@
     },
     {
       "scenario_id": "JAHRHUNDERT_2013",
-      "name": "Jahrhunderthochwasser Juni 2013 (Peak 1289 cm)",
-      "description": "Calibrated extreme stress-test around the verified June 3, 2013 century flood peak (1289 cm Donau at Passau) with simultaneous Inn & Ilz confluence surge.",
+      "name": "Jahrhunderthochwasser Juni 2013 (Peak 1290 cm)",
+      "description": "Peak levels of the June 3, 2013 flood from HND Bayern: Donau 1290 cm and Inn 1030 cm. The Ilz peak is not published there; 395 cm is an upper limit, because 2013 is not among the five highest levels at Kalteneck. Hourly curves are synthetic.",
       "is_historical_benchmark": true,
-      "donau_cm": 1289,
-      "inn_cm": 890,
-      "ilz_cm": 410,
+      "donau_cm": 1290,
+      "inn_cm": 1030,
+      "ilz_cm": 395,
       "timeline_hours": [-36, -24, -12, -6, 0, 6, 12, 24],
-      "donau_series_cm": [760, 930, 1120, 1235, 1289, 1250, 1145, 960],
-      "inn_series_cm": [540, 670, 790, 860, 890, 855, 770, 640],
-      "ilz_series_cm": [255, 315, 370, 398, 410, 385, 340, 275]
+      "donau_series_cm": [760, 930, 1120, 1235, 1290, 1250, 1145, 960],
+      "inn_series_cm": [540, 722, 890, 988, 1030, 981, 862, 680],
+      "ilz_series_cm": [255, 309, 359, 384, 395, 372, 332, 273]
     },
     {
       "scenario_id": "SPRING_SURGE_MS2",

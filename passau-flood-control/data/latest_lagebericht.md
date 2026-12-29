@@ -1,5 +1,5 @@
 # Dreiflüsse-Leitstand: Katastrophenschutz & IS Lagebericht (Passau)
-**Generated:** 2026-12-27 14:59 UTC  
+**Generated:** 2026-12-29 11:14 UTC  
 **Overall Alert State:** Meldestufe 4 (Großflächige Bebauung betroffen / Katastrophenfall-Schwelle)  
 **Katastrophenfall Advised:** YES (Meldestufe 4 reached at an official gauge)
 
@@ -32,9 +32,9 @@
 
 ## 3. Prescriptive Resource Allocation Plan (Exact Search over the Risk Model)
 - **Unprotected Mean KRITIS Risk:** 0.836
-- **Simple Rules, Mean Risk:** alphabetical 0.770, highest direct risk first 0.772
+- **Simple Rules, Mean Risk:** alphabetical 0.770, highest direct risk first 0.772, most important first 0.642
 - **Optimized Dispatch Mean Risk:** 0.642 (**-23.3%** vs. unprotected)
-- **Importance-Weighted Risk Cut (the objective):** optimizer 34.9%, alphabetical 13.0%, highest risk first 8.3%
+- **Importance-Weighted Risk Cut (the objective):** optimizer 34.9%, most important first 34.9%, alphabetical 13.0%, highest risk first 8.3%
 
 | Rank | Sector / Asset | Barriers (m) | Pumps | Sandbags | Crews | Contribution |
 |---:|---|---:|---:|---:|---:|---:|

@@ -17,17 +17,20 @@ During a compound flood, Passau's emergency leadership must allocate scarce asse
 
 Standard inventory: `800 m` mobile barriers, `18` THW pumps, `180` sandbag pallets, `18` crews. The alert level uses the measured gauges only.
 
-| Scenario | Donau / Inn / Ilz | Alert | Critical / high assets | Mean risk: unprotected | alphabetical | highest risk first | **optimized** | Weighted risk cut (objective) |
-|---|---|---:|---:|---:|---:|---:|---:|---:|
-| **Normal water** | `490 / 335 / 145 cm` | MS 0 | `0 / 0` | `0.000` | `0.000` | `0.000` | `0.000` | – |
-| **Spring surge** | `765 / 610 / 295 cm` | MS 2 | `3 / 4` | `0.476` | `0.324` | `0.335` | `0.328` | **34.6%** (simple rules 18.4 / 17.5%) |
-| **June 2024 level** | `998 / 700 / 335 cm` | MS 4 | `12 / 3` | `0.836` | `0.770` | `0.772` | `0.642` | **34.9%** (13.0 / 8.3%) |
-| **June 2013 level** | `1,289 / 890 / 410 cm` | MS 4 | `16 / 0` | `0.981` | `0.934` | `0.930` | `0.874` | **13.2%** (4.7 / 5.9%) |
+| Scenario | Donau / Inn / Ilz | Alert | Critical / high assets | Mean risk: unprotected | alphabetical | highest risk first | most important first | **optimized** | Weighted risk cut (objective) |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| **Normal water** | `490 / 335 / 145 cm` | MS 0 | `0 / 0` | `0.000` | `0.000` | `0.000` | `0.000` | `0.000` | – |
+| **Spring surge** | `765 / 610 / 295 cm` | MS 2 | `3 / 4` | `0.476` | `0.324` | `0.335` | `0.367` | `0.328` | **34.6%** (simple rules 18.4 / 17.5 / 32.1%) |
+| **June 2024 level** | `998 / 700 / 335 cm` | MS 4 | `12 / 3` | `0.836` | `0.770` | `0.772` | `0.642` | `0.642` | **34.9%** (13.0 / 8.3 / 34.9%) |
+| **June 2013 level** | `1,290 / 1,030 / 395 cm` | MS 4 | `16 / 0` | `0.999` | `0.952` | `0.980` | `0.940` | `0.912` | **12.0%** (4.6 / 0.5 / 11.2%) |
+
+The Ilz peak of 2013 is not published by HND; `395 cm` is an upper limit (see `docs/05`). With 250 to 395 cm the optimized cut stays between 11.8% and 12.1%.
 
 ### What this shows
-1. **Protecting hubs beats protecting the wettest sites.** At the 2024 level the plan covers the control centre, Schanzlbrücke, St. Nikola substation, Marienbrücke, the university and the main station.
-2. **The objective matters.** In the spring surge, alphabetical order gives a slightly lower *unweighted* mean risk (`0.324` against `0.328`), because the optimizer spends resources on important assets instead of many small ones.
-3. **Mobile protection has a ceiling.** At the 2013 level even the best plan cuts weighted risk by only 13.2%. In this model that points to permanent protection; it is not an engineering proof.
+1. **Priorities matter more than the algorithm.** "Most important first" uses the same importance weights without any search. It finds the same plan at the 2024 level and gets within 2.5 points in the other two floods. The search adds a small gain and shows how good the simple rule is. The hard part is agreeing on the weights before the flood.
+2. **Protecting important sites beats protecting the wettest sites.** At the 2024 level the plan covers the control centre, Schanzlbrücke, St. Nikola substation, Marienbrücke, the university and the main station.
+3. **The objective matters.** In the spring surge, alphabetical order gives a slightly lower *unweighted* mean risk (`0.324` against `0.328`), because the optimizer spends resources on important assets instead of many small ones.
+4. **Mobile protection has a ceiling.** At the 2013 level even the best plan cuts weighted risk by only 12.0%. In this model that points to permanent protection; it is not an engineering proof.
 
 ---
 
