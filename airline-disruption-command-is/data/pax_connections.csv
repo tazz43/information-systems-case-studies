@@ -1,0 +1,9 @@
+conn_id,inbound_leg,outbound_leg,pax_connecting,mct_min,rebook_hotel_eur_per_pax,itinerary_km
+C01,L01,L08,42,40,180,1565
+C02,L01,L11,58,45,320,8760
+C03,L04,L08,35,40,180,1470
+C04,L04,L13,44,45,320,5834
+C05,L10,L08,38,45,210,9657
+C06,L10,L15,46,45,210,7059
+C07,L07,L05,29,40,190,1797
+C08,L12,L18,36,45,190,10443

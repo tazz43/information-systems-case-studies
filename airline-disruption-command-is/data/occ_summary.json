@@ -1,0 +1,1627 @@
+{
+ "parameters": {
+  "severity": 1.0,
+  "claim_uptake": 0.45,
+  "delay_cost": {
+   "A320": 40,
+   "A350": 100
+  },
+  "swap_cost": {
+   "A320": 14000,
+   "A350": 22000
+  },
+  "standby": {
+   "A320": 1,
+   "A350": 1
+  },
+  "max_hold": 60,
+  "cancel_care": {
+   "A320": 180,
+   "A350": 320
+  }
+ },
+ "severity": {
+  "1.0": {
+   "plan": {
+    "D-AIBA": [
+     0,
+     false
+    ],
+    "D-AIBB": [
+     0,
+     false
+    ],
+    "D-AIBC": [
+     60,
+     false
+    ],
+    "D-AIBD": [
+     60,
+     false
+    ],
+    "D-AIBE": [
+     35,
+     false
+    ],
+    "D-AIXA": [
+     0,
+     false
+    ],
+    "D-AIXB": [
+     10,
+     false
+    ]
+   },
+   "holds_only": {
+    "D-AIBA": [
+     0,
+     false
+    ],
+    "D-AIBB": [
+     0,
+     false
+    ],
+    "D-AIBC": [
+     60,
+     false
+    ],
+    "D-AIBD": [
+     60,
+     false
+    ],
+    "D-AIBE": [
+     35,
+     false
+    ],
+    "D-AIXA": [
+     0,
+     false
+    ],
+    "D-AIXB": [
+     10,
+     false
+    ]
+   },
+   "offers": [
+    {
+     "tail": "D-AIBA",
+     "flight": "LH204",
+     "type": "A320",
+     "hold": 0,
+     "worth": 10157.149999999998
+    },
+    {
+     "tail": "D-AIBB",
+     "flight": "LH310",
+     "type": "A320",
+     "hold": 25,
+     "worth": 2665.375000000002
+    },
+    {
+     "tail": "D-AIXA",
+     "flight": "LH452",
+     "type": "A350",
+     "hold": 5,
+     "worth": 2146.9999999999964
+    },
+    {
+     "tail": "D-AIXB",
+     "flight": "LH410",
+     "type": "A350",
+     "hold": 20,
+     "worth": 480.15000000000146
+    },
+    {
+     "tail": "D-AIBC",
+     "flight": "LH418",
+     "type": "A320",
+     "hold": 60,
+     "worth": 3.637978807091713e-12
+    },
+    {
+     "tail": "D-AIBD",
+     "flight": "LH502",
+     "type": "A320",
+     "hold": 60,
+     "worth": 1.8189894035458565e-12
+    },
+    {
+     "tail": "D-AIBE",
+     "flight": "LH604",
+     "type": "A320",
+     "hold": 35,
+     "worth": 0.0
+    }
+   ],
+   "rules": {
+    "exact_rule": {
+     "D-AIBA": [
+      0,
+      false
+     ],
+     "D-AIBB": [
+      0,
+      false
+     ],
+     "D-AIBC": [
+      30,
+      false
+     ],
+     "D-AIBD": [
+      15,
+      false
+     ],
+     "D-AIBE": [
+      15,
+      false
+     ],
+     "D-AIXA": [
+      0,
+      false
+     ],
+     "D-AIXB": [
+      0,
+      false
+     ]
+    },
+    "buffer_rule": {
+     "D-AIBA": [
+      0,
+      false
+     ],
+     "D-AIBB": [
+      0,
+      false
+     ],
+     "D-AIBC": [
+      45,
+      false
+     ],
+     "D-AIBD": [
+      30,
+      false
+     ],
+     "D-AIBE": [
+      30,
+      false
+     ],
+     "D-AIXA": [
+      0,
+      false
+     ],
+     "D-AIXB": [
+      0,
+      false
+     ]
+    }
+   },
+   "results": {
+    "nothing": {
+     "mean": 120514,
+     "p10": 91240,
+     "p50": 119640,
+     "p90": 155730,
+     "missed": 150.6,
+     "cancelled": 0.0,
+     "better_pct": 0.0,
+     "same_pct": 100.0,
+     "worse_pct": 0.0
+    },
+    "exact_rule": {
+     "mean": 103366,
+     "p10": 67760,
+     "p50": 100100,
+     "p90": 142710,
+     "missed": 103.6,
+     "cancelled": 0.0,
+     "better_pct": 77.3,
+     "same_pct": 0.0,
+     "worse_pct": 22.6
+    },
+    "buffer_rule": {
+     "mean": 89435,
+     "p10": 64380,
+     "p50": 79400,
+     "p90": 131610,
+     "missed": 65.3,
+     "cancelled": 0.0,
+     "better_pct": 98.6,
+     "same_pct": 0.0,
+     "worse_pct": 1.4
+    },
+    "holds_only": {
+     "mean": 83653,
+     "p10": 65240,
+     "p50": 76980,
+     "p90": 113470,
+     "missed": 40.4,
+     "cancelled": 0.0,
+     "better_pct": 100.0,
+     "same_pct": 0.0,
+     "worse_pct": 0.0
+    },
+    "best_plan": {
+     "mean": 83653,
+     "p10": 65240,
+     "p50": 76980,
+     "p90": 113470,
+     "missed": 40.4,
+     "cancelled": 0.0,
+     "better_pct": 100.0,
+     "same_pct": 0.0,
+     "worse_pct": 0.0
+    }
+   }
+  },
+  "1.2": {
+   "plan": {
+    "D-AIBA": [
+     0,
+     true
+    ],
+    "D-AIBB": [
+     0,
+     false
+    ],
+    "D-AIBC": [
+     60,
+     false
+    ],
+    "D-AIBD": [
+     60,
+     false
+    ],
+    "D-AIBE": [
+     40,
+     false
+    ],
+    "D-AIXA": [
+     0,
+     false
+    ],
+    "D-AIXB": [
+     20,
+     false
+    ]
+   },
+   "holds_only": {
+    "D-AIBA": [
+     0,
+     false
+    ],
+    "D-AIBB": [
+     0,
+     false
+    ],
+    "D-AIBC": [
+     60,
+     false
+    ],
+    "D-AIBD": [
+     60,
+     false
+    ],
+    "D-AIBE": [
+     40,
+     false
+    ],
+    "D-AIXA": [
+     0,
+     false
+    ],
+    "D-AIXB": [
+     20,
+     false
+    ]
+   },
+   "offers": [
+    {
+     "tail": "D-AIBA",
+     "flight": "LH204",
+     "type": "A320",
+     "hold": 0,
+     "worth": 18144.024999999998
+    },
+    {
+     "tail": "D-AIBB",
+     "flight": "LH310",
+     "type": "A320",
+     "hold": 30,
+     "worth": 3414.5750000000007
+    },
+    {
+     "tail": "D-AIXA",
+     "flight": "LH452",
+     "type": "A350",
+     "hold": 40,
+     "worth": 2466.5999999999913
+    },
+    {
+     "tail": "D-AIXB",
+     "flight": "LH410",
+     "type": "A350",
+     "hold": 30,
+     "worth": 511.0499999999993
+    },
+    {
+     "tail": "D-AIBD",
+     "flight": "LH502",
+     "type": "A320",
+     "hold": 60,
+     "worth": 1.8189894035458565e-12
+    },
+    {
+     "tail": "D-AIBC",
+     "flight": "LH418",
+     "type": "A320",
+     "hold": 60,
+     "worth": 0.0
+    },
+    {
+     "tail": "D-AIBE",
+     "flight": "LH604",
+     "type": "A320",
+     "hold": 40,
+     "worth": 0.0
+    }
+   ],
+   "rules": {
+    "exact_rule": {
+     "D-AIBA": [
+      0,
+      false
+     ],
+     "D-AIBB": [
+      0,
+      false
+     ],
+     "D-AIBC": [
+      0,
+      false
+     ],
+     "D-AIBD": [
+      0,
+      false
+     ],
+     "D-AIBE": [
+      20,
+      false
+     ],
+     "D-AIXA": [
+      0,
+      false
+     ],
+     "D-AIXB": [
+      0,
+      false
+     ]
+    },
+    "buffer_rule": {
+     "D-AIBA": [
+      0,
+      false
+     ],
+     "D-AIBB": [
+      0,
+      false
+     ],
+     "D-AIBC": [
+      0,
+      false
+     ],
+     "D-AIBD": [
+      0,
+      false
+     ],
+     "D-AIBE": [
+      35,
+      false
+     ],
+     "D-AIXA": [
+      0,
+      false
+     ],
+     "D-AIXB": [
+      0,
+      false
+     ]
+    }
+   },
+   "results": {
+    "nothing": {
+     "mean": 164353,
+     "p10": 125100,
+     "p50": 163190,
+     "p90": 205060,
+     "missed": 176.3,
+     "cancelled": 0.0,
+     "better_pct": 0.0,
+     "same_pct": 100.0,
+     "worse_pct": 0.0
+    },
+    "exact_rule": {
+     "mean": 156451,
+     "p10": 114740,
+     "p50": 158170,
+     "p90": 197880,
+     "missed": 157.6,
+     "cancelled": 0.0,
+     "better_pct": 51.8,
+     "same_pct": 0.1,
+     "worse_pct": 48.0
+    },
+    "buffer_rule": {
+     "mean": 150062,
+     "p10": 110280,
+     "p50": 148450,
+     "p90": 191135,
+     "missed": 142.4,
+     "cancelled": 0.0,
+     "better_pct": 94.0,
+     "same_pct": 0.0,
+     "worse_pct": 6.0
+    },
+    "holds_only": {
+     "mean": 132911,
+     "p10": 82980,
+     "p50": 133295,
+     "p90": 183925,
+     "missed": 73.6,
+     "cancelled": 0.0,
+     "better_pct": 99.9,
+     "same_pct": 0.0,
+     "worse_pct": 0.1
+    },
+    "best_plan": {
+     "mean": 129764,
+     "p10": 86520,
+     "p50": 126730,
+     "p90": 170995,
+     "missed": 73.6,
+     "cancelled": 0.0,
+     "better_pct": 99.7,
+     "same_pct": 0.0,
+     "worse_pct": 0.3
+    }
+   }
+  },
+  "1.4": {
+   "plan": {
+    "D-AIBA": [
+     0,
+     true
+    ],
+    "D-AIBB": [
+     0,
+     false
+    ],
+    "D-AIBC": [
+     25,
+     false
+    ],
+    "D-AIBD": [
+     60,
+     false
+    ],
+    "D-AIBE": [
+     45,
+     false
+    ],
+    "D-AIXA": [
+     0,
+     false
+    ],
+    "D-AIXB": [
+     25,
+     false
+    ]
+   },
+   "holds_only": {
+    "D-AIBA": [
+     0,
+     false
+    ],
+    "D-AIBB": [
+     0,
+     false
+    ],
+    "D-AIBC": [
+     25,
+     false
+    ],
+    "D-AIBD": [
+     60,
+     false
+    ],
+    "D-AIBE": [
+     45,
+     false
+    ],
+    "D-AIXA": [
+     0,
+     false
+    ],
+    "D-AIXB": [
+     25,
+     false
+    ]
+   },
+   "offers": [
+    {
+     "tail": "D-AIBA",
+     "flight": "LH204",
+     "type": "A320",
+     "hold": 0,
+     "worth": 32692.075
+    },
+    {
+     "tail": "D-AIBB",
+     "flight": "LH310",
+     "type": "A320",
+     "hold": 35,
+     "worth": 4159.075000000001
+    },
+    {
+     "tail": "D-AIXA",
+     "flight": "LH452",
+     "type": "A350",
+     "hold": 60,
+     "worth": 2647.949999999997
+    },
+    {
+     "tail": "D-AIXB",
+     "flight": "LH410",
+     "type": "A350",
+     "hold": 45,
+     "worth": 498.09999999999854
+    },
+    {
+     "tail": "D-AIBC",
+     "flight": "LH418",
+     "type": "A320",
+     "hold": 25,
+     "worth": 0.0
+    },
+    {
+     "tail": "D-AIBD",
+     "flight": "LH502",
+     "type": "A320",
+     "hold": 60,
+     "worth": 0.0
+    },
+    {
+     "tail": "D-AIBE",
+     "flight": "LH604",
+     "type": "A320",
+     "hold": 45,
+     "worth": 0.0
+    }
+   ],
+   "rules": {
+    "exact_rule": {
+     "D-AIBA": [
+      0,
+      false
+     ],
+     "D-AIBB": [
+      0,
+      false
+     ],
+     "D-AIBC": [
+      0,
+      false
+     ],
+     "D-AIBD": [
+      0,
+      false
+     ],
+     "D-AIBE": [
+      25,
+      false
+     ],
+     "D-AIXA": [
+      0,
+      false
+     ],
+     "D-AIXB": [
+      1,
+      false
+     ]
+    },
+    "buffer_rule": {
+     "D-AIBA": [
+      0,
+      false
+     ],
+     "D-AIBB": [
+      0,
+      false
+     ],
+     "D-AIBC": [
+      0,
+      false
+     ],
+     "D-AIBD": [
+      0,
+      false
+     ],
+     "D-AIBE": [
+      40,
+      false
+     ],
+     "D-AIXA": [
+      0,
+      false
+     ],
+     "D-AIXB": [
+      16,
+      false
+     ]
+    }
+   },
+   "results": {
+    "nothing": {
+     "mean": 214771,
+     "p10": 168470,
+     "p50": 216615,
+     "p90": 263435,
+     "missed": 197.6,
+     "cancelled": 0.01,
+     "better_pct": 0.0,
+     "same_pct": 100.0,
+     "worse_pct": 0.0
+    },
+    "exact_rule": {
+     "mean": 206643,
+     "p10": 161130,
+     "p50": 206560,
+     "p90": 259375,
+     "missed": 177.5,
+     "cancelled": 0.01,
+     "better_pct": 54.0,
+     "same_pct": 0.0,
+     "worse_pct": 46.0
+    },
+    "buffer_rule": {
+     "mean": 198019,
+     "p10": 152450,
+     "p50": 200360,
+     "p90": 247315,
+     "missed": 150.5,
+     "cancelled": 0.01,
+     "better_pct": 94.8,
+     "same_pct": 0.0,
+     "worse_pct": 5.2
+    },
+    "holds_only": {
+     "mean": 194267,
+     "p10": 141250,
+     "p50": 195200,
+     "p90": 251415,
+     "missed": 119.7,
+     "cancelled": 0.01,
+     "better_pct": 98.8,
+     "same_pct": 0.0,
+     "worse_pct": 1.2
+    },
+    "best_plan": {
+     "mean": 174805,
+     "p10": 138870,
+     "p50": 173455,
+     "p90": 211385,
+     "missed": 119.7,
+     "cancelled": 0.0,
+     "better_pct": 99.5,
+     "same_pct": 0.0,
+     "worse_pct": 0.5
+    }
+   }
+  },
+  "1.6": {
+   "plan": {
+    "D-AIBA": [
+     0,
+     true
+    ],
+    "D-AIBB": [
+     0,
+     false
+    ],
+    "D-AIBC": [
+     30,
+     false
+    ],
+    "D-AIBD": [
+     0,
+     false
+    ],
+    "D-AIBE": [
+     50,
+     false
+    ],
+    "D-AIXA": [
+     0,
+     false
+    ],
+    "D-AIXB": [
+     35,
+     false
+    ]
+   },
+   "holds_only": {
+    "D-AIBA": [
+     0,
+     false
+    ],
+    "D-AIBB": [
+     0,
+     false
+    ],
+    "D-AIBC": [
+     30,
+     false
+    ],
+    "D-AIBD": [
+     0,
+     false
+    ],
+    "D-AIBE": [
+     50,
+     false
+    ],
+    "D-AIXA": [
+     0,
+     false
+    ],
+    "D-AIXB": [
+     35,
+     false
+    ]
+   },
+   "offers": [
+    {
+     "tail": "D-AIBA",
+     "flight": "LH204",
+     "type": "A320",
+     "hold": 0,
+     "worth": 49998.600000000006
+    },
+    {
+     "tail": "D-AIBB",
+     "flight": "LH310",
+     "type": "A320",
+     "hold": 35,
+     "worth": 5008.700000000001
+    },
+    {
+     "tail": "D-AIXA",
+     "flight": "LH452",
+     "type": "A350",
+     "hold": 60,
+     "worth": 3224.449999999997
+    },
+    {
+     "tail": "D-AIXB",
+     "flight": "LH410",
+     "type": "A350",
+     "hold": 60,
+     "worth": 249.70000000000437
+    },
+    {
+     "tail": "D-AIBC",
+     "flight": "LH418",
+     "type": "A320",
+     "hold": 30,
+     "worth": 0.0
+    },
+    {
+     "tail": "D-AIBE",
+     "flight": "LH604",
+     "type": "A320",
+     "hold": 50,
+     "worth": 0.0
+    },
+    {
+     "tail": "D-AIBD",
+     "flight": "LH502",
+     "type": "A320",
+     "hold": 0,
+     "worth": -3.637978807091713e-12
+    }
+   ],
+   "rules": {
+    "exact_rule": {
+     "D-AIBA": [
+      0,
+      false
+     ],
+     "D-AIBB": [
+      0,
+      false
+     ],
+     "D-AIBC": [
+      9,
+      false
+     ],
+     "D-AIBD": [
+      0,
+      false
+     ],
+     "D-AIBE": [
+      30,
+      false
+     ],
+     "D-AIXA": [
+      0,
+      false
+     ],
+     "D-AIXB": [
+      9,
+      false
+     ]
+    },
+    "buffer_rule": {
+     "D-AIBA": [
+      0,
+      false
+     ],
+     "D-AIBB": [
+      0,
+      false
+     ],
+     "D-AIBC": [
+      24,
+      false
+     ],
+     "D-AIBD": [
+      0,
+      false
+     ],
+     "D-AIBE": [
+      45,
+      false
+     ],
+     "D-AIXA": [
+      0,
+      false
+     ],
+     "D-AIXB": [
+      24,
+      false
+     ]
+    }
+   },
+   "results": {
+    "nothing": {
+     "mean": 262192,
+     "p10": 217805,
+     "p50": 264435,
+     "p90": 303835,
+     "missed": 215.9,
+     "cancelled": 0.08,
+     "better_pct": 0.0,
+     "same_pct": 100.0,
+     "worse_pct": 0.0
+    },
+    "exact_rule": {
+     "mean": 251935,
+     "p10": 205160,
+     "p50": 254595,
+     "p90": 296755,
+     "missed": 182.0,
+     "cancelled": 0.08,
+     "better_pct": 68.7,
+     "same_pct": 0.0,
+     "worse_pct": 31.3
+    },
+    "buffer_rule": {
+     "mean": 242619,
+     "p10": 197280,
+     "p50": 248435,
+     "p90": 284775,
+     "missed": 145.2,
+     "cancelled": 0.08,
+     "better_pct": 98.2,
+     "same_pct": 0.0,
+     "worse_pct": 1.9
+    },
+    "holds_only": {
+     "mean": 241587,
+     "p10": 198300,
+     "p50": 249135,
+     "p90": 284375,
+     "missed": 135.8,
+     "cancelled": 0.08,
+     "better_pct": 98.2,
+     "same_pct": 0.0,
+     "worse_pct": 1.8
+    },
+    "best_plan": {
+     "mean": 206596,
+     "p10": 172335,
+     "p50": 209765,
+     "p90": 234700,
+     "missed": 135.8,
+     "cancelled": 0.0,
+     "better_pct": 99.9,
+     "same_pct": 0.0,
+     "worse_pct": 0.1
+    }
+   }
+  }
+ },
+ "sensitivity": {
+  "base": {
+   "plan": {
+    "D-AIBA": [
+     0,
+     false
+    ],
+    "D-AIBB": [
+     0,
+     false
+    ],
+    "D-AIBC": [
+     60,
+     false
+    ],
+    "D-AIBD": [
+     60,
+     false
+    ],
+    "D-AIBE": [
+     35,
+     false
+    ],
+    "D-AIXA": [
+     0,
+     false
+    ],
+    "D-AIXB": [
+     10,
+     false
+    ]
+   },
+   "best_offer": {
+    "tail": "D-AIBA",
+    "flight": "LH204",
+    "type": "A320",
+    "hold": 0,
+    "worth": 10157.149999999998
+   },
+   "results": {
+    "nothing": {
+     "mean": 120532,
+     "p10": 91680,
+     "p50": 119080,
+     "p90": 155170,
+     "missed": 150.6,
+     "cancelled": 0.0,
+     "better_pct": 0.0,
+     "same_pct": 100.0,
+     "worse_pct": 0.0
+    },
+    "exact_rule": {
+     "mean": 102728,
+     "p10": 66940,
+     "p50": 99500,
+     "p90": 143010,
+     "missed": 101.7,
+     "cancelled": 0.0,
+     "better_pct": 78.0,
+     "same_pct": 0.0,
+     "worse_pct": 22.0
+    },
+    "buffer_rule": {
+     "mean": 88910,
+     "p10": 64480,
+     "p50": 76380,
+     "p90": 130250,
+     "missed": 63.7,
+     "cancelled": 0.0,
+     "better_pct": 98.4,
+     "same_pct": 0.0,
+     "worse_pct": 1.6
+    },
+    "holds_only": {
+     "mean": 83722,
+     "p10": 67480,
+     "p50": 76380,
+     "p90": 112970,
+     "missed": 40.4,
+     "cancelled": 0.0,
+     "better_pct": 100.0,
+     "same_pct": 0.0,
+     "worse_pct": 0.0
+    },
+    "best_plan": {
+     "mean": 83722,
+     "p10": 67480,
+     "p50": 76380,
+     "p90": 112970,
+     "missed": 40.4,
+     "cancelled": 0.0,
+     "better_pct": 100.0,
+     "same_pct": 0.0,
+     "worse_pct": 0.0
+    }
+   }
+  },
+  "delay cost halved": {
+   "plan": {
+    "D-AIBA": [
+     0,
+     false
+    ],
+    "D-AIBB": [
+     0,
+     false
+    ],
+    "D-AIBC": [
+     60,
+     false
+    ],
+    "D-AIBD": [
+     60,
+     false
+    ],
+    "D-AIBE": [
+     40,
+     false
+    ],
+    "D-AIXA": [
+     0,
+     false
+    ],
+    "D-AIXB": [
+     10,
+     false
+    ]
+   },
+   "best_offer": {
+    "tail": "D-AIBA",
+    "flight": "LH204",
+    "type": "A320",
+    "hold": 0,
+    "worth": 5329.449999999999
+   },
+   "results": {
+    "nothing": {
+     "mean": 96737,
+     "p10": 70720,
+     "p50": 95540,
+     "p90": 127760,
+     "missed": 150.6,
+     "cancelled": 0.0,
+     "better_pct": 0.0,
+     "same_pct": 100.0,
+     "worse_pct": 0.0
+    },
+    "exact_rule": {
+     "mean": 77537,
+     "p10": 42590,
+     "p50": 74690,
+     "p90": 113720,
+     "missed": 101.7,
+     "cancelled": 0.0,
+     "better_pct": 78.0,
+     "same_pct": 0.0,
+     "worse_pct": 22.0
+    },
+    "buffer_rule": {
+     "mean": 62303,
+     "p10": 41360,
+     "p50": 47390,
+     "p90": 99550,
+     "missed": 63.7,
+     "cancelled": 0.0,
+     "better_pct": 98.4,
+     "same_pct": 0.0,
+     "worse_pct": 1.6
+    },
+    "holds_only": {
+     "mean": 54738,
+     "p10": 42900,
+     "p50": 47360,
+     "p90": 79880,
+     "missed": 40.2,
+     "cancelled": 0.0,
+     "better_pct": 100.0,
+     "same_pct": 0.0,
+     "worse_pct": 0.0
+    },
+    "best_plan": {
+     "mean": 54738,
+     "p10": 42900,
+     "p50": 47360,
+     "p90": 79880,
+     "missed": 40.2,
+     "cancelled": 0.0,
+     "better_pct": 100.0,
+     "same_pct": 0.0,
+     "worse_pct": 0.0
+    }
+   }
+  },
+  "delay cost doubled": {
+   "plan": {
+    "D-AIBA": [
+     0,
+     true
+    ],
+    "D-AIBB": [
+     0,
+     false
+    ],
+    "D-AIBC": [
+     60,
+     false
+    ],
+    "D-AIBD": [
+     55,
+     false
+    ],
+    "D-AIBE": [
+     35,
+     false
+    ],
+    "D-AIXA": [
+     0,
+     false
+    ],
+    "D-AIXB": [
+     0,
+     false
+    ]
+   },
+   "best_offer": {
+    "tail": "D-AIBA",
+    "flight": "LH204",
+    "type": "A320",
+    "hold": 0,
+    "worth": 19812.55
+   },
+   "results": {
+    "nothing": {
+     "mean": 168123,
+     "p10": 134080,
+     "p50": 166160,
+     "p90": 209990,
+     "missed": 150.6,
+     "cancelled": 0.0,
+     "better_pct": 0.0,
+     "same_pct": 100.0,
+     "worse_pct": 0.0
+    },
+    "exact_rule": {
+     "mean": 153109,
+     "p10": 114240,
+     "p50": 149160,
+     "p90": 201150,
+     "missed": 101.7,
+     "cancelled": 0.0,
+     "better_pct": 78.0,
+     "same_pct": 0.0,
+     "worse_pct": 22.0
+    },
+    "buffer_rule": {
+     "mean": 142123,
+     "p10": 110920,
+     "p50": 130800,
+     "p90": 191830,
+     "missed": 63.7,
+     "cancelled": 0.0,
+     "better_pct": 98.4,
+     "same_pct": 0.0,
+     "worse_pct": 1.6
+    },
+    "holds_only": {
+     "mean": 140491,
+     "p10": 115640,
+     "p50": 134120,
+     "p90": 178470,
+     "missed": 44.9,
+     "cancelled": 0.0,
+     "better_pct": 96.4,
+     "same_pct": 0.0,
+     "worse_pct": 3.6
+    },
+    "best_plan": {
+     "mean": 135231,
+     "p10": 111920,
+     "p50": 128920,
+     "p90": 172270,
+     "missed": 44.9,
+     "cancelled": 0.0,
+     "better_pct": 98.8,
+     "same_pct": 0.0,
+     "worse_pct": 1.2
+    }
+   }
+  },
+  "delay cost 166 EUR for all": {
+   "plan": {
+    "D-AIBA": [
+     0,
+     true
+    ],
+    "D-AIBB": [
+     0,
+     false
+    ],
+    "D-AIBC": [
+     15,
+     false
+    ],
+    "D-AIBD": [
+     25,
+     false
+    ],
+    "D-AIBE": [
+     30,
+     false
+    ],
+    "D-AIXA": [
+     0,
+     false
+    ],
+    "D-AIXB": [
+     5,
+     false
+    ]
+   },
+   "best_offer": {
+    "tail": "D-AIBA",
+    "flight": "LH204",
+    "type": "A320",
+    "hold": 0,
+    "worth": 40571.66
+   },
+   "results": {
+    "nothing": {
+     "mean": 212084,
+     "p10": 175416,
+     "p50": 210610,
+     "p90": 252572,
+     "missed": 150.6,
+     "cancelled": 0.0,
+     "better_pct": 0.0,
+     "same_pct": 100.0,
+     "worse_pct": 0.0
+    },
+    "exact_rule": {
+     "mean": 203070,
+     "p10": 161468,
+     "p50": 199640,
+     "p90": 250454,
+     "missed": 101.7,
+     "cancelled": 0.0,
+     "better_pct": 76.0,
+     "same_pct": 0.0,
+     "worse_pct": 24.0
+    },
+    "buffer_rule": {
+     "mean": 198175,
+     "p10": 162992,
+     "p50": 189400,
+     "p90": 247120,
+     "missed": 63.7,
+     "cancelled": 0.0,
+     "better_pct": 84.4,
+     "same_pct": 0.0,
+     "worse_pct": 15.6
+    },
+    "holds_only": {
+     "mean": 197880,
+     "p10": 157846,
+     "p50": 192888,
+     "p90": 246636,
+     "missed": 89.5,
+     "cancelled": 0.0,
+     "better_pct": 91.4,
+     "same_pct": 0.0,
+     "worse_pct": 8.6
+    },
+    "best_plan": {
+     "mean": 172262,
+     "p10": 138480,
+     "p50": 164556,
+     "p90": 219620,
+     "missed": 89.5,
+     "cancelled": 0.0,
+     "better_pct": 99.8,
+     "same_pct": 0.0,
+     "worse_pct": 0.2
+    }
+   }
+  },
+  "25% claim": {
+   "plan": {
+    "D-AIBA": [
+     0,
+     false
+    ],
+    "D-AIBB": [
+     0,
+     false
+    ],
+    "D-AIBC": [
+     60,
+     false
+    ],
+    "D-AIBD": [
+     55,
+     false
+    ],
+    "D-AIBE": [
+     35,
+     false
+    ],
+    "D-AIXA": [
+     0,
+     false
+    ],
+    "D-AIXB": [
+     10,
+     false
+    ]
+   },
+   "best_offer": {
+    "tail": "D-AIBA",
+    "flight": "LH204",
+    "type": "A320",
+    "hold": 0,
+    "worth": 9934.149999999998
+   },
+   "results": {
+    "nothing": {
+     "mean": 101609,
+     "p10": 79760,
+     "p50": 101840,
+     "p90": 124900,
+     "missed": 150.6,
+     "cancelled": 0.0,
+     "better_pct": 0.0,
+     "same_pct": 100.0,
+     "worse_pct": 0.0
+    },
+    "exact_rule": {
+     "mean": 88828,
+     "p10": 62380,
+     "p50": 88120,
+     "p90": 116970,
+     "missed": 101.7,
+     "cancelled": 0.0,
+     "better_pct": 78.0,
+     "same_pct": 0.0,
+     "worse_pct": 22.0
+    },
+    "buffer_rule": {
+     "mean": 79142,
+     "p10": 60020,
+     "p50": 71820,
+     "p90": 107830,
+     "missed": 63.7,
+     "cancelled": 0.0,
+     "better_pct": 98.4,
+     "same_pct": 0.0,
+     "worse_pct": 1.6
+    },
+    "holds_only": {
+     "mean": 75962,
+     "p10": 62520,
+     "p50": 71420,
+     "p90": 96370,
+     "missed": 41.2,
+     "cancelled": 0.0,
+     "better_pct": 100.0,
+     "same_pct": 0.0,
+     "worse_pct": 0.0
+    },
+    "best_plan": {
+     "mean": 75962,
+     "p10": 62520,
+     "p50": 71420,
+     "p90": 96370,
+     "missed": 41.2,
+     "cancelled": 0.0,
+     "better_pct": 100.0,
+     "same_pct": 0.0,
+     "worse_pct": 0.0
+    }
+   }
+  },
+  "everyone claims": {
+   "plan": {
+    "D-AIBA": [
+     0,
+     false
+    ],
+    "D-AIBB": [
+     0,
+     false
+    ],
+    "D-AIBC": [
+     60,
+     false
+    ],
+    "D-AIBD": [
+     60,
+     false
+    ],
+    "D-AIBE": [
+     40,
+     false
+    ],
+    "D-AIXA": [
+     0,
+     false
+    ],
+    "D-AIXB": [
+     10,
+     false
+    ]
+   },
+   "best_offer": {
+    "tail": "D-AIBA",
+    "flight": "LH204",
+    "type": "A320",
+    "hold": 0,
+    "worth": 10770.399999999998
+   },
+   "results": {
+    "nothing": {
+     "mean": 172572,
+     "p10": 125180,
+     "p50": 167920,
+     "p90": 238660,
+     "missed": 150.6,
+     "cancelled": 0.0,
+     "better_pct": 0.0,
+     "same_pct": 100.0,
+     "worse_pct": 0.0
+    },
+    "exact_rule": {
+     "mean": 140954,
+     "p10": 79480,
+     "p50": 132180,
+     "p90": 215580,
+     "missed": 101.7,
+     "cancelled": 0.0,
+     "better_pct": 78.0,
+     "same_pct": 0.0,
+     "worse_pct": 22.0
+    },
+    "buffer_rule": {
+     "mean": 115772,
+     "p10": 77020,
+     "p50": 88920,
+     "p90": 192620,
+     "missed": 63.7,
+     "cancelled": 0.0,
+     "better_pct": 98.4,
+     "same_pct": 0.0,
+     "worse_pct": 1.6
+    },
+    "holds_only": {
+     "mean": 104719,
+     "p10": 80100,
+     "p50": 89020,
+     "p90": 159740,
+     "missed": 40.2,
+     "cancelled": 0.0,
+     "better_pct": 100.0,
+     "same_pct": 0.0,
+     "worse_pct": 0.0
+    },
+    "best_plan": {
+     "mean": 104719,
+     "p10": 80100,
+     "p50": 89020,
+     "p90": 159740,
+     "missed": 40.2,
+     "cancelled": 0.0,
+     "better_pct": 100.0,
+     "same_pct": 0.0,
+     "worse_pct": 0.0
+    }
+   }
+  },
+  "holds up to 30 min": {
+   "plan": {
+    "D-AIBA": [
+     0,
+     false
+    ],
+    "D-AIBB": [
+     0,
+     false
+    ],
+    "D-AIBC": [
+     30,
+     false
+    ],
+    "D-AIBD": [
+     30,
+     false
+    ],
+    "D-AIBE": [
+     30,
+     false
+    ],
+    "D-AIXA": [
+     0,
+     false
+    ],
+    "D-AIXB": [
+     10,
+     false
+    ]
+   },
+   "best_offer": {
+    "tail": "D-AIBA",
+    "flight": "LH204",
+    "type": "A320",
+    "hold": 0,
+    "worth": 10157.149999999998
+   },
+   "results": {
+    "nothing": {
+     "mean": 120532,
+     "p10": 91680,
+     "p50": 119080,
+     "p90": 155170,
+     "missed": 150.6,
+     "cancelled": 0.0,
+     "better_pct": 0.0,
+     "same_pct": 100.0,
+     "worse_pct": 0.0
+    },
+    "exact_rule": {
+     "mean": 102728,
+     "p10": 66940,
+     "p50": 99500,
+     "p90": 143010,
+     "missed": 101.7,
+     "cancelled": 0.0,
+     "better_pct": 78.0,
+     "same_pct": 0.0,
+     "worse_pct": 22.0
+    },
+    "buffer_rule": {
+     "mean": 91965,
+     "p10": 64620,
+     "p50": 84340,
+     "p90": 139090,
+     "missed": 75.2,
+     "cancelled": 0.0,
+     "better_pct": 97.4,
+     "same_pct": 0.0,
+     "worse_pct": 2.6
+    },
+    "holds_only": {
+     "mean": 91749,
+     "p10": 65000,
+     "p50": 84060,
+     "p90": 138470,
+     "missed": 71.5,
+     "cancelled": 0.0,
+     "better_pct": 97.8,
+     "same_pct": 0.0,
+     "worse_pct": 2.2
+    },
+    "best_plan": {
+     "mean": 91749,
+     "p10": 65000,
+     "p50": 84060,
+     "p90": 138470,
+     "missed": 71.5,
+     "cancelled": 0.0,
+     "better_pct": 97.8,
+     "same_pct": 0.0,
+     "worse_pct": 2.2
+    }
+   }
+  }
+ }
+}
